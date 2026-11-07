@@ -1,0 +1,54 @@
+import { GraduationCap } from 'lucide-react'
+import { useParams } from 'react-router'
+import { Alert } from '@/components/ui/Alert'
+import { CardGrid } from '@/components/ui/CardGrid'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { MonogramCard, MonogramCardSkeleton } from '@/components/ui/MonogramCard'
+import { useCurriculumPath, useGrades } from '@/features/curriculum'
+import { PageHeader } from '@/layouts/components/PageHeader'
+import { firstWord } from '@/utils/format'
+import { paths, ROUTES } from '@/routes/paths'
+
+/**
+ * Step two of generating a paper: choose a grade of the chosen board (/generate-paper/pectaa).
+ */
+export function GradesPage() {
+  const { board: boardSlug = '' } = useParams()
+  const path = useCurriculumPath({ board: boardSlug })
+  const grades = useGrades(path.board?.id)
+
+  return (
+    <>
+      <PageHeader
+        title="Grades"
+        description={path.board ? `${path.board.name} · Choose a grade to continue.` : 'Choose a grade to continue.'}
+        backTo={ROUTES.generatePaper}
+      />
+
+      {path.notFound ? (
+        <Alert>{path.notFound} not found. Go back and choose one from the list.</Alert>
+      ) : (
+        <CardGrid
+          label="Grades"
+          items={grades.data}
+          isPending={path.isPending || grades.isPending}
+          error={path.error ?? grades.error}
+          getKey={(grade) => grade.id}
+          renderItem={(grade) => (
+            <MonogramCard
+              title={grade.name}
+              monogram={firstWord(grade.name)}
+              eyebrow="Grade Level"
+              actionLabel="Explore Subjects"
+              to={paths.generatePaperSubjects(boardSlug, grade.name)}
+            />
+          )}
+          skeleton={<MonogramCardSkeleton />}
+          emptyState={
+            <EmptyState icon={GraduationCap} title="No grades yet" description="Grades for this board will appear here once they've been added." />
+          }
+        />
+      )}
+    </>
+  )
+}

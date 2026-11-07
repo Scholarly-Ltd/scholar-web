@@ -1,0 +1,5 @@
+export { TeacherFormDialog } from './components/TeacherFormDialog'
+export { teacherColumns } from './components/teacherColumns'
+export { useDeleteTeacher } from './hooks/useTeacherMutations'
+export { useTeachers } from './hooks/useTeachers'
+export type { TeacherListItem } from './types/teacher.types'

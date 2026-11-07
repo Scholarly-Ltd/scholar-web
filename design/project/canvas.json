@@ -1,0 +1,22 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-10-27T10:00:00Z" },
+  "title": "Scholar UI Design",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Login.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 900, "title": "Sign in", "expand": "fill" },
+    "Main.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 1180, "title": "Dashboard", "expand": "fill", "is_interactive": true },
+    "Students.dc.html": { "x": 3040, "y": 0, "w": 1440, "h": 1100, "title": "Students", "expand": "fill", "is_interactive": true },
+    "Fees.dc.html": { "x": 4560, "y": 0, "w": 1440, "h": 1100, "title": "Fees", "expand": "fill", "is_interactive": true },
+    "Foundations.dc.html": { "x": 0, "y": 1600, "w": 1280, "h": 1240, "title": "Foundations: colour, type, components" },
+    "Sidebar.dc.html": { "x": 1360, "y": 1600, "w": 264, "h": 1100, "title": "Sidebar (shared component)", "is_interactive": true }
+  },
+  "order": ["Main.dc.html", "Sidebar.dc.html", "Students.dc.html", "Fees.dc.html", "Login.dc.html", "Foundations.dc.html"],
+  "notes": {
+    "screens": { "x": 0, "y": -300, "text": "Scholar — app screens", "kind": "title1", "maxW": 6000 },
+    "system": { "x": 0, "y": 1300, "text": "Foundations & shared components", "kind": "title1", "maxW": 1624 },
+    "howto": { "x": 1704, "y": 1600, "w": 360, "fill": "purple", "text": "Edit the sidebar here once and every screen updates: it is imported by Dashboard, Students and Fees. Press Play on a screen to click through the sidebar links." }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,39 @@
+name: Build
+
+# Checks every pull request into stage or master: lint, type-check and build.
+on:
+  pull_request:
+    branches: [ stage, master ]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      # Fails on a known high or critical vulnerability in what ships to the browser.
+      - name: Audit dependencies
+        run: npm audit --omit=dev --audit-level=high

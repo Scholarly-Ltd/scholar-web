@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scholar — Students</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#524478}a:hover{color:#3E3360}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.row:hover{background:#FAF9FC}
+.row.is-selected{background:#F7F5FC}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F6F5FA; font-family: Poppins, ui-sans-serif, system-ui, sans-serif; font-size: 14px; color: #1B1830">
+
+<div style="flex: 1 1 264px; display: flex; flex-direction: column">
+<dc-import name="Sidebar" active="students" hint-size="100%,1100px"></dc-import>
+</div>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 8px 32px; box-sizing: border-box; background: #FFFFFF; border-bottom: 1px solid #E7E5EF">
+<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6B6780">
+<a href="Main.dc.html" style="color: #6B6780; text-decoration: none">Dashboard</a>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+<span style="color: #1B1830; font-weight: 500">Students</span>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="Notifications" style="position: relative; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: transparent; color: #3F3B52; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+<span style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #EB6834; border: 2px solid #FFFFFF"></span>
+</button>
+<button type="button" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px 4px 4px; border: 0; border-radius: 12px; background: transparent; font: inherit; color: inherit; cursor: pointer; text-align: left">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #675496; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 500; font-size: 13px">AK</span>
+<span style="display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-weight: 500">Ayesha Khan</span>
+<span style="font-size: 12px; color: #6B6780">Institute Admin</span>
+</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6780" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+</div>
+</header>
+
+<main style="flex: 1; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1280px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<h1 style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 600">Students</h1>
+<p style="margin: 6px 0 0; color: #6B6780">1,248 students · 1,201 active this session</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #DAD7E4; border-radius: 10px; background: #FFFFFF; color: #3F3B52; font: inherit; font-weight: 500; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>
+Export
+</button>
+<a href="Students.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; box-sizing: border-box; border-radius: 10px; background: #675496; color: #FFFFFF; font-weight: 500; text-decoration: none">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+Add student
+</a>
+</div>
+</div>
+
+<section aria-label="Students list" style="background: #FFFFFF; border: 1px solid #E7E5EF; border-radius: 14px; overflow: hidden">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #EFEDF5">
+<label style="display: flex; align-items: center; gap: 10px; flex: 1 1 260px; max-width: 360px; height: 40px; padding: 0 12px; border: 1px solid #DAD7E4; border-radius: 10px; color: #6B6780">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+<span class="sr-only">Search students</span>
+<input type="search" placeholder="Search by name, roll no. or guardian" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: #1B1830; outline: none">
+</label>
+<label style="display: flex; flex-direction: column"><span class="sr-only">Class</span>
+<select style="height: 40px; min-width: 150px; padding: 0 12px; border: 1px solid #DAD7E4; border-radius: 10px; background: #FFFFFF; font: inherit; color: #1B1830"><option>All classes</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select>
+</label>
+<label style="display: flex; flex-direction: column"><span class="sr-only">Section</span>
+<select style="height: 40px; min-width: 140px; padding: 0 12px; border: 1px solid #DAD7E4; border-radius: 10px; background: #FFFFFF; font: inherit; color: #1B1830"><option>All sections</option><option>A</option><option>B</option><option>C</option></select>
+</label>
+<label style="display: flex; flex-direction: column"><span class="sr-only">Status</span>
+<select style="height: 40px; min-width: 140px; padding: 0 12px; border: 1px solid #DAD7E4; border-radius: 10px; background: #FFFFFF; font: inherit; color: #1B1830"><option>All statuses</option><option>Active</option><option>Inactive</option></select>
+</label>
+<button type="button" style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #524478; font: inherit; font-weight: 500; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>
+Columns
+</button>
+</div>
+
+<sc-if value="{{hasSelection}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 20px; background: #F1EEF8; border-bottom: 1px solid #E3DFEF">
+<span style="font-weight: 500; color: #524478">{{selectedLabel}}</span>
+<span style="flex: 1"></span>
+<button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid #DAD3EC; border-radius: 8px; background: #FFFFFF; color: #3F3B52; font: inherit; font-weight: 500; cursor: pointer">Print ID cards</button>
+<button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid #DAD3EC; border-radius: 8px; background: #FFFFFF; color: #3F3B52; font: inherit; font-weight: 500; cursor: pointer">Mark inactive</button>
+<button type="button" onClick="{{clearSelection}}" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #524478; font: inherit; font-weight: 500; cursor: pointer">Clear</button>
+</div>
+</sc-if>
+
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 960px; border-collapse: collapse; text-align: left">
+<thead>
+<tr style="background: #FAF9FC; color: #6B6780; font-size: 12px; font-weight: 500">
+<th scope="col" style="width: 48px; padding: 12px 0 12px 20px; font-weight: 500"><input type="checkbox" aria-label="Select all on this page" checked="{{allSelected}}" onChange="{{toggleAll}}" style="width: 16px; height: 16px; accent-color: #675496"></th>
+<th scope="col" style="padding: 12px; font-weight: 500">Name</th>
+<th scope="col" style="padding: 12px; font-weight: 500">Roll no.</th>
+<th scope="col" style="padding: 12px; font-weight: 500">Class</th>
+<th scope="col" style="padding: 12px; font-weight: 500">Section</th>
+<th scope="col" style="padding: 12px; font-weight: 500">Guardian</th>
+<th scope="col" style="padding: 12px; font-weight: 500">Phone</th>
+<th scope="col" style="padding: 12px; font-weight: 500">Status</th>
+<th scope="col" style="width: 56px; padding: 12px 20px 12px 0"><span class="sr-only">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{students}}" as="s" hint-placeholder-count="8">
+<tr class="{{s.rowClass}}" style="border-top: 1px solid #EFEDF5">
+<td style="padding: 12px 0 12px 20px"><input type="checkbox" aria-label="Select {{s.name}}" checked="{{s.checked}}" onChange="{{s.toggle}}" style="width: 16px; height: 16px; accent-color: #675496"></td>
+<td style="padding: 12px">
+<span style="display: flex; align-items: center; gap: 12px">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #F1EEF8; color: #524478; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0">{{s.initials}}</span>
+<span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 500">{{s.name}}</span><span style="font-size: 12px; color: #6B6780">{{s.email}}</span></span>
+</span>
+</td>
+<td style="padding: 12px; color: #3F3B52; font-variant-numeric: tabular-nums">{{s.roll}}</td>
+<td style="padding: 12px; color: #3F3B52">{{s.className}}</td>
+<td style="padding: 12px; color: #3F3B52">{{s.section}}</td>
+<td style="padding: 12px; color: #3F3B52">{{s.guardian}}</td>
+<td style="padding: 12px; color: #3F3B52; font-variant-numeric: tabular-nums; white-space: nowrap">{{s.phone}}</td>
+<td style="padding: 12px">
+<sc-if value="{{s.active}}" hint-placeholder-val="{{ true }}">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #EAF7F0; color: #15803D; font-size: 12px; font-weight: 500"><span style="width: 6px; height: 6px; border-radius: 50%; background: #1BAF7A"></span>Active</span>
+</sc-if>
+<sc-if value="{{s.inactive}}" hint-placeholder-val="{{ false }}">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #F1F0F4; color: #57536A; font-size: 12px; font-weight: 500"><span style="width: 6px; height: 6px; border-radius: 50%; background: #9A96AB"></span>Inactive</span>
+</sc-if>
+</td>
+<td style="padding: 12px 20px 12px 0; text-align: right">
+<button type="button" aria-label="Actions for {{s.name}}" style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #6B6780; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+</button>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-top: 1px solid #EFEDF5; font-size: 13px; color: #6B6780">
+<span>Showing 1–8 of 1,248</span>
+<nav aria-label="Pagination" style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="Previous page" style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #E7E5EF; border-radius: 8px; background: #FFFFFF; color: #9A96AB; cursor: not-allowed"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" aria-current="page" style="min-width: 36px; height: 36px; border: 0; border-radius: 8px; background: #675496; color: #FFFFFF; font: inherit; font-weight: 500">1</button>
+<button type="button" style="min-width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #3F3B52; font: inherit; cursor: pointer">2</button>
+<button type="button" style="min-width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #3F3B52; font: inherit; cursor: pointer">3</button>
+<span style="padding: 0 6px">…</span>
+<button type="button" style="min-width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #3F3B52; font: inherit; cursor: pointer">156</button>
+<button type="button" aria-label="Next page" style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #E7E5EF; border-radius: 8px; background: #FFFFFF; color: #3F3B52; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</nav>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { selected: [2, 3] };
+}
+renderVals() {
+const rows = [
+{ id: 1, name: 'Hamza Ali', email: 'hamza.ali@riverside.edu', roll: '10B-014', className: 'Grade 10', section: 'B', guardian: 'Tariq Ali', phone: '0300 123 4567', active: true },
+{ id: 2, name: 'Zainab Raza', email: 'zainab.raza@riverside.edu', roll: '07A-022', className: 'Grade 7', section: 'A', guardian: 'Sana Raza', phone: '0321 765 4310', active: true },
+{ id: 3, name: 'Omar Siddiqui', email: 'omar.s@riverside.edu', roll: '09C-008', className: 'Grade 9', section: 'C', guardian: 'Imran Siddiqui', phone: '0333 908 1122', active: true },
+{ id: 4, name: 'Fatima Noor', email: 'fatima.noor@riverside.edu', roll: '08A-031', className: 'Grade 8', section: 'A', guardian: 'Khalid Noor', phone: '0345 220 7788', active: true },
+{ id: 5, name: 'Bilal Ahmed', email: 'bilal.ahmed@riverside.edu', roll: '10A-005', className: 'Grade 10', section: 'A', guardian: 'Nadia Ahmed', phone: '0301 445 9001', active: false },
+{ id: 6, name: 'Maryam Javed', email: 'maryam.j@riverside.edu', roll: '09A-017', className: 'Grade 9', section: 'A', guardian: 'Javed Iqbal', phone: '0312 330 6654', active: true },
+{ id: 7, name: 'Ahmed Hassan', email: 'ahmed.h@riverside.edu', roll: '07B-011', className: 'Grade 7', section: 'B', guardian: 'Rabia Hassan', phone: '0322 118 4409', active: true },
+{ id: 8, name: 'Hira Shah', email: 'hira.shah@riverside.edu', roll: '08C-026', className: 'Grade 8', section: 'C', guardian: 'Asad Shah', phone: '0334 556 2290', active: true }
+];
+const selected = this.state.selected;
+const toggle = (id) => this.setState({ selected: selected.includes(id) ? selected.filter((x) => x !== id) : selected.concat(id) });
+const students = rows.map((r) => {
+const checked = selected.includes(r.id);
+return Object.assign({}, r, {
+initials: r.name.split(' ').map((p) => p[0]).join('').slice(0, 2),
+inactive: !r.active,
+checked: checked,
+rowClass: checked ? 'row is-selected' : 'row',
+toggle: () => toggle(r.id)
+});
+});
+const allSelected = selected.length === rows.length;
+return {
+students: students,
+allSelected: allSelected,
+hasSelection: selected.length > 0,
+selectedLabel: selected.length === 1 ? '1 student selected' : selected.length + ' students selected',
+toggleAll: () => this.setState({ selected: allSelected ? [] : rows.map((r) => r.id) }),
+clearSelection: () => this.setState({ selected: [] })
+};
+}
+}
+</script>
+</body>
+</html>

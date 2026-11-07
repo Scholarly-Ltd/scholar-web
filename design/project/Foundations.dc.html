@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scholar — Foundations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#524478}a:hover{color:#3E3360}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1240px; box-sizing: border-box; padding: 56px; background: #FFFFFF; font-family: Poppins, ui-sans-serif, system-ui, sans-serif; font-size: 14px; color: #1B1830; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid #E7E5EF">
+<div>
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #675496">Scholar UI</p>
+<h1 style="margin: 0; font-size: 36px; font-weight: 600; line-height: 1.2">Foundations</h1>
+</div>
+<p style="margin: 0; max-width: 460px; color: #6B6780; line-height: 1.6">Every screen is built from these tokens and components. Names in grey match the Tailwind theme in src/assets/styles/index.css.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Colour</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 10px; background: #F1EEF8; border: 1px solid #E7E5EF"></div><span style="font-weight: 500; font-size: 12px">#F1EEF8</span><span style="font-size: 11px; color: #6B6780">brand-50 (was #F2F0F7)</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 10px; background: #DAD3EC"></div><span style="font-weight: 500; font-size: 12px">#DAD3EC</span><span style="font-size: 11px; color: #6B6780">brand-100 (was #E3DFEF)</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 10px; background: #7D68B0"></div><span style="font-weight: 500; font-size: 12px">#7D68B0</span><span style="font-size: 11px; color: #6B6780">brand-500</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 10px; background: #675496"></div><span style="font-weight: 500; font-size: 12px">#675496</span><span style="font-size: 11px; color: #6B6780">brand-600 · primary</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 10px; background: #524478"></div><span style="font-weight: 500; font-size: 12px">#524478</span><span style="font-size: 11px; color: #6B6780">brand-700 · hover</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #F6F5FA; border: 1px solid #E7E5EF"></div><span style="font-weight: 500; font-size: 12px">#F6F5FA</span><span style="font-size: 11px; color: #6B6780">page background</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #E7E5EF"></div><span style="font-weight: 500; font-size: 12px">#E7E5EF</span><span style="font-size: 11px; color: #6B6780">border</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #6B6780"></div><span style="font-weight: 500; font-size: 12px">#6B6780</span><span style="font-size: 11px; color: #6B6780">muted text</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #3F3B52"></div><span style="font-weight: 500; font-size: 12px">#3F3B52</span><span style="font-size: 11px; color: #6B6780">body text</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #1B1830"></div><span style="font-weight: 500; font-size: 12px">#1B1830</span><span style="font-size: 11px; color: #6B6780">headings</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #EB6834"></div><span style="font-weight: 500; font-size: 12px">#EB6834</span><span style="font-size: 11px; color: #6B6780">chart-2 · accent</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #1BAF7A"></div><span style="font-weight: 500; font-size: 12px">#1BAF7A</span><span style="font-size: 11px; color: #6B6780">chart-3 · success</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #15803D"></div><span style="font-weight: 500; font-size: 12px">#15803D</span><span style="font-size: 11px; color: #6B6780">success text</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #A04A05"></div><span style="font-weight: 500; font-size: 12px">#A04A05</span><span style="font-size: 11px; color: #6B6780">warning text</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: #B42318"></div><span style="font-weight: 500; font-size: 12px">#B42318</span><span style="font-size: 11px; color: #6B6780">danger</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Type · Poppins</h2>
+<div style="display: flex; flex-direction: column; border: 1px solid #E7E5EF; border-radius: 14px; overflow: hidden">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #EFEDF5"><span style="font-size: 26px; font-weight: 600">Page title</span><span style="font-size: 12px; color: #6B6780">26 / 600</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #EFEDF5"><span style="font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums">1,248</span><span style="font-size: 12px; color: #6B6780">30 / 600 · stat value, tabular</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #EFEDF5"><span style="font-size: 16px; font-weight: 600">Card title</span><span style="font-size: 12px; color: #6B6780">16 / 600</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #EFEDF5"><span style="font-size: 14px">Body and table text</span><span style="font-size: 12px; color: #6B6780">14 / 400 · base</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #EFEDF5"><span style="font-size: 12px; color: #6B6780">Helper and meta text</span><span style="font-size: 12px; color: #6B6780">12 / 400</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 20px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B6780">Nav group label</span><span style="font-size: 12px; color: #6B6780">11 / 600 caps</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Buttons</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #675496; color: #FFFFFF; font: inherit; font-weight: 500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Primary</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #524478; color: #FFFFFF; font: inherit; font-weight: 500">Primary hover</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #DAD7E4; border-radius: 10px; background: #FFFFFF; color: #3F3B52; font: inherit; font-weight: 500">Secondary</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: #524478; font: inherit; font-weight: 500">Ghost</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #B42318; color: #FFFFFF; font: inherit; font-weight: 500">Delete</button>
+<button type="button" disabled style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #675496; color: #FFFFFF; font: inherit; font-weight: 500; opacity: 0.5">Disabled</button>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6B6780">Height 44 · radius 10 · 16 px side padding · 500 weight. Compact (36 px) only inside tables and bulk-action bars.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Status badges</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #EAF7F0; color: #15803D; font-size: 12px; font-weight: 500"><span style="width: 6px; height: 6px; border-radius: 50%; background: #1BAF7A"></span>Active</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #F1F0F4; color: #57536A; font-size: 12px; font-weight: 500"><span style="width: 6px; height: 6px; border-radius: 50%; background: #9A96AB"></span>Inactive</span>
+<span style="padding: 3px 10px; border-radius: 999px; background: #EAF7F0; color: #15803D; font-size: 12px; font-weight: 500">Paid</span>
+<span style="padding: 3px 10px; border-radius: 999px; background: #FFF6E5; color: #A04A05; font-size: 12px; font-weight: 500">Partly paid</span>
+<span style="padding: 3px 10px; border-radius: 999px; background: #F1F0F4; color: #57536A; font-size: 12px; font-weight: 500">Unpaid</span>
+<span style="padding: 3px 10px; border-radius: 999px; background: #FDECEA; color: #B42318; font-size: 12px; font-weight: 500">Overdue</span>
+<span style="padding: 3px 10px; border-radius: 999px; background: #FFF6E5; color: #A04A05; font-size: 12px; font-weight: 500">Draft</span>
+<span style="padding: 3px 10px; border-radius: 999px; background: #F1EEF8; color: #524478; font-size: 12px; font-weight: 500">Institute Admin</span>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6B6780">Pill, 12 px text. Replaces the larger rounded-lg Badge (px-3 py-2) used today.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Form fields</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-name" style="font-weight: 500">Full name</label>
+<input id="f-name" type="text" value="Zainab Raza" style="height: 44px; padding: 0 14px; border: 1px solid #DAD7E4; border-radius: 10px; font: inherit; color: #1B1830">
+<span style="font-size: 12px; color: #6B6780">As it should appear on the ID card.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-class" style="font-weight: 500">Class</label>
+<select id="f-class" style="height: 44px; padding: 0 12px; border: 1px solid #DAD7E4; border-radius: 10px; background: #FFFFFF; font: inherit; color: #1B1830"><option>Grade 7</option></select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-focus" style="font-weight: 500">Focused</label>
+<input id="f-focus" type="text" value="Riverside" style="height: 44px; padding: 0 14px; border: 1px solid #675496; border-radius: 10px; box-shadow: 0 0 0 4px #F1EEF8; font: inherit; color: #1B1830; outline: none">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-error" style="font-weight: 500">Phone</label>
+<input id="f-error" type="tel" value="0300 12" aria-invalid="true" style="height: 44px; padding: 0 14px; border: 1px solid #B42318; border-radius: 10px; font: inherit; color: #1B1830">
+<span style="font-size: 12px; color: #B42318">Enter an 11-digit mobile number.</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Surfaces &amp; spacing</h2>
+<div style="display: flex; gap: 16px; align-items: stretch">
+<div style="flex: 1; background: #FFFFFF; border: 1px solid #E7E5EF; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="color: #6B6780; font-weight: 500">Stat card</span><span style="width: 36px; height: 36px; border-radius: 10px; background: #F1EEF8; color: #675496; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></span></div>
+<span style="font-size: 30px; font-weight: 600; line-height: 1">64</span>
+</div>
+<ul style="flex: 1; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #3F3B52">
+<li>Card: white, 1 px #E7E5EF border, radius 14, padding 20–24</li>
+<li>No shadows on cards; shadow only on menus and dialogs</li>
+<li>Page padding 32 · section gap 24 · card gap 16</li>
+<li>Sidebar 264 wide · top bar 64 tall</li>
+<li>Icons: lucide-react, 16–20 px, stroke 2</li>
+</ul>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

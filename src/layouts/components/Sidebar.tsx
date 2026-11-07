@@ -1,0 +1,45 @@
+import { clsx } from 'clsx'
+import { NavLink } from 'react-router'
+import { navigation } from '@/constants/navigation'
+import { hasAnyRole } from '@/features/auth'
+import { useAuth } from '@/hooks/useAuth'
+
+export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+  const { user } = useAuth()
+
+  const groups = navigation
+    .map((group) => ({ ...group, items: group.items.filter((item) => !item.roles || hasAnyRole(user, item.roles)) }))
+    .filter((group) => group.items.length > 0)
+
+  return (
+    <nav aria-label="Main" className="space-y-5 px-3 py-4">
+      {groups.map((group, index) => (
+        <div key={group.label ?? index}>
+          {group.label && (
+            <p className="mb-1.5 px-3 text-xs font-semibold tracking-wide text-gray-400 uppercase">{group.label}</p>
+          )}
+          <ul className="space-y-0.5">
+            {group.items.map(({ label, to, icon: Icon }) => (
+              <li key={to}>
+                <NavLink
+                  to={to}
+                  end
+                  onClick={onNavigate}
+                  className={({ isActive }) =>
+                    clsx(
+                      'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                      isActive ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900',
+                    )
+                  }
+                >
+                  <Icon aria-hidden className="size-4 shrink-0" />
+                  {label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  )
+}
