@@ -1,0 +1,2 @@
+# LF in the repository and in every checkout, whatever the OS, so Prettier's check passes everywhere.
+* text=auto eol=lf

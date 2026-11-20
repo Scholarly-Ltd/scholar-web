@@ -1,3 +1,4 @@
+import { A11Y_LABELS } from '@/constants/labels'
 import { ROLE_LABELS, type Role } from '@/constants/roles'
 import { useAuth } from '@/hooks/useAuth'
 import { initials } from '@/utils/format'
@@ -15,7 +16,7 @@ export function SidebarUserCard() {
   const displayName = user.fullName || user.email
 
   return (
-    <section aria-label="Signed in user" className="mx-3 mt-3 flex shrink-0 items-center gap-3 rounded-lg bg-gray-50 p-3">
+    <section aria-label={A11Y_LABELS.signedInUser} className="mx-3 mt-3 flex shrink-0 items-center gap-3 rounded-lg bg-gray-50 p-3">
       <span
         aria-hidden
         className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-medium text-white"
@@ -29,7 +30,7 @@ export function SidebarUserCard() {
         <p className="truncate text-xs text-gray-500" title={user.email}>
           {user.email}
         </p>
-        <ul aria-label="Roles" className="mt-1.5 flex flex-wrap gap-1">
+        <ul aria-label={A11Y_LABELS.roles} className="mt-1.5 flex flex-wrap gap-1">
           {user.roles.map((role) => (
             <li key={role} className="rounded-md bg-brand-50 px-1.5 py-0.5 text-[11px] font-medium text-brand-700">
               {ROLE_LABELS[role as Role] ?? role}

@@ -2,6 +2,7 @@ import { Rows3 } from 'lucide-react'
 import { DataTable, deleteAction, editAction, noRowActions, type RowAction, rowIdFromId, useDataTableState } from '@/components/data-table'
 import { AddButton } from '@/components/ui/AddButton'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ACTION_LABELS, EMPTY_STATE_TEXT, ENTITIES, FIELD_LABELS, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { SectionFormDialog, type SectionListItem, sectionColumns, useDeleteSection, useSections } from '@/features/sections'
 import { useConfirm } from '@/hooks/useConfirm'
 import { useFormDialog } from '@/hooks/useFormDialog'
@@ -24,7 +25,7 @@ export function SectionsPage() {
     editAction(() => form.openEdit(section)),
     deleteAction({
       confirm,
-      entity: 'section',
+      entity: ENTITIES.section,
       name: section.name,
       warning: "Sections used by a class, subject group or exam can't be deleted.",
       run: () => deleteSection.mutateAsync(section.id!),
@@ -33,10 +34,13 @@ export function SectionsPage() {
 
   return (
     <>
-      <PageHeader title="Sections" actions={canEdit && <AddButton onClick={form.openCreate}>Add section</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.sections}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.section)}</AddButton>}
+      />
 
       <DataTable
-        label="Sections"
+        label={FIELD_LABELS.sections}
         columns={sectionColumns}
         query={sections}
         state={tableState}
@@ -44,12 +48,12 @@ export function SectionsPage() {
         getRowId={rowIdFromId}
         selectable
         rowActions={canEdit ? sectionActions : noRowActions}
-        searchPlaceholder="Search section"
+        searchPlaceholder={SEARCH_PLACEHOLDERS.section}
         emptyState={
           <EmptyState
             icon={Rows3}
             title={tableState.isFiltered ? 'No sections match your search' : 'No sections yet'}
-            description={tableState.isFiltered ? 'Try a different name.' : 'Add your first section to start organising classes.'}
+            description={tableState.isFiltered ? EMPTY_STATE_TEXT.tryDifferentName : 'Add your first section to start organising classes.'}
           />
         }
       />

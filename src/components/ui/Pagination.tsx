@@ -1,7 +1,9 @@
 import { clsx } from 'clsx'
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
 import { useId } from 'react'
+import { A11Y_LABELS, PAGINATION_TEXT } from '@/constants/labels'
 import { Button } from './Button'
+import { BUTTON_SIZES, BUTTON_VARIANTS } from './variants'
 
 interface PaginationProps {
   page: number
@@ -33,17 +35,17 @@ export function Pagination({
 
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={A11Y_LABELS.pagination}
       className="flex shrink-0 flex-col gap-3 border-t border-gray-100 px-4 py-3 text-sm text-gray-600 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <p aria-live="polite">
           {totalCount === 0 ? (
-            'No results'
+            PAGINATION_TEXT.noResults
           ) : (
             <>
-              Showing <span className="font-medium text-gray-900">{first}</span>–
-              <span className="font-medium text-gray-900">{last}</span> of{' '}
+              {PAGINATION_TEXT.showing} <span className="font-medium text-gray-900">{first}</span>–
+              <span className="font-medium text-gray-900">{last}</span> {PAGINATION_TEXT.of}{' '}
               <span className="font-medium text-gray-900">{totalCount}</span>
             </>
           )}
@@ -51,7 +53,7 @@ export function Pagination({
 
         {onPageSizeChange && pageSizeOptions && (
           <div className="flex items-center gap-2">
-            <label htmlFor={pageSizeId}>Rows per page</label>
+            <label htmlFor={pageSizeId}>{PAGINATION_TEXT.rowsPerPage}</label>
             <select
               id={pageSizeId}
               value={pageSize}
@@ -70,10 +72,22 @@ export function Pagination({
       </div>
 
       <div className="flex items-center gap-1">
-        <Button variant="ghost" size="icon" aria-label="First page" disabled={!canGoBack} onClick={() => onPageChange(1)}>
+        <Button
+          variant={BUTTON_VARIANTS.ghost}
+          size={BUTTON_SIZES.icon}
+          aria-label={A11Y_LABELS.firstPage}
+          disabled={!canGoBack}
+          onClick={() => onPageChange(1)}
+        >
           <ChevronsLeft aria-hidden className="size-4" />
         </Button>
-        <Button variant="ghost" size="icon" aria-label="Previous page" disabled={!canGoBack} onClick={() => onPageChange(page - 1)}>
+        <Button
+          variant={BUTTON_VARIANTS.ghost}
+          size={BUTTON_SIZES.icon}
+          aria-label={A11Y_LABELS.previousPage}
+          disabled={!canGoBack}
+          onClick={() => onPageChange(page - 1)}
+        >
           <ChevronLeft aria-hidden className="size-4" />
         </Button>
 
@@ -103,13 +117,25 @@ export function Pagination({
           )}
         </ol>
         <span className="px-2 sm:hidden">
-          Page {page} of {lastPage}
+          {PAGINATION_TEXT.page} {page} {PAGINATION_TEXT.of} {lastPage}
         </span>
 
-        <Button variant="ghost" size="icon" aria-label="Next page" disabled={!canGoForward} onClick={() => onPageChange(page + 1)}>
+        <Button
+          variant={BUTTON_VARIANTS.ghost}
+          size={BUTTON_SIZES.icon}
+          aria-label={A11Y_LABELS.nextPage}
+          disabled={!canGoForward}
+          onClick={() => onPageChange(page + 1)}
+        >
           <ChevronRight aria-hidden className="size-4" />
         </Button>
-        <Button variant="ghost" size="icon" aria-label="Last page" disabled={!canGoForward} onClick={() => onPageChange(lastPage)}>
+        <Button
+          variant={BUTTON_VARIANTS.ghost}
+          size={BUTTON_SIZES.icon}
+          aria-label={A11Y_LABELS.lastPage}
+          disabled={!canGoForward}
+          onClick={() => onPageChange(lastPage)}
+        >
           <ChevronsRight aria-hidden className="size-4" />
         </Button>
       </div>

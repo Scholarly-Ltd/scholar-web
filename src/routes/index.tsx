@@ -1,5 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import { PageSpinner } from '@/components/ui/Spinner'
+import { PAGE_TITLES } from '@/constants/labels'
 import { navigation } from '@/constants/navigation'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import { MainLayout } from '@/layouts/MainLayout'
@@ -85,7 +86,7 @@ export const router = createBrowserRouter([
                   {
                     // Not ported yet: the saved papers' Quick Open and Preview land here.
                     path: relative(ROUTES.paperPreview),
-                    element: <ComingSoonPage title="Paper preview" />,
+                    element: <ComingSoonPage title={PAGE_TITLES.paperPreview} />,
                   },
                   ...placeholderRoutes,
                 ],

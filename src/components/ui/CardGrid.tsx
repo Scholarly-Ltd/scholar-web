@@ -1,5 +1,6 @@
 import { clsx } from 'clsx'
 import type { Key, ReactNode } from 'react'
+import { PROGRESS_MESSAGES } from '@/constants/messages'
 
 const DEFAULT_COLUMNS = 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
 
@@ -45,7 +46,7 @@ export function CardGrid<TItem>({
   if (isPending) {
     return (
       <div role="status" className={gridClasses}>
-        <span className="sr-only">Loading {label.toLowerCase()}…</span>
+        <span className="sr-only">{PROGRESS_MESSAGES.loadingItems(label)}</span>
         {Array.from({ length: skeletonCount }, (_, index) => (
           <div key={index} className="grid min-w-0">
             {skeleton}

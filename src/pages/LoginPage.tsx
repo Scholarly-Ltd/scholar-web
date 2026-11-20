@@ -1,10 +1,11 @@
 import { GraduationCap } from 'lucide-react'
+import { documentTitle } from '@/constants/labels'
 import { LoginForm } from '@/features/auth'
 
 export function LoginPage() {
   return (
     <>
-      <title>Sign in · Scholar</title>
+      <title>{documentTitle('Sign in')}</title>
       <div className="mb-8 flex flex-col items-center gap-2 text-center">
         <div className="rounded-xl bg-brand-600 p-2.5 text-white">
           <GraduationCap aria-hidden className="size-7" />

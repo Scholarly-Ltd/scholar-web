@@ -2,6 +2,7 @@ import { clsx } from 'clsx'
 import { GraduationCap, Menu, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
+import { A11Y_LABELS, APP_NAME } from '@/constants/labels'
 import { useAuth } from '@/hooks/useAuth'
 import { Sidebar } from './components/Sidebar'
 import { SidebarUserCard } from './components/SidebarUserCard'
@@ -76,16 +77,14 @@ export function MainLayout() {
                 className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 lg:hidden"
               >
                 {sidebarOpen ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
-                <span className="sr-only">Toggle sidebar</span>
+                <span className="sr-only">{A11Y_LABELS.toggleSidebar}</span>
               </button>
               <Link to={ROUTES.home} className="flex items-center gap-2 text-lg font-semibold text-brand-700">
                 <GraduationCap aria-hidden className="size-6" />
-                Scholar
+                {APP_NAME}
               </Link>
               {user?.institute && (
-                <span className="hidden truncate border-l border-gray-200 pl-3 text-sm text-gray-500 sm:inline">
-                  {user.institute.name}
-                </span>
+                <span className="hidden truncate border-l border-gray-200 pl-3 text-sm text-gray-500 sm:inline">{user.institute.name}</span>
               )}
             </div>
             <UserMenu />
@@ -129,7 +128,11 @@ export function MainLayout() {
           </aside>
 
           {/* The padding is declared as --scroll-px/--scroll-py, so a StickyActionBar can reach the edges. */}
-          <main ref={mainRef} tabIndex={-1} className="relative flex outline-none min-w-0 flex-1 flex-col overflow-y-auto px-(--scroll-px) py-(--scroll-py) [--scroll-px:1rem] [--scroll-py:1.5rem] sm:[--scroll-px:1.5rem] print:block print:overflow-visible print:p-0">
+          <main
+            ref={mainRef}
+            tabIndex={-1}
+            className="relative flex outline-none min-w-0 flex-1 flex-col overflow-y-auto px-(--scroll-px) py-(--scroll-py) [--scroll-px:1rem] [--scroll-py:1.5rem] sm:[--scroll-px:1.5rem] print:block print:overflow-visible print:p-0"
+          >
             <Outlet />
           </main>
         </div>

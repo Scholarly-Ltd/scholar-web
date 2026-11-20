@@ -39,9 +39,30 @@ export function PencilLoader({ className }: { className?: string }) {
       <g className="animate-pencil-rotate" transform="translate(100,100)">
         {/* The body: a light, mid and dark band of purple. */}
         <g fill="none">
-          <circle className="animate-pencil-body-1 stroke-brand-600" transform="rotate(-90)" strokeDashoffset="402" strokeDasharray="402.12 402.12" strokeWidth="30" r="64" />
-          <circle className="animate-pencil-body-2 stroke-brand-500" transform="rotate(-90)" strokeDashoffset="465" strokeDasharray="464.96 464.96" strokeWidth="10" r="74" />
-          <circle className="animate-pencil-body-3 stroke-brand-700" transform="rotate(-90)" strokeDashoffset="339" strokeDasharray="339.29 339.29" strokeWidth="10" r="54" />
+          <circle
+            className="animate-pencil-body-1 stroke-brand-600"
+            transform="rotate(-90)"
+            strokeDashoffset="402"
+            strokeDasharray="402.12 402.12"
+            strokeWidth="30"
+            r="64"
+          />
+          <circle
+            className="animate-pencil-body-2 stroke-brand-500"
+            transform="rotate(-90)"
+            strokeDashoffset="465"
+            strokeDasharray="464.96 464.96"
+            strokeWidth="10"
+            r="74"
+          />
+          <circle
+            className="animate-pencil-body-3 stroke-brand-700"
+            transform="rotate(-90)"
+            strokeDashoffset="339"
+            strokeDasharray="339.29 339.29"
+            strokeWidth="10"
+            r="54"
+          />
         </g>
 
         {/* The eraser and its metal band. */}

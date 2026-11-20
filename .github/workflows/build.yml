@@ -1,9 +1,9 @@
 name: Build
 
-# Checks every pull request into stage or master: lint, type-check and build.
+# Checks every pull request into stage or master: lint, formatting, type-check and build.
 on:
   pull_request:
-    branches: [ stage, master ]
+    branches: [stage, master]
   workflow_dispatch:
 
 concurrency:
@@ -30,6 +30,10 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      # Fails when a file isn't formatted; run npm run format before committing.
+      - name: Check formatting
+        run: npm run format:check
 
       - name: Build
         run: npm run build

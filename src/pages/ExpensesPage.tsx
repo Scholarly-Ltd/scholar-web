@@ -3,6 +3,7 @@ import { DataTable, deleteAction, editAction, type RowAction, rowIdFromId, useDa
 import { AddButton } from '@/components/ui/AddButton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Select } from '@/components/ui/Input'
+import { ACTION_LABELS, ENTITIES, PAGE_TITLES } from '@/constants/labels'
 import {
   EXPENSE_TYPES,
   ExpenseFormDialog,
@@ -40,13 +41,16 @@ export function ExpensesPage() {
       ...(attachmentUrl
         ? [{ label: 'View attachment', icon: Paperclip, onSelect: () => window.open(attachmentUrl, '_blank', 'noopener,noreferrer') }]
         : []),
-      deleteAction({ confirm, entity: 'expense', name: expense.name, run: () => deleteExpense.mutateAsync(expense.id!) }),
+      deleteAction({ confirm, entity: ENTITIES.expense, name: expense.name, run: () => deleteExpense.mutateAsync(expense.id!) }),
     ]
   }
 
   return (
     <>
-      <PageHeader title="Expenses" actions={canEdit && <AddButton onClick={form.openCreate}>Add expense</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.expenses}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.expense)}</AddButton>}
+      />
 
       <DataTable
         label="Expenses"

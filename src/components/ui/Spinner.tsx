@@ -1,5 +1,6 @@
 import { clsx } from 'clsx'
 import { LoaderCircle } from 'lucide-react'
+import { PROGRESS_MESSAGES } from '@/constants/messages'
 import { PencilLoader } from './PencilLoader'
 
 export function Spinner({ className }: { className?: string }) {
@@ -17,7 +18,7 @@ interface PageSpinnerProps {
  * Centered loader (the drawing pencil) for a whole page or panel that is still loading. Small
  * waits, such as a button's, use Spinner.
  */
-export function PageSpinner({ label = 'Loading…', fullScreen = false }: PageSpinnerProps) {
+export function PageSpinner({ label = PROGRESS_MESSAGES.loading, fullScreen = false }: PageSpinnerProps) {
   return (
     <div
       role="status"

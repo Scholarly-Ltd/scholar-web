@@ -1,17 +1,18 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
 import { Dialog } from '@/components/ui/Dialog'
 import { FormField } from '@/components/ui/FormField'
 import { Input } from '@/components/ui/Input'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels } from '@/constants/labels'
 import { isSuperAdmin } from '@/features/auth'
-import { toOptions, useInstituteOptions } from '@/features/lookups'
+import { InstituteCombobox } from '@/features/lookups'
 import { useAuth } from '@/hooks/useAuth'
 import { applyFieldErrors } from '@/services/api-error'
+import { instituteIdField, requiredText } from '@/utils/validation'
 import { useSaveSection } from '../hooks/useSectionMutations'
 import type { SectionListItem } from '../types/section.types'
 
@@ -20,8 +21,8 @@ import type { SectionListItem } from '../types/section.types'
  */
 function sectionSchema(choosesInstitute: boolean) {
   return z.object({
-    name: z.string().trim().min(1, 'Section name is required.').max(50, 'Use 50 characters or fewer.'),
-    instituteId: choosesInstitute ? z.string().min(1, 'Select an institute.') : z.string(),
+    name: requiredText('Section name is required.', 50),
+    instituteId: instituteIdField(choosesInstitute),
   })
 }
 
@@ -41,11 +42,10 @@ interface SectionFormDialogProps {
 export function SectionFormDialog({ section, onClose }: SectionFormDialogProps) {
   const { user } = useAuth()
   const isEditing = section !== null
+  const labels = formDialogLabels(ENTITIES.section, isEditing)
   // Only super admins pick an institute, and only when creating.
   const choosesInstitute = isSuperAdmin(user) && !isEditing
 
-  const institutes = useInstituteOptions(choosesInstitute)
-  const instituteOptions = useMemo(() => toOptions(institutes.data), [institutes.data])
   const saveSection = useSaveSection()
 
   const {
@@ -75,37 +75,33 @@ export function SectionFormDialog({ section, onClose }: SectionFormDialogProps) 
   return (
     <Dialog
       open
-      size="lg"
-      title={isEditing ? 'Edit section' : 'Add section'}
+      size={DIALOG_SIZES.lg}
+      title={labels.title}
       onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={onClose} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="section-form" loading={isSubmitting}>
-            {isEditing ? 'Save changes' : 'Add section'}
+            {labels.submit}
           </Button>
         </>
       }
     >
       <form id="section-form" onSubmit={onSubmit} noValidate className="space-y-4">
         {choosesInstitute && (
-          <FormField label="Institute" htmlFor="section-institute" error={errors.instituteId?.message} required>
+          <FormField label={FIELD_LABELS.institute} htmlFor="section-institute" error={errors.instituteId?.message} required>
             <Controller
               control={control}
               name="instituteId"
               render={({ field }) => (
-                <Combobox
+                <InstituteCombobox
                   id="section-institute"
                   ref={field.ref}
-                  options={instituteOptions}
                   value={field.value}
                   onValueChange={field.onChange}
                   onBlur={field.onBlur}
-                  loading={institutes.isPending}
-                  placeholder="Search institute"
-                  emptyMessage="No institutes match"
                   invalid={!!errors.instituteId}
                 />
               )}
@@ -113,7 +109,13 @@ export function SectionFormDialog({ section, onClose }: SectionFormDialogProps) 
           </FormField>
         )}
 
-        <FormField label="Name" htmlFor="section-name" error={errors.name?.message} required hint="For example: A, Blue or Morning.">
+        <FormField
+          label={FIELD_LABELS.name}
+          htmlFor="section-name"
+          error={errors.name?.message}
+          required
+          hint="For example: A, Blue or Morning."
+        >
           <Input id="section-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
       </form>

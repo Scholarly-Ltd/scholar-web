@@ -1,26 +1,27 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
 import { Dialog } from '@/components/ui/Dialog'
 import { FormField } from '@/components/ui/FormField'
 import { Input } from '@/components/ui/Input'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels } from '@/constants/labels'
 import { isSuperAdmin } from '@/features/auth'
-import { toOptions, useInstituteOptions } from '@/features/lookups'
+import { InstituteCombobox } from '@/features/lookups'
 import { useAuth } from '@/hooks/useAuth'
 import { applyFieldErrors } from '@/services/api-error'
 import { toApiDateTime, toDateInputValue } from '@/utils/dates'
+import { instituteIdField, requiredText } from '@/utils/validation'
 import { useSaveTestGroup, useTestGroup } from '../hooks/useTestGroupMutations'
 
 function testGroupSchema(choosesInstitute: boolean) {
   return z.object({
-    name: z.string().trim().min(1, 'Name is required.').max(100, 'Use 100 characters or fewer.'),
+    name: requiredText('Name is required.', 100),
     date: z.string(),
-    instituteId: choosesInstitute ? z.string().min(1, 'Select an institute.') : z.string(),
+    instituteId: instituteIdField(choosesInstitute),
   })
 }
 
@@ -38,7 +39,7 @@ export function TestGroupFormDialog({ groupId, onClose }: TestGroupFormDialogPro
   const existing = useTestGroup(groupId)
 
   if (groupId !== undefined && !existing.data) {
-    return <LoadingDialog title="Edit test group" error={existing.error} onClose={onClose} />
+    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.testGroup)} error={existing.error} onClose={onClose} />
   }
 
   const group = existing.data
@@ -60,10 +61,9 @@ function TestGroupFormFields({ groupId, defaults, onClose }: { groupId?: number;
   const { user } = useAuth()
   const choosesInstitute = isSuperAdmin(user)
   const isEditing = groupId !== undefined
+  const labels = formDialogLabels(ENTITIES.testGroup, isEditing)
 
   const saveGroup = useSaveTestGroup()
-  const institutes = useInstituteOptions(choosesInstitute)
-  const instituteOptions = useMemo(() => toOptions(institutes.data), [institutes.data])
 
   const {
     register,
@@ -98,36 +98,33 @@ function TestGroupFormFields({ groupId, defaults, onClose }: { groupId?: number;
   return (
     <Dialog
       open
-      size="lg"
-      title={isEditing ? 'Edit test group' : 'Add test group'}
+      size={DIALOG_SIZES.lg}
+      title={labels.title}
       onClose={close}
       footer={
         <>
-          <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={close} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="test-group-form" loading={isSubmitting}>
-            {isEditing ? 'Save changes' : 'Add test group'}
+            {labels.submit}
           </Button>
         </>
       }
     >
       <form id="test-group-form" onSubmit={onSubmit} noValidate className="space-y-4">
         {choosesInstitute && (
-          <FormField label="Institute" htmlFor="test-group-institute" error={errors.instituteId?.message} required>
+          <FormField label={FIELD_LABELS.institute} htmlFor="test-group-institute" error={errors.instituteId?.message} required>
             <Controller
               control={control}
               name="instituteId"
               render={({ field }) => (
-                <Combobox
+                <InstituteCombobox
                   id="test-group-institute"
                   ref={field.ref}
-                  options={instituteOptions}
                   value={field.value}
                   onValueChange={field.onChange}
                   onBlur={field.onBlur}
-                  loading={institutes.isPending}
-                  placeholder="Search institute"
                   invalid={!!errors.instituteId}
                 />
               )}
@@ -135,11 +132,11 @@ function TestGroupFormFields({ groupId, defaults, onClose }: { groupId?: number;
           </FormField>
         )}
 
-        <FormField label="Name" htmlFor="test-group-name" error={errors.name?.message} required>
+        <FormField label={FIELD_LABELS.name} htmlFor="test-group-name" error={errors.name?.message} required>
           <Input id="test-group-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
 
-        <FormField label="Date" htmlFor="test-group-date" error={errors.date?.message}>
+        <FormField label={FIELD_LABELS.date} htmlFor="test-group-date" error={errors.date?.message}>
           <Input id="test-group-date" type="date" invalid={!!errors.date} {...register('date')} />
         </FormField>
       </form>

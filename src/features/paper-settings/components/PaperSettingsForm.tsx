@@ -10,7 +10,11 @@ import { FormSection } from '@/components/ui/FormSection'
 import { Input, Textarea } from '@/components/ui/Input'
 import { StickyActionBar } from '@/components/ui/StickyActionBar'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, FORM_SECTION_APPEARANCES } from '@/components/ui/variants'
+import { ACTION_LABELS, NO_MATCH_MESSAGES } from '@/constants/labels'
 import { applyFieldErrors } from '@/services/api-error'
+import { optionalText } from '@/utils/validation'
+import { PAPER_SETTINGS_VARIANTS, type PaperSettingsVariant } from '../constants'
 import { useSavePaperSettings } from '../hooks/usePaperSettings'
 import type { PaperSettings, PaperSettingsOptions, PaperSettingsValues } from '../services/paperSettings.service'
 
@@ -37,7 +41,7 @@ const settingsSchema = z.object({
   lineHeight: number(1, 3, false),
   paperFontColor: z.string(),
 
-  instituteAddress: z.string().max(500, 'Use 500 characters or fewer.'),
+  instituteAddress: optionalText(500),
   watermark: z.string(),
   picWatermarkOpacity: number(0.1, 1, false),
   picWatermarkHeight: dimension,
@@ -47,8 +51,8 @@ const settingsSchema = z.object({
 
   mcqsLayout: z.string(),
   numeralStyle: z.string(),
-  importantNote: z.string().max(1000, 'Use 1000 characters or fewer.'),
-  footerText: z.string().max(500, 'Use 500 characters or fewer.'),
+  importantNote: optionalText(1000),
+  footerText: optionalText(500),
 
   showConceptualQuestionMark: z.boolean(),
   hidePhoneNumber: z.boolean(),
@@ -61,7 +65,16 @@ type SettingsForm = z.infer<typeof settingsSchema>
 
 type NumberField = { [K in keyof SettingsForm]: SettingsForm[K] extends number ? K : never }[keyof SettingsForm]
 
-type ChoiceField = 'headerLayout' | 'headerFontStyle' | 'englishTextFontStyle' | 'textFormatting' | 'headingFormatting' | 'paperFontColor' | 'watermark' | 'mcqsLayout' | 'numeralStyle'
+type ChoiceField =
+  | 'headerLayout'
+  | 'headerFontStyle'
+  | 'englishTextFontStyle'
+  | 'textFormatting'
+  | 'headingFormatting'
+  | 'paperFontColor'
+  | 'watermark'
+  | 'mcqsLayout'
+  | 'numeralStyle'
 
 type OptionField = { [K in keyof SettingsForm]: SettingsForm[K] extends boolean ? K : never }[keyof SettingsForm]
 
@@ -124,7 +137,6 @@ function toApiValues(values: SettingsForm): PaperSettingsValues {
  * `page` is the full editor that saves. `sidebar` adjusts this paper only, beside the questions:
  * no logo, no on/off options and no Save or Discard.
  */
-export type PaperSettingsVariant = 'page' | 'sidebar'
 
 interface PaperSettingsFormProps {
   // The institute's saved settings; until there are some, the form shows the API's defaults.
@@ -140,10 +152,10 @@ interface PaperSettingsFormProps {
  * Every paper setting of one institute. Key it by institute, so choosing another starts afresh
  * with that institute's values.
  */
-export function PaperSettingsForm({ settings, options, disabled = false, variant = 'page' }: PaperSettingsFormProps) {
-  const isPage = variant === 'page'
+export function PaperSettingsForm({ settings, options, disabled = false, variant = PAPER_SETTINGS_VARIANTS.page }: PaperSettingsFormProps) {
+  const isPage = variant === PAPER_SETTINGS_VARIANTS.page
   // In a sidebar, sections drop their card padding so the fields get the full width.
-  const sectionAppearance = isPage ? 'card' : 'plain'
+  const sectionAppearance = isPage ? FORM_SECTION_APPEARANCES.card : FORM_SECTION_APPEARANCES.plain
 
   const saveSettings = useSavePaperSettings()
 
@@ -192,7 +204,14 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
 
   const numberField = (name: NumberField, label: string, step = 1) => (
     <FormField label={label} htmlFor={id(name)} error={errors[name]?.message}>
-      <Input id={id(name)} type="number" step={step} inputMode="decimal" invalid={!!errors[name]} {...register(name, { valueAsNumber: true })} />
+      <Input
+        id={id(name)}
+        type="number"
+        step={step}
+        inputMode="decimal"
+        invalid={!!errors[name]}
+        {...register(name, { valueAsNumber: true })}
+      />
     </FormField>
   )
 
@@ -213,8 +232,8 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
             clearable={false}
             disabled={disabled}
             invalid={!!errors[name]}
-            placeholder="Search"
-            emptyMessage="No matches"
+            placeholder={ACTION_LABELS.search}
+            emptyMessage={NO_MATCH_MESSAGES.any}
           />
         )}
       />
@@ -225,7 +244,6 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
     <form onSubmit={onSubmit} noValidate className="space-y-6">
       {/* A disabled fieldset disables every field in it at once. */}
       <fieldset disabled={disabled} className="space-y-6 transition-opacity disabled:opacity-60">
-
         <FormSection title="Layout & Typography" appearance={sectionAppearance}>
           {choiceField('headerLayout', 'Header layout', choices.headerLayouts)}
           {choiceField('headerFontStyle', 'Header font', choices.headerFonts)}
@@ -241,7 +259,12 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
 
         <FormSection title="Watermark & Branding" appearance={sectionAppearance}>
           <div className="col-span-full">
-            <FormField label="Institute address" htmlFor={id('instituteAddress')} error={errors.instituteAddress?.message} hint="Printed under the institute's name.">
+            <FormField
+              label="Institute address"
+              htmlFor={id('instituteAddress')}
+              error={errors.instituteAddress?.message}
+              hint="Printed under the institute's name."
+            >
               <Input id={id('instituteAddress')} invalid={!!errors.instituteAddress} {...register('instituteAddress')} />
             </FormField>
           </div>
@@ -259,7 +282,11 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
             <div className="col-span-full flex items-center gap-3 rounded-lg bg-gray-50 p-3">
               {settings?.logoUrl ? (
                 <>
-                  <img src={settings.logoUrl} alt="Institute logo" className="size-14 rounded-lg border border-gray-200 bg-white object-contain p-1" />
+                  <img
+                    src={settings.logoUrl}
+                    alt="Institute logo"
+                    className="size-14 rounded-lg border border-gray-200 bg-white object-contain p-1"
+                  />
                   <p className="text-sm text-gray-600">The current logo. Change it from the institute's profile.</p>
                 </>
               ) : (
@@ -273,7 +300,12 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
           {choiceField('mcqsLayout', 'MCQs layout', options.mcqsLayouts)}
           {choiceField('numeralStyle', 'Numbering', options.numeralStyles)}
           <div className="col-span-full">
-            <FormField label="Important note" htmlFor={id('importantNote')} error={errors.importantNote?.message} hint="Printed above the questions.">
+            <FormField
+              label="Important note"
+              htmlFor={id('importantNote')}
+              error={errors.importantNote?.message}
+              hint="Printed above the questions."
+            >
               <Textarea id={id('importantNote')} invalid={!!errors.importantNote} {...register('importantNote')} />
             </FormField>
           </div>
@@ -287,7 +319,10 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
         {isPage && (
           <FormSection title="Options" appearance={sectionAppearance}>
             {OPTIONS.map(({ name, label, hint }) => (
-              <label key={name} className="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50 has-checked:border-brand-500/40 has-checked:bg-brand-50/60">
+              <label
+                key={name}
+                className="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50 has-checked:border-brand-500/40 has-checked:bg-brand-50/60"
+              >
                 <Checkbox className="mt-0.5" {...register(name)} />
                 <span>
                   <span className="block text-sm font-medium text-gray-900">{label}</span>
@@ -302,7 +337,7 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
       {isPage && (
         <StickyActionBar className="flex-wrap">
           {saveSettings.isSuccess && !isDirty && <p className="mr-auto text-sm text-green-700">Settings saved.</p>}
-          <Button variant="secondary" onClick={() => reset()} disabled={disabled || !isDirty || isSubmitting}>
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={() => reset()} disabled={disabled || !isDirty || isSubmitting}>
             Discard changes
           </Button>
           <Button type="submit" loading={isSubmitting} disabled={disabled || !isDirty}>

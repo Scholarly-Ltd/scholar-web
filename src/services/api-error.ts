@@ -1,4 +1,5 @@
 import type { FieldValues, Path, UseFormSetError } from 'react-hook-form'
+import { ERROR_MESSAGES } from '@/constants/messages'
 
 /**
  * The API's error body (RFC 9457 ProblemDetails, plus field errors on 400s).
@@ -53,7 +54,7 @@ export function errorMessage(error: unknown): string {
     return error.message
   }
 
-  return 'Something went wrong. Check your connection and try again.'
+  return ERROR_MESSAGES.generic
 }
 
 /**

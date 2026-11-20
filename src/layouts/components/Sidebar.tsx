@@ -1,5 +1,6 @@
 import { clsx } from 'clsx'
 import { NavLink } from 'react-router'
+import { A11Y_LABELS } from '@/constants/labels'
 import { navigation } from '@/constants/navigation'
 import { hasAnyRole } from '@/features/auth'
 import { useAuth } from '@/hooks/useAuth'
@@ -12,12 +13,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     .filter((group) => group.items.length > 0)
 
   return (
-    <nav aria-label="Main" className="space-y-5 px-3 py-4">
+    <nav aria-label={A11Y_LABELS.mainNavigation} className="space-y-5 px-3 py-4">
       {groups.map((group, index) => (
         <div key={group.label ?? index}>
-          {group.label && (
-            <p className="mb-1.5 px-3 text-xs font-semibold tracking-wide text-gray-400 uppercase">{group.label}</p>
-          )}
+          {group.label && <p className="mb-1.5 px-3 text-xs font-semibold tracking-wide text-gray-400 uppercase">{group.label}</p>}
           <ul className="space-y-0.5">
             {group.items.map(({ label, to, icon: Icon }) => (
               <li key={to}>

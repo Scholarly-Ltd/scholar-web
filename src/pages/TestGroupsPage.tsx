@@ -3,13 +3,8 @@ import { useNavigate } from 'react-router'
 import { DataTable, deleteAction, editAction, noRowActions, type RowAction, rowIdFromId, useDataTableState } from '@/components/data-table'
 import { AddButton } from '@/components/ui/AddButton'
 import { EmptyState } from '@/components/ui/EmptyState'
-import {
-  TestGroupFormDialog,
-  type TestGroupListItem,
-  testGroupColumns,
-  useDeleteTestGroup,
-  useTestGroups,
-} from '@/features/test-groups'
+import { ACTION_LABELS, EMPTY_STATE_TEXT, ENTITIES, PAGE_TITLES } from '@/constants/labels'
+import { TestGroupFormDialog, type TestGroupListItem, testGroupColumns, useDeleteTestGroup, useTestGroups } from '@/features/test-groups'
 import { useConfirm } from '@/hooks/useConfirm'
 import { useFormDialog } from '@/hooks/useFormDialog'
 import { useInstituteColumnVisibility } from '@/hooks/useInstituteColumnVisibility'
@@ -30,13 +25,16 @@ export function TestGroupsPage() {
 
   const groupActions = (group: TestGroupListItem): RowAction[] => [
     editAction(() => form.openEdit(group.id!)),
-    { label: 'Add test', icon: FilePlus2, onSelect: () => navigate(paths.testGroupAddTest(group.id!)) },
-    deleteAction({ confirm, entity: 'test group', name: group.name, run: () => deleteGroup.mutateAsync(group.id!) }),
+    { label: ACTION_LABELS.add(ENTITIES.test), icon: FilePlus2, onSelect: () => navigate(paths.testGroupAddTest(group.id!)) },
+    deleteAction({ confirm, entity: ENTITIES.testGroup, name: group.name, run: () => deleteGroup.mutateAsync(group.id!) }),
   ]
 
   return (
     <>
-      <PageHeader title="Test Groups" actions={canEdit && <AddButton onClick={form.openCreate}>Add test group</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.testGroups}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.testGroup)}</AddButton>}
+      />
 
       <DataTable
         label="Test Groups"
@@ -52,7 +50,7 @@ export function TestGroupsPage() {
           <EmptyState
             icon={FileStack}
             title={tableState.isFiltered ? 'No test groups match your search' : 'No test groups yet'}
-            description={tableState.isFiltered ? 'Try a different name.' : 'Add a test group to collect related tests.'}
+            description={tableState.isFiltered ? EMPTY_STATE_TEXT.tryDifferentName : 'Add a test group to collect related tests.'}
           />
         }
       />

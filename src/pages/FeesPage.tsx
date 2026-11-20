@@ -3,11 +3,14 @@ import { useState } from 'react'
 import { DataTable, type RowAction, rowIdFromId, useDataTableState } from '@/components/data-table'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Select } from '@/components/ui/Input'
+import { TONES } from '@/components/ui/variants'
+import { FILTER_LABELS, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import {
+  INVOICE_LABELS,
   INVOICE_STATUS_FILTERS,
+  invoiceColumns,
   InvoiceDetailsDialog,
   type InvoiceListItem,
-  invoiceColumns,
   RecordPaymentDialog,
   toInvoiceFilter,
   useInvoices,
@@ -36,7 +39,7 @@ export function FeesPage() {
 
     return [
       { label: 'View details', icon: Eye, onSelect: () => setViewingId(invoice.id!) },
-      { label: 'Record payment', icon: Banknote, disabled: settled, onSelect: () => setPaying(invoice) },
+      { label: INVOICE_LABELS.recordPayment, icon: Banknote, disabled: settled, onSelect: () => setPaying(invoice) },
       {
         label: 'Send reminder',
         icon: Mail,
@@ -47,12 +50,11 @@ export function FeesPage() {
             message: (
               <>
                 Email a reminder about <strong className="text-gray-900">{invoice.period}</strong> fees to{' '}
-                <strong className="text-gray-900">{invoice.studentName}</strong>'s guardian (or the student, if there's no guardian
-                email)?
+                <strong className="text-gray-900">{invoice.studentName}</strong>'s guardian (or the student, if there's no guardian email)?
               </>
             ),
             confirmLabel: 'Send reminder',
-            tone: 'primary',
+            tone: TONES.primary,
             run: () => sendReminder.mutateAsync(invoice.id!),
           }),
       },
@@ -61,7 +63,7 @@ export function FeesPage() {
 
   return (
     <>
-      <PageHeader title="Fees" />
+      <PageHeader title={PAGE_TITLES.fees} />
 
       <DataTable
         label="Invoices"
@@ -72,11 +74,11 @@ export function FeesPage() {
         getRowId={rowIdFromId}
         selectable
         rowActions={invoiceActions}
-        searchPlaceholder="Search student"
+        searchPlaceholder={SEARCH_PLACEHOLDERS.student}
         toolbar={
           <div className="w-40">
             <Select
-              aria-label="Filter by status"
+              aria-label={FILTER_LABELS.byStatus}
               value={status.key}
               onChange={(event) => tableState.setFilters({ status: event.target.value || null })}
             >

@@ -3,6 +3,7 @@ import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react
 import { authService, type CurrentUser, toCurrentUser } from '@/features/auth'
 import { refreshSession } from '@/services/api-client'
 import { clearTokens, hasSession, onSessionEnded, storeTokens } from '@/services/auth-tokens'
+import { setReportedUser } from '@/services/error-reporting'
 import { AuthContext, type AuthContextValue, type AuthStatus } from './AuthContext'
 
 /**
@@ -46,6 +47,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // The API rejected the refresh cookie mid-session (expired or revoked), or another tab signed out.
   useEffect(() => onSessionEnded(signOutLocally), [signOutLocally])
+
+  // Error reports say whose session they came from (sign-in, reload, sign-out).
+  useEffect(() => setReportedUser(user), [user])
 
   const login = useCallback(async (email: string, password: string) => {
     const auth = await authService.login(email, password)

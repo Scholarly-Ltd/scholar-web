@@ -4,9 +4,11 @@ import { useLocation, useParams } from 'react-router'
 import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { PageSpinner } from '@/components/ui/Spinner'
+import { FIELD_LABELS } from '@/constants/labels'
+import { ERROR_MESSAGES } from '@/constants/messages'
 import { ChapterTopicPicker, useChapters, useCurriculumPath, useTopicPicker } from '@/features/curriculum'
-import { PaperSettingsEditor } from '@/features/paper-settings'
-import { type PaperSection, QuestionMenuDialog } from '@/features/questions'
+import { PAPER_SETTINGS_VARIANTS, PaperSettingsEditor } from '@/features/paper-settings'
+import { type PaperSection, QUESTION_LABELS, QuestionMenuDialog } from '@/features/questions'
 import { LayoutSidebar } from '@/layouts/components/LayoutSidebar'
 import { PageHeader } from '@/layouts/components/PageHeader'
 import { type GeneratePaperQuestionsState, paths } from '@/routes/paths'
@@ -36,7 +38,7 @@ export function PaperQuestionsPage() {
   let topicsPanel
 
   if (path.notFound) {
-    topicsPanel = <Alert>{path.notFound} not found. Go back and choose one from the list.</Alert>
+    topicsPanel = <Alert>{ERROR_MESSAGES.notFoundInList(path.notFound)}</Alert>
   } else if (path.isPending || chapters.isPending) {
     topicsPanel = <PageSpinner label="Loading chapters…" />
   } else if (path.error || chapters.error) {
@@ -52,11 +54,11 @@ export function PaperQuestionsPage() {
     <>
       <LayoutSidebar>
         <h2 className="mb-4 text-lg font-semibold text-gray-900">Paper settings</h2>
-        <PaperSettingsEditor variant="sidebar" />
+        <PaperSettingsEditor variant={PAPER_SETTINGS_VARIANTS.sidebar} />
       </LayoutSidebar>
 
       <PageHeader
-        title="Questions"
+        title={FIELD_LABELS.questions}
         description={
           sections.length > 0
             ? `${totalQuestions} ${totalQuestions === 1 ? 'question' : 'questions'} · ${totalMarks} ${totalMarks === 1 ? 'mark' : 'marks'}`
@@ -66,7 +68,7 @@ export function PaperQuestionsPage() {
         actions={
           <Button onClick={() => setQuestionMenuOpen(true)}>
             <ListChecks aria-hidden className="size-4" />
-            Question menu
+            {QUESTION_LABELS.menu}
           </Button>
         }
       />

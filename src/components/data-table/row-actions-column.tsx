@@ -1,4 +1,5 @@
 import type { ColumnDef, RowData } from '@tanstack/react-table'
+import { A11Y_LABELS } from '@/constants/labels'
 import { RowActionsMenu } from './RowActionsMenu'
 import { createDataTableColumnHelper, type DataTableFeatures } from './table-hook'
 
@@ -10,7 +11,7 @@ export function rowActionsColumn<TData extends RowData>(): ColumnDef<DataTableFe
     enableSorting: false,
     enableHiding: false,
     meta: { headerClassName: 'w-12 px-1', cellClassName: 'w-12 px-1' },
-    header: () => <span className="sr-only">Actions</span>,
+    header: () => <span className="sr-only">{A11Y_LABELS.rowActionsColumn}</span>,
     cell: ({ row, table }) => <RowActionsMenu actions={table.options.meta?.rowActions?.(row.original) ?? []} />,
   })
 }

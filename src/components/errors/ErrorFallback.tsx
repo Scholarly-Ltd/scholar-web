@@ -4,6 +4,8 @@ import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
 import { isRouteErrorResponse } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { PageSpinner } from '@/components/ui/Spinner'
+import { ACTION_LABELS } from '@/constants/labels'
+import { ERROR_MESSAGES, PROGRESS_MESSAGES } from '@/constants/messages'
 import { ROUTES } from '@/routes/paths'
 import { isChunkLoadError, isReloadingForNewBuild, onReloadForNewBuild, reloadForNewBuild } from '@/services/stale-build'
 
@@ -12,23 +14,23 @@ type ErrorKind = 'updating' | 'offline' | 'loadFailed' | 'notFound' | 'unexpecte
 const messages: Record<Exclude<ErrorKind, 'updating'>, { icon: LucideIcon; title: string; description: string }> = {
   offline: {
     icon: WifiOff,
-    title: "You're offline",
-    description: "This page couldn't be loaded. It will open as soon as your connection is back.",
+    title: ERROR_MESSAGES.offlineTitle,
+    description: ERROR_MESSAGES.offlineDescription,
   },
   loadFailed: {
     icon: RefreshCw,
-    title: "This page couldn't be loaded",
-    description: 'Scholar may have just been updated, or the connection dropped for a moment. Reload to try again.',
+    title: ERROR_MESSAGES.loadFailedTitle,
+    description: ERROR_MESSAGES.loadFailedDescription,
   },
   notFound: {
     icon: FileQuestion,
-    title: 'Page not found',
-    description: "The page you're looking for doesn't exist or has moved.",
+    title: ERROR_MESSAGES.notFoundTitle,
+    description: ERROR_MESSAGES.notFoundDescription,
   },
   unexpected: {
     icon: TriangleAlert,
-    title: 'Something went wrong',
-    description: 'An unexpected error stopped this page from working. Reload to try again; if it keeps happening, let your administrator know.',
+    title: ERROR_MESSAGES.unexpectedTitle,
+    description: ERROR_MESSAGES.unexpectedDescription,
   },
 }
 
@@ -86,7 +88,7 @@ export function ErrorFallback({ error, fullScreen = false }: ErrorFallbackProps)
   }, [kind])
 
   if (kind === 'updating') {
-    return <PageSpinner label="Updating Scholar to the latest version…" fullScreen={fullScreen} />
+    return <PageSpinner label={PROGRESS_MESSAGES.updating} fullScreen={fullScreen} />
   }
 
   const { icon: Icon, title, description } = messages[kind]
@@ -103,12 +105,12 @@ export function ErrorFallback({ error, fullScreen = false }: ErrorFallbackProps)
         {kind !== 'notFound' && (
           <Button onClick={() => window.location.reload()}>
             <RefreshCw aria-hidden className="size-4" />
-            {kind === 'offline' ? 'Try again' : 'Reload page'}
+            {kind === 'offline' ? ACTION_LABELS.tryAgain : ACTION_LABELS.reloadPage}
           </Button>
         )}
         {/* A full page load, not a router link: it also clears whatever state broke. */}
         <a href={ROUTES.home} className="text-sm font-medium text-brand-600 hover:text-brand-700">
-          Go to the dashboard
+          {ACTION_LABELS.goToDashboard}
         </a>
       </div>
 
@@ -119,11 +121,16 @@ export function ErrorFallback({ error, fullScreen = false }: ErrorFallbackProps)
 
 // Development builds only: the error itself, so it can be fixed without opening the console.
 function ErrorDetails({ error }: { error: unknown }) {
-  const text = error instanceof Error ? (error.stack ?? error.message) : isRouteErrorResponse(error) ? `${error.status} ${error.statusText}` : String(error)
+  const text =
+    error instanceof Error
+      ? (error.stack ?? error.message)
+      : isRouteErrorResponse(error)
+        ? `${error.status} ${error.statusText}`
+        : String(error)
 
   return (
     <details className="mt-4 w-full max-w-2xl text-left">
-      <summary className="cursor-pointer text-xs font-medium text-gray-500">Error details (development only)</summary>
+      <summary className="cursor-pointer text-xs font-medium text-gray-500">{ERROR_MESSAGES.detailsSummary}</summary>
       <pre className="mt-2 overflow-auto rounded-lg bg-gray-900 p-3 text-xs whitespace-pre-wrap text-gray-100">{text}</pre>
     </details>
   )

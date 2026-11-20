@@ -3,16 +3,19 @@ import { useMemo } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
 import { Button } from '@/components/ui/Button'
-import { Combobox, MultiCombobox } from '@/components/ui/Combobox'
+import { MultiCombobox } from '@/components/ui/Combobox'
 import { Dialog } from '@/components/ui/Dialog'
 import { FormField } from '@/components/ui/FormField'
 import { Input } from '@/components/ui/Input'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels, NO_MATCH_MESSAGES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { isSuperAdmin } from '@/features/auth'
-import { toOptions, useInstituteOptions, useInstituteSectionOptions } from '@/features/lookups'
+import { InstituteCombobox, toOptions, useInstituteSectionOptions } from '@/features/lookups'
 import { useAuth } from '@/hooks/useAuth'
 import { applyFieldErrors } from '@/services/api-error'
+import { instituteIdField, requiredText } from '@/utils/validation'
 import { useClass, useSaveClass } from '../hooks/useClassMutations'
 
 /**
@@ -21,8 +24,8 @@ import { useClass, useSaveClass } from '../hooks/useClassMutations'
  */
 function classSchema(choosesInstitute: boolean) {
   return z.object({
-    name: z.string().trim().min(1, 'Class name is required.').max(50, 'Use 50 characters or fewer.'),
-    instituteId: choosesInstitute ? z.string().min(1, 'Select an institute.') : z.string(),
+    name: requiredText('Class name is required.', 50),
+    instituteId: instituteIdField(choosesInstitute),
     sectionIds: z.array(z.string()).min(1, 'Select at least one section.'),
   })
 }
@@ -41,7 +44,7 @@ export function ClassFormDialog({ classId, onClose }: ClassFormDialogProps) {
   const existing = useClass(classId)
 
   if (classId !== undefined && !existing.data) {
-    return <LoadingDialog title="Edit class" error={existing.error} onClose={onClose} />
+    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.class)} error={existing.error} onClose={onClose} />
   }
 
   return (
@@ -61,6 +64,7 @@ function ClassFormFields({ classId, defaults, onClose }: { classId?: number; def
   const { user } = useAuth()
   const choosesInstitute = isSuperAdmin(user)
   const isEditing = classId !== undefined
+  const labels = formDialogLabels(ENTITIES.class, isEditing)
 
   const saveClass = useSaveClass()
 
@@ -74,11 +78,9 @@ function ClassFormFields({ classId, defaults, onClose }: { classId?: number; def
   } = useForm<ClassForm>({ resolver: zodResolver(classSchema(choosesInstitute)), defaultValues: defaults })
 
   const instituteId = Number(useWatch({ control, name: 'instituteId' })) || undefined
-  const institutes = useInstituteOptions(choosesInstitute)
   // Admins get their own institute's sections; a super admin's wait for an institute.
   const sections = useInstituteSectionOptions(instituteId, !choosesInstitute || instituteId !== undefined)
 
-  const instituteOptions = useMemo(() => toOptions(institutes.data), [institutes.data])
   const sectionOptions = useMemo(() => toOptions(sections.data), [sections.data])
 
   const waitingForInstitute = choosesInstitute && instituteId === undefined
@@ -104,31 +106,30 @@ function ClassFormFields({ classId, defaults, onClose }: { classId?: number; def
   return (
     <Dialog
       open
-      size="lg"
-      title={isEditing ? 'Edit class' : 'Add class'}
+      size={DIALOG_SIZES.lg}
+      title={labels.title}
       onClose={close}
       footer={
         <>
-          <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={close} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="class-form" loading={isSubmitting}>
-            {isEditing ? 'Save changes' : 'Add class'}
+            {labels.submit}
           </Button>
         </>
       }
     >
       <form id="class-form" onSubmit={onSubmit} noValidate className="space-y-4">
         {choosesInstitute && (
-          <FormField label="Institute" htmlFor="class-institute" error={errors.instituteId?.message} required>
+          <FormField label={FIELD_LABELS.institute} htmlFor="class-institute" error={errors.instituteId?.message} required>
             <Controller
               control={control}
               name="instituteId"
               render={({ field }) => (
-                <Combobox
+                <InstituteCombobox
                   id="class-institute"
                   ref={field.ref}
-                  options={instituteOptions}
                   value={field.value}
                   onValueChange={(value) => {
                     field.onChange(value)
@@ -136,9 +137,6 @@ function ClassFormFields({ classId, defaults, onClose }: { classId?: number; def
                     setValue('sectionIds', [])
                   }}
                   onBlur={field.onBlur}
-                  loading={institutes.isPending}
-                  placeholder="Search institute"
-                  emptyMessage="No institutes match"
                   invalid={!!errors.instituteId}
                 />
               )}
@@ -146,12 +144,18 @@ function ClassFormFields({ classId, defaults, onClose }: { classId?: number; def
           </FormField>
         )}
 
-        <FormField label="Name" htmlFor="class-name" error={errors.name?.message} required hint="For example: Grade 5, Class 9 or O Level.">
+        <FormField
+          label={FIELD_LABELS.name}
+          htmlFor="class-name"
+          error={errors.name?.message}
+          required
+          hint="For example: Grade 5, Class 9 or O Level."
+        >
           <Input id="class-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
 
         <FormField
-          label="Sections"
+          label={FIELD_LABELS.sections}
           htmlFor="class-sections"
           error={errors.sectionIds?.message}
           required
@@ -170,8 +174,8 @@ function ClassFormFields({ classId, defaults, onClose }: { classId?: number; def
                 onBlur={field.onBlur}
                 disabled={waitingForInstitute}
                 loading={!waitingForInstitute && sections.isPending}
-                placeholder="Search sections"
-                emptyMessage={sectionOptions?.length === 0 ? 'No sections yet. Add one on the Sections page.' : 'No sections match'}
+                placeholder={SEARCH_PLACEHOLDERS.sections}
+                emptyMessage={sectionOptions?.length === 0 ? 'No sections yet. Add one on the Sections page.' : NO_MATCH_MESSAGES.sections}
                 invalid={!!errors.sectionIds}
               />
             )}

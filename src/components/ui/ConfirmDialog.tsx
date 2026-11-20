@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import { ACTION_LABELS } from '@/constants/labels'
 import { Button } from './Button'
 import { Dialog } from './Dialog'
+import { BUTTON_VARIANTS, type ConfirmTone, TONES } from './variants'
 
 interface ConfirmDialogProps {
   open: boolean
@@ -10,7 +12,7 @@ interface ConfirmDialogProps {
   /**
    * `danger` for destructive actions (delete, deactivate); `primary` for the rest.
    */
-  tone?: 'danger' | 'primary'
+  tone?: ConfirmTone
   loading?: boolean
   onConfirm: () => void
   onClose: () => void
@@ -20,8 +22,8 @@ export function ConfirmDialog({
   open,
   title,
   message,
-  confirmLabel = 'Delete',
-  tone = 'danger',
+  confirmLabel = ACTION_LABELS.delete,
+  tone = TONES.danger,
   loading = false,
   onConfirm,
   onClose,
@@ -33,8 +35,8 @@ export function ConfirmDialog({
       onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={loading}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={onClose} disabled={loading}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button variant={tone} onClick={onConfirm} loading={loading}>
             {confirmLabel}

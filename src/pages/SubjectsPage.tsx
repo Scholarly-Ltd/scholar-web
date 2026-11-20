@@ -2,6 +2,7 @@ import { BookOpenCheck } from 'lucide-react'
 import { DataTable, deleteAction, editAction, noRowActions, type RowAction, rowIdFromId, useDataTableState } from '@/components/data-table'
 import { AddButton } from '@/components/ui/AddButton'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, PAGE_TITLES } from '@/constants/labels'
 import { type InstituteSubjectListItem, SubjectFormDialog, subjectColumns, useDeleteSubject, useSubjects } from '@/features/subjects'
 import { useConfirm } from '@/hooks/useConfirm'
 import { useFormDialog } from '@/hooks/useFormDialog'
@@ -23,7 +24,7 @@ export function SubjectsPage() {
     editAction(() => form.openEdit(subject.id!)),
     deleteAction({
       confirm,
-      entity: 'subject',
+      entity: ENTITIES.subject,
       name: subject.name,
       warning: "A subject used by a subject group, exam or test can't be deleted.",
       run: () => deleteSubject.mutateAsync(subject.id!),
@@ -32,10 +33,13 @@ export function SubjectsPage() {
 
   return (
     <>
-      <PageHeader title="Subjects" actions={canEdit && <AddButton onClick={form.openCreate}>Add subject</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.subjects}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.subject)}</AddButton>}
+      />
 
       <DataTable
-        label="Subjects"
+        label={FIELD_LABELS.subjects}
         columns={subjectColumns}
         query={subjects}
         state={tableState}

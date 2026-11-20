@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import type { Chapter } from '../types/curriculum.types'
 import { useSelectionSet } from '@/hooks/useSelectionSet'
 
-
 /**
  * The state behind a <ChapterTopicPicker>: which topics are ticked and which chapters are open.
  * The page holds it, so it can use the selection itself (Next, the paper's questions) and drive

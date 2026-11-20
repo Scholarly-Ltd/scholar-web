@@ -6,10 +6,14 @@ import { Dialog } from '@/components/ui/Dialog'
 import { FormField } from '@/components/ui/FormField'
 import { Input, Select, Textarea } from '@/components/ui/Input'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, FIELD_LABELS } from '@/constants/labels'
 import { PAYMENT_METHODS } from '@/constants/payment-methods'
 import { applyFieldErrors } from '@/services/api-error'
 import { todayInputValue } from '@/utils/dates'
 import { formatMoney } from '@/utils/format'
+import { optionalText } from '@/utils/validation'
+import { INVOICE_LABELS } from '../constants'
 import { useRecordPayment } from '../hooks/useInvoiceActions'
 import type { InvoiceListItem } from '../types/invoice.types'
 
@@ -25,7 +29,7 @@ function paymentSchema(balance: number) {
       .refine((value) => Number(value) <= balance, `That's more than the balance of ${formatMoney(balance)}.`),
     paidOn: z.string().min(1, 'Select the payment date.'),
     method: z.enum(PAYMENT_METHODS),
-    note: z.string().max(500, 'Use 500 characters or fewer.'),
+    note: optionalText(500),
   })
 }
 
@@ -68,16 +72,16 @@ export function RecordPaymentDialog({ invoice, onClose }: { invoice: InvoiceList
   return (
     <Dialog
       open
-      size="lg"
-      title="Record payment"
+      size={DIALOG_SIZES.lg}
+      title={INVOICE_LABELS.recordPayment}
       onClose={close}
       footer={
         <>
-          <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={close} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="payment-form" loading={isSubmitting}>
-            Record payment
+            {INVOICE_LABELS.recordPayment}
           </Button>
         </>
       }
@@ -88,8 +92,16 @@ export function RecordPaymentDialog({ invoice, onClose }: { invoice: InvoiceList
         </p>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Amount (Rs.)" htmlFor="payment-amount" error={errors.amount?.message} required>
-            <Input id="payment-amount" type="number" inputMode="decimal" min="0" step="0.01" invalid={!!errors.amount} {...register('amount')} />
+          <FormField label={FIELD_LABELS.amount} htmlFor="payment-amount" error={errors.amount?.message} required>
+            <Input
+              id="payment-amount"
+              type="number"
+              inputMode="decimal"
+              min="0"
+              step="0.01"
+              invalid={!!errors.amount}
+              {...register('amount')}
+            />
           </FormField>
 
           <FormField label="Paid on" htmlFor="payment-date" error={errors.paidOn?.message} required>

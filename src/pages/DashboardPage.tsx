@@ -2,6 +2,7 @@ import { clsx } from 'clsx'
 import { Building2, CircleCheck, FileQuestion, FileStack, FileText, GraduationCap, Users } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { PageSpinner } from '@/components/ui/Spinner'
+import { FIELD_LABELS, PAGE_TITLES } from '@/constants/labels'
 import { type Stat, StatCard, useDashboard } from '@/features/dashboard'
 import { useAuth } from '@/hooks/useAuth'
 import { PageHeader } from '@/layouts/components/PageHeader'
@@ -23,7 +24,7 @@ export function DashboardPage() {
 
   if (error) {
     // Reported by the query client's toast, with Try again; the page keeps its heading.
-    return <PageHeader title={greeting} documentTitle="Dashboard" />
+    return <PageHeader title={greeting} documentTitle={PAGE_TITLES.dashboard} />
   }
 
   const totalInstitutes = data.totalInstitutes ?? 0
@@ -31,23 +32,28 @@ export function DashboardPage() {
 
   const stats: Stat[] = data.isSuperAdmin
     ? [
-        { label: 'Institutes', value: totalInstitutes, icon: Building2 },
+        { label: FIELD_LABELS.institutes, value: totalInstitutes, icon: Building2 },
         { label: 'Active institutes', value: activeInstitutes, hint: `of ${totalInstitutes} institutes`, icon: CircleCheck },
-        { label: 'Students', value: data.totalStudents ?? 0, icon: GraduationCap },
-        { label: 'Questions', value: data.totalQuestions ?? 0, icon: FileQuestion },
+        { label: FIELD_LABELS.students, value: data.totalStudents ?? 0, icon: GraduationCap },
+        { label: FIELD_LABELS.questions, value: data.totalQuestions ?? 0, icon: FileQuestion },
         { label: 'Papers', value: data.totalTests ?? 0, hint: `${data.testsThisMonth ?? 0} this month`, icon: FileText },
         { label: 'Past papers', value: data.totalPastPapers ?? 0, icon: FileStack },
       ]
     : [
-        { label: 'Students', value: data.totalStudents ?? 0, hint: `${data.studentsThisMonth ?? 0} joined this month`, icon: GraduationCap },
-        { label: 'Teachers', value: data.totalTeachers ?? 0, icon: Users },
+        {
+          label: FIELD_LABELS.students,
+          value: data.totalStudents ?? 0,
+          hint: `${data.studentsThisMonth ?? 0} joined this month`,
+          icon: GraduationCap,
+        },
+        { label: FIELD_LABELS.teachers, value: data.totalTeachers ?? 0, icon: Users },
         { label: 'Papers', value: data.totalTests ?? 0, hint: `${data.testsThisMonth ?? 0} this month`, icon: FileText },
-        { label: 'Questions', value: data.totalQuestions ?? 0, icon: FileQuestion },
+        { label: FIELD_LABELS.questions, value: data.totalQuestions ?? 0, icon: FileQuestion },
       ]
 
   return (
     <>
-      <PageHeader title={greeting} documentTitle="Dashboard" description="Here's what's happening at a glance." />
+      <PageHeader title={greeting} documentTitle={PAGE_TITLES.dashboard} description="Here's what's happening at a glance." />
 
       {/* One row on laptops and up: six cards for super admins, four for everyone else. */}
       <div className={clsx('grid gap-4 sm:grid-cols-2', stats.length > 4 ? 'lg:grid-cols-3 xl:grid-cols-6' : 'xl:grid-cols-4')}>
@@ -58,7 +64,7 @@ export function DashboardPage() {
 
       {/* Thirds on full-size screens: a chart is as wide as two of the six stat cards above. */}
       <div className="mt-6 grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-        <Suspense fallback={<ChartPlaceholder title="Questions" />}>
+        <Suspense fallback={<ChartPlaceholder title={FIELD_LABELS.questions} />}>
           <QuestionTypesChart
             mcqs={data.totalMcqs ?? 0}
             shortQuestions={data.totalShortQuestions ?? 0}

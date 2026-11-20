@@ -1,3 +1,4 @@
+export { InstituteCombobox } from './components/InstituteCombobox'
 export { lookupKeys } from './hooks/lookupKeys'
 export { useClassOptions } from './hooks/useClassOptions'
 export { useCurriculumSubjectOptions } from './hooks/useCurriculumSubjectOptions'

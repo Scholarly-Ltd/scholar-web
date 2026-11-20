@@ -2,6 +2,8 @@ import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/Button'
+import { BUTTON_SIZES, BUTTON_VARIANTS } from '@/components/ui/variants'
+import { ACTION_LABELS, documentTitle as toDocumentTitle } from '@/constants/labels'
 
 interface PageHeaderProps {
   title: string
@@ -23,7 +25,7 @@ export function PageHeader({ title, description, actions, backTo, documentTitle 
   return (
     <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
       {/* React moves it into <head>, so each page names the tab and screen readers announce it. */}
-      <title>{`${documentTitle} · Scholar`}</title>
+      <title>{toDocumentTitle(documentTitle)}</title>
       <div className="flex items-start gap-3">
         {backTo && <BackButton fallback={backTo} />}
         <div>
@@ -42,7 +44,13 @@ function BackButton({ fallback }: { fallback: string }) {
   const hasPreviousPage = useLocation().key !== 'default'
 
   return (
-    <Button variant="ghost" size="icon" aria-label="Back" className="-ml-2" onClick={() => (hasPreviousPage ? navigate(-1) : navigate(fallback))}>
+    <Button
+      variant={BUTTON_VARIANTS.ghost}
+      size={BUTTON_SIZES.icon}
+      aria-label={ACTION_LABELS.back}
+      className="-ml-2"
+      onClick={() => (hasPreviousPage ? navigate(-1) : navigate(fallback))}
+    >
       <ArrowLeft aria-hidden className="size-5" />
     </Button>
   )

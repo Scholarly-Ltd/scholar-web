@@ -1,7 +1,10 @@
 import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, FIELD_LABELS } from '@/constants/labels'
 import { formatDate, formatMoney } from '@/utils/format'
+import { INVOICE_LABELS } from '../constants'
 import { useInvoice } from '../hooks/useInvoiceActions'
 import { InvoiceStatusBadge } from './InvoiceStatusBadge'
 
@@ -19,12 +22,12 @@ export function InvoiceDetailsDialog({ invoiceId, onClose }: { invoiceId: number
   return (
     <Dialog
       open
-      size="lg"
+      size={DIALOG_SIZES.lg}
       title={`Invoice · ${period}`}
       onClose={onClose}
       footer={
-        <Button variant="secondary" onClick={onClose}>
-          Close
+        <Button variant={BUTTON_VARIANTS.secondary} onClick={onClose}>
+          {ACTION_LABELS.close}
         </Button>
       }
     >
@@ -33,14 +36,16 @@ export function InvoiceDetailsDialog({ invoiceId, onClose }: { invoiceId: number
           <div>
             <p className="font-medium text-gray-900">{studentName}</p>
             <p className="text-gray-500">{[rollNumber && `Roll no. ${rollNumber}`, classLabel].filter(Boolean).join(' · ') || '—'}</p>
-            <p className="mt-1 text-gray-500">Due {formatDate(dueDate)}</p>
+            <p className="mt-1 text-gray-500">
+              {INVOICE_LABELS.due} {formatDate(dueDate)}
+            </p>
           </div>
           <InvoiceStatusBadge status={status} isOverdue={isOverdue} />
         </div>
 
         <section aria-labelledby="invoice-items">
           <h3 id="invoice-items" className="mb-2 text-xs font-medium tracking-wide text-gray-500 uppercase">
-            Fees
+            {FIELD_LABELS.fees}
           </h3>
           <table className="w-full">
             <tbody className="divide-y divide-gray-100">
@@ -52,9 +57,9 @@ export function InvoiceDetailsDialog({ invoiceId, onClose }: { invoiceId: number
               ))}
             </tbody>
             <tfoot className="border-t border-gray-200">
-              <Total label="Total" value={total} />
-              <Total label="Paid" value={paid} />
-              <Total label="Balance" value={balance} strong />
+              <Total label={INVOICE_LABELS.total} value={total} />
+              <Total label={INVOICE_LABELS.paid} value={paid} />
+              <Total label={INVOICE_LABELS.balance} value={balance} strong />
             </tfoot>
           </table>
         </section>

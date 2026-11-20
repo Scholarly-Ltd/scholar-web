@@ -1,5 +1,7 @@
 import { LogOut } from 'lucide-react'
 import { useState } from 'react'
+import { A11Y_LABELS, ACTION_LABELS } from '@/constants/labels'
+import { PROGRESS_MESSAGES } from '@/constants/messages'
 import { useAuth } from '@/hooks/useAuth'
 import { initials } from '@/utils/format'
 
@@ -19,7 +21,7 @@ export function UserMenu() {
         <span className="inline-flex size-9 items-center justify-center rounded-full bg-brand-600 text-sm font-medium text-white">
           {initials(displayName)}
         </span>
-        <span className="sr-only">Open user menu</span>
+        <span className="sr-only">{A11Y_LABELS.openUserMenu}</span>
       </summary>
 
       <div className="absolute right-0 z-50 mt-2 w-60 divide-y divide-gray-100 rounded-lg border border-gray-100 bg-white shadow-lg">
@@ -38,7 +40,7 @@ export function UserMenu() {
             className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 disabled:opacity-60"
           >
             <LogOut aria-hidden className="size-4" />
-            {signingOut ? 'Signing out…' : 'Sign out'}
+            {signingOut ? PROGRESS_MESSAGES.signingOut : ACTION_LABELS.signOut}
           </button>
         </div>
       </div>

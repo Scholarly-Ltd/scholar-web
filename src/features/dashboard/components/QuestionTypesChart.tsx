@@ -1,4 +1,5 @@
 import { Pie, PieChart, Tooltip } from 'recharts'
+import { FIELD_LABELS } from '@/constants/labels'
 
 interface QuestionTypesChartProps {
   mcqs: number
@@ -30,7 +31,7 @@ export function QuestionTypesChart({ mcqs, shortQuestions, longQuestions }: Ques
 
   return (
     <section className="@container rounded-xl border border-gray-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-gray-900">Questions</h2>
+      <h2 className="text-base font-semibold text-gray-900">{FIELD_LABELS.questions}</h2>
 
       {total === 0 ? (
         <p className="py-14 text-center text-sm text-gray-500">No questions yet.</p>

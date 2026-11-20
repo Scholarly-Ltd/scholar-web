@@ -21,10 +21,7 @@ export function useFormDialog<TTarget = number>() {
 
   const openCreate = useCallback(() => setState(({ opening }) => ({ isOpen: true, editing: null, opening: opening + 1 })), [])
 
-  const openEdit = useCallback(
-    (editing: TTarget) => setState(({ opening }) => ({ isOpen: true, editing, opening: opening + 1 })),
-    [],
-  )
+  const openEdit = useCallback((editing: TTarget) => setState(({ opening }) => ({ isOpen: true, editing, opening: opening + 1 })), [])
 
   const close = useCallback(() => setState(({ opening }) => ({ isOpen: false, editing: null, opening })), [])
 

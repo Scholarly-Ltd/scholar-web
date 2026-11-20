@@ -2,6 +2,7 @@ import { Building2 } from 'lucide-react'
 import { DataTable, editAction, type RowAction, rowIdFromId, toggleActiveAction, useDataTableState } from '@/components/data-table'
 import { AddButton } from '@/components/ui/AddButton'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ACTION_LABELS, EMPTY_STATE_TEXT, ENTITIES, FIELD_LABELS, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { InstituteFormDialog, type InstituteListItem, instituteColumns, useInstitutes, useSetInstituteActive } from '@/features/institutes'
 import { useConfirm } from '@/hooks/useConfirm'
 import { useFormDialog } from '@/hooks/useFormDialog'
@@ -20,7 +21,7 @@ export function InstitutesPage() {
     toggleActiveAction({
       confirm,
       active: institute.isActive,
-      entity: 'institute',
+      entity: ENTITIES.institute,
       name: institute.name,
       run: (active) => setActive.mutateAsync({ id: institute.id!, active }),
     }),
@@ -28,22 +29,25 @@ export function InstitutesPage() {
 
   return (
     <>
-      <PageHeader title="Institutes" actions={<AddButton onClick={form.openCreate}>Add institute</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.institutes}
+        actions={<AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.institute)}</AddButton>}
+      />
 
       <DataTable
-        label="Institutes"
+        label={FIELD_LABELS.institutes}
         columns={instituteColumns}
         query={institutes}
         state={tableState}
         getRowId={rowIdFromId}
         selectable
         rowActions={instituteActions}
-        searchPlaceholder="Search institute"
+        searchPlaceholder={SEARCH_PLACEHOLDERS.institute}
         emptyState={
           <EmptyState
             icon={Building2}
             title={tableState.isFiltered ? 'No institutes match your search' : 'No institutes yet'}
-            description={tableState.isFiltered ? 'Try a different name.' : 'Add an institute and its admin account.'}
+            description={tableState.isFiltered ? EMPTY_STATE_TEXT.tryDifferentName : 'Add an institute and its admin account.'}
           />
         }
       />

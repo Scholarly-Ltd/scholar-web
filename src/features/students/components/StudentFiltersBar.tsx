@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Combobox } from '@/components/ui/Combobox'
 import { Select } from '@/components/ui/Input'
+import { FILTER_LABELS, NO_MATCH_MESSAGES, STATUS_LABELS } from '@/constants/labels'
 import { toOptions, useClassOptions, useSectionOptions } from '@/features/lookups'
 import type { StudentFilterKey } from '../types/student.types'
 
@@ -35,7 +36,7 @@ export function StudentFiltersBar({ values, onChange }: StudentFiltersBarProps) 
           onValueChange={(value) => onChange({ classId: value || null, section: null })}
           loading={classes.isPending}
           placeholder="All classes"
-          emptyMessage="No classes match"
+          emptyMessage={NO_MATCH_MESSAGES.classes}
         />
       </div>
 
@@ -46,16 +47,20 @@ export function StudentFiltersBar({ values, onChange }: StudentFiltersBarProps) 
           value={values.section}
           onValueChange={(value) => onChange({ section: value || null })}
           loading={sectionOptions === undefined}
-          placeholder="All sections"
-          emptyMessage="No sections match"
+          placeholder={FILTER_LABELS.allSections}
+          emptyMessage={NO_MATCH_MESSAGES.sections}
         />
       </div>
 
       <div className="w-36">
-        <Select aria-label="Filter by status" value={values.status} onChange={(event) => onChange({ status: event.target.value || null })}>
-          <option value="">All statuses</option>
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
+        <Select
+          aria-label={FILTER_LABELS.byStatus}
+          value={values.status}
+          onChange={(event) => onChange({ status: event.target.value || null })}
+        >
+          <option value="">{FILTER_LABELS.allStatuses}</option>
+          <option value="active">{STATUS_LABELS.active}</option>
+          <option value="inactive">{STATUS_LABELS.inactive}</option>
         </Select>
       </div>
     </>

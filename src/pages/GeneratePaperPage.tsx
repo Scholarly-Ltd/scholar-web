@@ -2,6 +2,7 @@ import { Building2 } from 'lucide-react'
 import { CardGrid } from '@/components/ui/CardGrid'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { MonogramCard, MonogramCardSkeleton } from '@/components/ui/MonogramCard'
+import { PAGE_TITLES } from '@/constants/labels'
 import { useBoards } from '@/features/curriculum'
 import { PageHeader } from '@/layouts/components/PageHeader'
 import { paths } from '@/routes/paths'
@@ -14,7 +15,7 @@ export function GeneratePaperPage() {
 
   return (
     <>
-      <PageHeader title="Generate Paper" description="Choose an examination board to start." />
+      <PageHeader title={PAGE_TITLES.generatePaper} description="Choose an examination board to start." />
 
       <CardGrid
         label="Examination boards"
@@ -23,7 +24,12 @@ export function GeneratePaperPage() {
         error={boards.error}
         getKey={(board) => board.id}
         renderItem={(board) => (
-          <MonogramCard title={board.name} eyebrow="Examination Board" actionLabel="Explore Grades" to={paths.generatePaperGrades(board.name)} />
+          <MonogramCard
+            title={board.name}
+            eyebrow="Examination Board"
+            actionLabel="Explore Grades"
+            to={paths.generatePaperGrades(board.name)}
+          />
         )}
         skeleton={<MonogramCardSkeleton />}
         emptyState={

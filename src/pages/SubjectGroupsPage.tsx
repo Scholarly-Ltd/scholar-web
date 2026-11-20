@@ -2,6 +2,7 @@ import { ClipboardList } from 'lucide-react'
 import { DataTable, deleteAction, editAction, noRowActions, type RowAction, rowIdFromId, useDataTableState } from '@/components/data-table'
 import { AddButton } from '@/components/ui/AddButton'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ACTION_LABELS, EMPTY_STATE_TEXT, ENTITIES, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import {
   SubjectGroupFormDialog,
   type SubjectGroupListItem,
@@ -29,7 +30,7 @@ export function SubjectGroupsPage() {
     editAction(() => form.openEdit(group.id!)),
     deleteAction({
       confirm,
-      entity: 'subject group',
+      entity: ENTITIES.subjectGroup,
       name: group.name,
       warning: "A group used by a test can't be deleted.",
       run: () => deleteGroup.mutateAsync(group.id!),
@@ -38,7 +39,10 @@ export function SubjectGroupsPage() {
 
   return (
     <>
-      <PageHeader title="Subject Groups" actions={canEdit && <AddButton onClick={form.openCreate}>Add subject group</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.subjectGroups}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.subjectGroup)}</AddButton>}
+      />
 
       <DataTable
         label="Subject Groups"
@@ -49,12 +53,12 @@ export function SubjectGroupsPage() {
         getRowId={rowIdFromId}
         selectable
         rowActions={canEdit ? groupActions : noRowActions}
-        searchPlaceholder="Search subject group"
+        searchPlaceholder={SEARCH_PLACEHOLDERS.subjectGroup}
         emptyState={
           <EmptyState
             icon={ClipboardList}
             title={tableState.isFiltered ? 'No subject groups match your search' : 'No subject groups yet'}
-            description={tableState.isFiltered ? 'Try a different name.' : 'Group subjects for a class and its sections.'}
+            description={tableState.isFiltered ? EMPTY_STATE_TEXT.tryDifferentName : 'Group subjects for a class and its sections.'}
           />
         }
       />

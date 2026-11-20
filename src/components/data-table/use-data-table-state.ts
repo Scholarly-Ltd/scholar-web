@@ -42,10 +42,7 @@ export function useDataTableState<TFilter extends string = never>({
 }: DataTableStateOptions<TFilter> = {}): DataTableState<TFilter> {
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const pageSizeOptions = useMemo(
-    () => [...new Set([...PAGE_SIZE_OPTIONS, defaultPageSize])].sort((a, b) => a - b),
-    [defaultPageSize],
-  )
+  const pageSizeOptions = useMemo(() => [...new Set([...PAGE_SIZE_OPTIONS, defaultPageSize])].sort((a, b) => a - b), [defaultPageSize])
 
   const read = (name: string) => searchParams.get(paramPrefix + name)
 
@@ -87,10 +84,7 @@ export function useDataTableState<TFilter extends string = never>({
     [searchParams, filterKeys, paramPrefix],
   )
 
-  const query = useMemo<PageQuery>(
-    () => ({ page, pageSize, search, sortBy, sortDesc }),
-    [page, pageSize, search, sortBy, sortDesc],
-  )
+  const query = useMemo<PageQuery>(() => ({ page, pageSize, search, sortBy, sortDesc }), [page, pageSize, search, sortBy, sortDesc])
 
   const isFiltered = search !== '' || Object.values<string>(filters).some(Boolean)
 

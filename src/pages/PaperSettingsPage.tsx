@@ -1,3 +1,4 @@
+import { PAGE_TITLES } from '@/constants/labels'
 import { PaperSettingsEditor } from '@/features/paper-settings'
 import { PageHeader } from '@/layouts/components/PageHeader'
 
@@ -7,7 +8,7 @@ import { PageHeader } from '@/layouts/components/PageHeader'
 export function PaperSettingsPage() {
   return (
     <>
-      <PageHeader title="Paper Settings" description="How generated papers look." />
+      <PageHeader title={PAGE_TITLES.paperSettings} description="How generated papers look." />
       <PaperSettingsEditor />
     </>
   )

@@ -4,6 +4,7 @@ import { DataTableSearch, deleteConfirmation, useDataTableState } from '@/compon
 import { CardGrid } from '@/components/ui/CardGrid'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Spinner } from '@/components/ui/Spinner'
+import { ENTITIES, PAGE_TITLES } from '@/constants/labels'
 import { LoadMoreTrigger, PaperCard, PaperCardSkeleton, type PaperListItem, useDeletePaper, usePapers } from '@/features/papers'
 import { useConfirm } from '@/hooks/useConfirm'
 import { usePermissions } from '@/hooks/usePermissions'
@@ -24,12 +25,12 @@ export function PapersPage() {
 
   // Any signed-in user may delete a paper of their institute.
   const confirmDelete = (paper: PaperListItem) =>
-    confirm(deleteConfirmation({ entity: 'paper', name: paper.title, run: () => deletePaper.mutateAsync(paper.id!) }))
+    confirm(deleteConfirmation({ entity: ENTITIES.paper, name: paper.title, run: () => deletePaper.mutateAsync(paper.id!) }))
 
   return (
     <>
       <PageHeader
-        title="Saved Papers"
+        title={PAGE_TITLES.savedPapers}
         description={papers.data ? `${totalCount} ${totalCount === 1 ? 'paper' : 'papers'}${isFiltered ? ' found' : ' saved'}` : undefined}
       />
 

@@ -9,10 +9,21 @@ import { FormField } from '@/components/ui/FormField'
 import { Input, Textarea } from '@/components/ui/Input'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import {
+  ACTION_LABELS,
+  ENTITIES,
+  FIELD_HINTS,
+  FIELD_LABELS,
+  formDialogLabels,
+  NO_MATCH_MESSAGES,
+  SEARCH_PLACEHOLDERS,
+} from '@/constants/labels'
 import { isSuperAdmin } from '@/features/auth'
-import { toOptions, useClassOptions, useInstituteOptions, useSectionOptions, useSubjectOptions } from '@/features/lookups'
+import { InstituteCombobox, toOptions, useClassOptions, useSectionOptions, useSubjectOptions } from '@/features/lookups'
 import { useAuth } from '@/hooks/useAuth'
 import { applyFieldErrors } from '@/services/api-error'
+import { instituteIdField, optionalText, requiredText } from '@/utils/validation'
 import { useSaveSubjectGroup, useSubjectGroup } from '../hooks/useSubjectGroupMutations'
 
 /**
@@ -21,9 +32,9 @@ import { useSaveSubjectGroup, useSubjectGroup } from '../hooks/useSubjectGroupMu
  */
 function subjectGroupSchema(choosesInstitute: boolean) {
   return z.object({
-    name: z.string().trim().min(1, 'Group name is required.').max(100, 'Use 100 characters or fewer.'),
-    description: z.string().max(500, 'Use 500 characters or fewer.'),
-    instituteId: choosesInstitute ? z.string().min(1, 'Select an institute.') : z.string(),
+    name: requiredText('Group name is required.', 100),
+    description: optionalText(500),
+    instituteId: instituteIdField(choosesInstitute),
     classId: z.string().min(1, 'Select a class.'),
     sectionIds: z.array(z.string()).min(1, 'Select at least one section.'),
     subjectIds: z.array(z.string()).min(1, 'Select at least one subject.'),
@@ -44,7 +55,7 @@ export function SubjectGroupFormDialog({ groupId, onClose }: SubjectGroupFormDia
   const existing = useSubjectGroup(groupId)
 
   if (groupId !== undefined && !existing.data) {
-    return <LoadingDialog title="Edit subject group" error={existing.error} onClose={onClose} />
+    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.subjectGroup)} error={existing.error} onClose={onClose} />
   }
 
   const group = existing.data
@@ -69,6 +80,7 @@ function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: numb
   const { user } = useAuth()
   const choosesInstitute = isSuperAdmin(user)
   const isEditing = groupId !== undefined
+  const labels = formDialogLabels(ENTITIES.subjectGroup, isEditing)
 
   const saveGroup = useSaveSubjectGroup()
 
@@ -85,12 +97,10 @@ function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: numb
   const classId = Number(useWatch({ control, name: 'classId' })) || undefined
   const instituteReady = !choosesInstitute || instituteId !== undefined
 
-  const institutes = useInstituteOptions(choosesInstitute)
   const classes = useClassOptions(choosesInstitute ? instituteId : undefined, instituteReady)
   const sections = useSectionOptions(classId, classId !== undefined)
   const subjects = useSubjectOptions(choosesInstitute ? instituteId : undefined, instituteReady)
 
-  const instituteOptions = useMemo(() => toOptions(institutes.data), [institutes.data])
   const classOptions = useMemo(() => toOptions(classes.data), [classes.data])
   const sectionOptions = useMemo(() => toOptions(sections.data), [sections.data])
   const subjectOptions = useMemo(() => toOptions(subjects.data), [subjects.data])
@@ -123,31 +133,30 @@ function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: numb
   return (
     <Dialog
       open
-      size="lg"
-      title={isEditing ? 'Edit subject group' : 'Add subject group'}
+      size={DIALOG_SIZES.lg}
+      title={labels.title}
       onClose={close}
       footer={
         <>
-          <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={close} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="subject-group-form" loading={isSubmitting}>
-            {isEditing ? 'Save changes' : 'Add subject group'}
+            {labels.submit}
           </Button>
         </>
       }
     >
       <form id="subject-group-form" onSubmit={onSubmit} noValidate className="space-y-4">
         {choosesInstitute && (
-          <FormField label="Institute" htmlFor="group-institute" error={errors.instituteId?.message} required>
+          <FormField label={FIELD_LABELS.institute} htmlFor="group-institute" error={errors.instituteId?.message} required>
             <Controller
               control={control}
               name="instituteId"
               render={({ field }) => (
-                <Combobox
+                <InstituteCombobox
                   id="group-institute"
                   ref={field.ref}
-                  options={instituteOptions}
                   value={field.value}
                   onValueChange={(value) => {
                     field.onChange(value)
@@ -157,8 +166,6 @@ function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: numb
                     setValue('subjectIds', [])
                   }}
                   onBlur={field.onBlur}
-                  loading={institutes.isPending}
-                  placeholder="Search institute"
                   invalid={!!errors.instituteId}
                 />
               )}
@@ -166,11 +173,11 @@ function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: numb
           </FormField>
         )}
 
-        <FormField label="Name" htmlFor="group-name" error={errors.name?.message} required>
+        <FormField label={FIELD_LABELS.name} htmlFor="group-name" error={errors.name?.message} required>
           <Input id="group-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
 
-        <FormField label="Class" htmlFor="group-class" error={errors.classId?.message} required>
+        <FormField label={FIELD_LABELS.class} htmlFor="group-class" error={errors.classId?.message} required>
           <Controller
             control={control}
             name="classId"
@@ -188,8 +195,8 @@ function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: numb
                 onBlur={field.onBlur}
                 disabled={!instituteReady}
                 loading={instituteReady && classes.isPending}
-                placeholder="Search class"
-                emptyMessage="No classes match"
+                placeholder={SEARCH_PLACEHOLDERS.class}
+                emptyMessage={NO_MATCH_MESSAGES.classes}
                 invalid={!!errors.classId}
               />
             )}
@@ -197,7 +204,7 @@ function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: numb
         </FormField>
 
         <FormField
-          label="Sections"
+          label={FIELD_LABELS.sections}
           htmlFor="group-sections"
           error={errors.sectionIds?.message}
           required
@@ -216,15 +223,15 @@ function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: numb
                 onBlur={field.onBlur}
                 disabled={classId === undefined}
                 loading={classId !== undefined && sections.isPending}
-                placeholder="Search sections"
-                emptyMessage={sectionOptions?.length === 0 ? 'This class has no sections.' : 'No sections match'}
+                placeholder={SEARCH_PLACEHOLDERS.sections}
+                emptyMessage={sectionOptions?.length === 0 ? FIELD_HINTS.classHasNoSections : NO_MATCH_MESSAGES.sections}
                 invalid={!!errors.sectionIds}
               />
             )}
           />
         </FormField>
 
-        <FormField label="Subjects" htmlFor="group-subjects" error={errors.subjectIds?.message} required>
+        <FormField label={FIELD_LABELS.subjects} htmlFor="group-subjects" error={errors.subjectIds?.message} required>
           <Controller
             control={control}
             name="subjectIds"
@@ -239,14 +246,14 @@ function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: numb
                 disabled={!instituteReady}
                 loading={instituteReady && subjects.isPending}
                 placeholder="Search subjects"
-                emptyMessage="No subjects match"
+                emptyMessage={NO_MATCH_MESSAGES.subjects}
                 invalid={!!errors.subjectIds}
               />
             )}
           />
         </FormField>
 
-        <FormField label="Description" htmlFor="group-description" error={errors.description?.message}>
+        <FormField label={FIELD_LABELS.description} htmlFor="group-description" error={errors.description?.message}>
           <Textarea id="group-description" invalid={!!errors.description} {...register('description')} />
         </FormField>
       </form>
