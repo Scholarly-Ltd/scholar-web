@@ -31,7 +31,10 @@ export function TestGroupsPage() {
 
   return (
     <>
-      <PageHeader title={PAGE_TITLES.testGroups} actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.testGroup)}</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.testGroups}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.testGroup)}</AddButton>}
+      />
 
       <DataTable
         label="Test Groups"

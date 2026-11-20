@@ -10,7 +10,15 @@ import { Input, Textarea } from '@/components/ui/Input'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
 import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
-import { ACTION_LABELS, ENTITIES, FIELD_HINTS, FIELD_LABELS, formDialogLabels, NO_MATCH_MESSAGES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
+import {
+  ACTION_LABELS,
+  ENTITIES,
+  FIELD_HINTS,
+  FIELD_LABELS,
+  formDialogLabels,
+  NO_MATCH_MESSAGES,
+  SEARCH_PLACEHOLDERS,
+} from '@/constants/labels'
 import { isSuperAdmin } from '@/features/auth'
 import { InstituteCombobox, toOptions, useClassOptions, useSectionOptions, useSubjectOptions } from '@/features/lookups'
 import { useAuth } from '@/hooks/useAuth'

@@ -31,7 +31,10 @@ export function TeachersPage() {
 
   return (
     <>
-      <PageHeader title={PAGE_TITLES.teachers} actions={<AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.teacher)}</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.teachers}
+        actions={<AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.teacher)}</AddButton>}
+      />
 
       <DataTable
         label={FIELD_LABELS.teachers}

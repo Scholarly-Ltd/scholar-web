@@ -47,7 +47,10 @@ export function ExpensesPage() {
 
   return (
     <>
-      <PageHeader title={PAGE_TITLES.expenses} actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.expense)}</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.expenses}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.expense)}</AddButton>}
+      />
 
       <DataTable
         label="Expenses"

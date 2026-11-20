@@ -308,7 +308,13 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
     </FormField>
   )
 
-  const select = (name: keyof AdmissionForm, label: string, options: readonly string[], placeholder = ACTION_LABELS.select, req = false) => (
+  const select = (
+    name: keyof AdmissionForm,
+    label: string,
+    options: readonly string[],
+    placeholder = ACTION_LABELS.select,
+    req = false,
+  ) => (
     <FormField label={label} htmlFor={`student-${name}`} error={errors[name]?.message} required={req}>
       <Select id={`student-${name}`} invalid={!!errors[name]} {...register(name)}>
         <option value="">{placeholder}</option>

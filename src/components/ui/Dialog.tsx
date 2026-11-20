@@ -4,7 +4,6 @@ import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { ACTION_LABELS } from '@/constants/labels'
 import { DIALOG_SIZES, type DialogSize } from './variants'
 
-
 interface DialogProps {
   open: boolean
   title: string

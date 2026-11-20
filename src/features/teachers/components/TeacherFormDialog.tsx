@@ -300,7 +300,12 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
 
           {errors.assignments?.message && <p className="text-xs text-red-600">{errors.assignments.message}</p>}
 
-          <Button variant={BUTTON_VARIANTS.ghost} size={BUTTON_SIZES.sm} disabled={allSubjectsUsed} onClick={() => append(EMPTY_ASSIGNMENT)}>
+          <Button
+            variant={BUTTON_VARIANTS.ghost}
+            size={BUTTON_SIZES.sm}
+            disabled={allSubjectsUsed}
+            onClick={() => append(EMPTY_ASSIGNMENT)}
+          >
             <Plus aria-hidden className="size-4" />
             {ACTION_LABELS.add(ENTITIES.subject)}
           </Button>

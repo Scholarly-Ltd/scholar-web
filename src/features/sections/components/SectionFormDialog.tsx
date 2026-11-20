@@ -109,7 +109,13 @@ export function SectionFormDialog({ section, onClose }: SectionFormDialogProps) 
           </FormField>
         )}
 
-        <FormField label={FIELD_LABELS.name} htmlFor="section-name" error={errors.name?.message} required hint="For example: A, Blue or Morning.">
+        <FormField
+          label={FIELD_LABELS.name}
+          htmlFor="section-name"
+          error={errors.name?.message}
+          required
+          hint="For example: A, Blue or Morning."
+        >
           <Input id="section-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
       </form>

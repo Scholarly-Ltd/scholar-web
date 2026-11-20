@@ -37,7 +37,10 @@ export function ExamGroupsPage() {
 
   return (
     <>
-      <PageHeader title={PAGE_TITLES.examGroups} actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.examGroup)}</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.examGroups}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.examGroup)}</AddButton>}
+      />
 
       <DataTable
         label="Exam Groups"

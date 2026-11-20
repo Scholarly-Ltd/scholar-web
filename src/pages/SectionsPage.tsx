@@ -34,7 +34,10 @@ export function SectionsPage() {
 
   return (
     <>
-      <PageHeader title={PAGE_TITLES.sections} actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.section)}</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.sections}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.section)}</AddButton>}
+      />
 
       <DataTable
         label={FIELD_LABELS.sections}

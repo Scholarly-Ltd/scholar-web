@@ -14,6 +14,16 @@ export const teacherColumns = column.columns([
     meta: muted,
     cell: ({ getValue }) => getValue() || '—',
   }),
-  column.accessor('subjects', { header: FIELD_LABELS.subjects, enableSorting: false, meta: muted, cell: ({ getValue }) => formatList(getValue()) }),
-  column.accessor('classes', { header: FIELD_LABELS.classes, enableSorting: false, meta: muted, cell: ({ getValue }) => formatList(getValue()) }),
+  column.accessor('subjects', {
+    header: FIELD_LABELS.subjects,
+    enableSorting: false,
+    meta: muted,
+    cell: ({ getValue }) => formatList(getValue()),
+  }),
+  column.accessor('classes', {
+    header: FIELD_LABELS.classes,
+    enableSorting: false,
+    meta: muted,
+    cell: ({ getValue }) => formatList(getValue()),
+  }),
 ])

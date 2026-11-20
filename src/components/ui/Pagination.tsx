@@ -45,7 +45,8 @@ export function Pagination({
           ) : (
             <>
               {PAGINATION_TEXT.showing} <span className="font-medium text-gray-900">{first}</span>–
-              <span className="font-medium text-gray-900">{last}</span> {PAGINATION_TEXT.of} <span className="font-medium text-gray-900">{totalCount}</span>
+              <span className="font-medium text-gray-900">{last}</span> {PAGINATION_TEXT.of}{' '}
+              <span className="font-medium text-gray-900">{totalCount}</span>
             </>
           )}
         </p>
@@ -71,10 +72,22 @@ export function Pagination({
       </div>
 
       <div className="flex items-center gap-1">
-        <Button variant={BUTTON_VARIANTS.ghost} size={BUTTON_SIZES.icon} aria-label={A11Y_LABELS.firstPage} disabled={!canGoBack} onClick={() => onPageChange(1)}>
+        <Button
+          variant={BUTTON_VARIANTS.ghost}
+          size={BUTTON_SIZES.icon}
+          aria-label={A11Y_LABELS.firstPage}
+          disabled={!canGoBack}
+          onClick={() => onPageChange(1)}
+        >
           <ChevronsLeft aria-hidden className="size-4" />
         </Button>
-        <Button variant={BUTTON_VARIANTS.ghost} size={BUTTON_SIZES.icon} aria-label={A11Y_LABELS.previousPage} disabled={!canGoBack} onClick={() => onPageChange(page - 1)}>
+        <Button
+          variant={BUTTON_VARIANTS.ghost}
+          size={BUTTON_SIZES.icon}
+          aria-label={A11Y_LABELS.previousPage}
+          disabled={!canGoBack}
+          onClick={() => onPageChange(page - 1)}
+        >
           <ChevronLeft aria-hidden className="size-4" />
         </Button>
 
@@ -107,10 +120,22 @@ export function Pagination({
           {PAGINATION_TEXT.page} {page} {PAGINATION_TEXT.of} {lastPage}
         </span>
 
-        <Button variant={BUTTON_VARIANTS.ghost} size={BUTTON_SIZES.icon} aria-label={A11Y_LABELS.nextPage} disabled={!canGoForward} onClick={() => onPageChange(page + 1)}>
+        <Button
+          variant={BUTTON_VARIANTS.ghost}
+          size={BUTTON_SIZES.icon}
+          aria-label={A11Y_LABELS.nextPage}
+          disabled={!canGoForward}
+          onClick={() => onPageChange(page + 1)}
+        >
           <ChevronRight aria-hidden className="size-4" />
         </Button>
-        <Button variant={BUTTON_VARIANTS.ghost} size={BUTTON_SIZES.icon} aria-label={A11Y_LABELS.lastPage} disabled={!canGoForward} onClick={() => onPageChange(lastPage)}>
+        <Button
+          variant={BUTTON_VARIANTS.ghost}
+          size={BUTTON_SIZES.icon}
+          aria-label={A11Y_LABELS.lastPage}
+          disabled={!canGoForward}
+          onClick={() => onPageChange(lastPage)}
+        >
           <ChevronsRight aria-hidden className="size-4" />
         </Button>
       </div>

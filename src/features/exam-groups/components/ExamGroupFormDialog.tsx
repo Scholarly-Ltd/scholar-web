@@ -150,7 +150,13 @@ function ExamGroupFormFields({ groupId, termType, defaults, onClose }: ExamGroup
           </FormField>
         )}
 
-        <FormField label={FIELD_LABELS.name} htmlFor="exam-group-name" error={errors.name?.message} required hint="For example: Mid-term 2026.">
+        <FormField
+          label={FIELD_LABELS.name}
+          htmlFor="exam-group-name"
+          error={errors.name?.message}
+          required
+          hint="For example: Mid-term 2026."
+        >
           <Input id="exam-group-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
 

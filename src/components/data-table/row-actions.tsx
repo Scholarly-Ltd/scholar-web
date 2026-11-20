@@ -26,7 +26,12 @@ interface DeleteConfirmationOptions {
  * The confirm dialog for deleting a record: "Delete class <name>? <warning>". For a delete
  * button outside a ⋮ menu; in a menu, use deleteAction.
  */
-export function deleteConfirmation({ entity, name, warning = CONFIRM_MESSAGES.cannotUndo, run }: DeleteConfirmationOptions): ConfirmRequest {
+export function deleteConfirmation({
+  entity,
+  name,
+  warning = CONFIRM_MESSAGES.cannotUndo,
+  run,
+}: DeleteConfirmationOptions): ConfirmRequest {
   return {
     title: `${ACTION_LABELS.delete} ${entity}`,
     message: (

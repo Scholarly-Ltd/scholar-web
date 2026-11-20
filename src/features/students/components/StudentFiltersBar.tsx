@@ -53,7 +53,11 @@ export function StudentFiltersBar({ values, onChange }: StudentFiltersBarProps) 
       </div>
 
       <div className="w-36">
-        <Select aria-label={FILTER_LABELS.byStatus} value={values.status} onChange={(event) => onChange({ status: event.target.value || null })}>
+        <Select
+          aria-label={FILTER_LABELS.byStatus}
+          value={values.status}
+          onChange={(event) => onChange({ status: event.target.value || null })}
+        >
           <option value="">{FILTER_LABELS.allStatuses}</option>
           <option value="active">{STATUS_LABELS.active}</option>
           <option value="inactive">{STATUS_LABELS.inactive}</option>

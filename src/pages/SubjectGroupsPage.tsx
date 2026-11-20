@@ -39,7 +39,10 @@ export function SubjectGroupsPage() {
 
   return (
     <>
-      <PageHeader title={PAGE_TITLES.subjectGroups} actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.subjectGroup)}</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.subjectGroups}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.subjectGroup)}</AddButton>}
+      />
 
       <DataTable
         label="Subject Groups"

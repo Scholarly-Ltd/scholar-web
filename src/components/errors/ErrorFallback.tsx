@@ -30,8 +30,7 @@ const messages: Record<Exclude<ErrorKind, 'updating'>, { icon: LucideIcon; title
   unexpected: {
     icon: TriangleAlert,
     title: ERROR_MESSAGES.unexpectedTitle,
-    description:
-      ERROR_MESSAGES.unexpectedDescription,
+    description: ERROR_MESSAGES.unexpectedDescription,
   },
 }
 

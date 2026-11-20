@@ -33,7 +33,10 @@ export function ClassesPage() {
 
   return (
     <>
-      <PageHeader title={PAGE_TITLES.classes} actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.class)}</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.classes}
+        actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.class)}</AddButton>}
+      />
 
       <DataTable
         label={FIELD_LABELS.classes}
@@ -49,7 +52,9 @@ export function ClassesPage() {
           <EmptyState
             icon={Layers}
             title={tableState.isFiltered ? 'No classes match your search' : 'No classes yet'}
-            description={tableState.isFiltered ? EMPTY_STATE_TEXT.tryDifferentName : 'Add your first class and choose the sections it is taught in.'}
+            description={
+              tableState.isFiltered ? EMPTY_STATE_TEXT.tryDifferentName : 'Add your first class and choose the sections it is taught in.'
+            }
           />
         }
       />

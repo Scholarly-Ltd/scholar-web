@@ -137,7 +137,10 @@ export function MultiCombobox({
       >
         <Base.Value>
           {(selected: string[]) => (
-            <Base.Chips className="flex flex-1 flex-wrap items-center gap-1" aria-label={selected.length > 0 ? A11Y_LABELS.selected : undefined}>
+            <Base.Chips
+              className="flex flex-1 flex-wrap items-center gap-1"
+              aria-label={selected.length > 0 ? A11Y_LABELS.selected : undefined}
+            >
               {selected.map((selectedValue) => {
                 const label = labels.get(selectedValue) ?? selectedValue
 

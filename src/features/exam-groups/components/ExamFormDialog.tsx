@@ -151,7 +151,13 @@ function ExamFormFields({ examGroupId, instituteId, exam, onClose }: ExamFormFie
       }
     >
       <form id="exam-form" onSubmit={onSubmit} noValidate className="space-y-4">
-        <FormField label={FIELD_LABELS.name} htmlFor="exam-name" error={errors.name?.message} required hint="For example: Mathematics mid-term.">
+        <FormField
+          label={FIELD_LABELS.name}
+          htmlFor="exam-name"
+          error={errors.name?.message}
+          required
+          hint="For example: Mathematics mid-term."
+        >
           <Input id="exam-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
 

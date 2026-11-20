@@ -29,7 +29,10 @@ export function InstitutesPage() {
 
   return (
     <>
-      <PageHeader title={PAGE_TITLES.institutes} actions={<AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.institute)}</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.institutes}
+        actions={<AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.institute)}</AddButton>}
+      />
 
       <DataTable
         label={FIELD_LABELS.institutes}

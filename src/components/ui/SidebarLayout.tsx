@@ -35,7 +35,9 @@ export function SidebarLayout({ sidebar, sidebarLabel, children, scroll = SIDEBA
       >
         {sidebar}
       </aside>
-      <div className={clsx('relative min-h-0 min-w-0 flex-1 p-6', scroll === SIDEBAR_SCROLLS.pane ? 'overflow-y-auto' : 'flex flex-col')}>{children}</div>
+      <div className={clsx('relative min-h-0 min-w-0 flex-1 p-6', scroll === SIDEBAR_SCROLLS.pane ? 'overflow-y-auto' : 'flex flex-col')}>
+        {children}
+      </div>
     </div>
   )
 }

@@ -5,7 +5,17 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { Select } from '@/components/ui/Input'
 import { TONES } from '@/components/ui/variants'
 import { FILTER_LABELS, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
-import { INVOICE_LABELS, INVOICE_STATUS_FILTERS, invoiceColumns, InvoiceDetailsDialog, type InvoiceListItem, RecordPaymentDialog, toInvoiceFilter, useInvoices, useSendReminder } from '@/features/fees'
+import {
+  INVOICE_LABELS,
+  INVOICE_STATUS_FILTERS,
+  invoiceColumns,
+  InvoiceDetailsDialog,
+  type InvoiceListItem,
+  RecordPaymentDialog,
+  toInvoiceFilter,
+  useInvoices,
+  useSendReminder,
+} from '@/features/fees'
 import { useConfirm } from '@/hooks/useConfirm'
 import { useInstituteColumnVisibility } from '@/hooks/useInstituteColumnVisibility'
 import { PageHeader } from '@/layouts/components/PageHeader'

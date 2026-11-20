@@ -36,7 +36,9 @@ export function InvoiceDetailsDialog({ invoiceId, onClose }: { invoiceId: number
           <div>
             <p className="font-medium text-gray-900">{studentName}</p>
             <p className="text-gray-500">{[rollNumber && `Roll no. ${rollNumber}`, classLabel].filter(Boolean).join(' · ') || '—'}</p>
-            <p className="mt-1 text-gray-500">{INVOICE_LABELS.due} {formatDate(dueDate)}</p>
+            <p className="mt-1 text-gray-500">
+              {INVOICE_LABELS.due} {formatDate(dueDate)}
+            </p>
           </div>
           <InvoiceStatusBadge status={status} isOverdue={isOverdue} />
         </div>

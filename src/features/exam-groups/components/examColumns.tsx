@@ -16,7 +16,12 @@ export const examColumns = column.columns([
   column.accessor('name', { header: FIELD_LABELS.name, meta: { cellClassName: 'whitespace-nowrap text-gray-600' } }),
   column.accessor('session', { header: EXAM_LABELS.session, meta: muted, cell: ({ getValue }) => getValue() || '—' }),
   column.accessor('className', { header: FIELD_LABELS.class, meta: muted, cell: ({ getValue }) => getValue() || '—' }),
-  column.accessor('sections', { header: FIELD_LABELS.sections, enableSorting: false, meta: muted, cell: ({ getValue }) => formatList(getValue()) }),
+  column.accessor('sections', {
+    header: FIELD_LABELS.sections,
+    enableSorting: false,
+    meta: muted,
+    cell: ({ getValue }) => formatList(getValue()),
+  }),
   column.accessor('noOfFailedSubjects', { header: EXAM_LABELS.failedSubjects, meta: count }),
   column.accessor('subjectCount', { header: FIELD_LABELS.subjects, enableSorting: false, meta: count }),
   column.accessor('studentCount', { header: FIELD_LABELS.students, enableSorting: false, meta: count }),

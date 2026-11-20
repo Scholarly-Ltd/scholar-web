@@ -38,7 +38,10 @@ export function StudentsPage() {
 
   return (
     <>
-      <PageHeader title={PAGE_TITLES.students} actions={<AddButton onClick={() => navigate(ROUTES.registerStudent)}>{ACTION_LABELS.add(ENTITIES.student)}</AddButton>} />
+      <PageHeader
+        title={PAGE_TITLES.students}
+        actions={<AddButton onClick={() => navigate(ROUTES.registerStudent)}>{ACTION_LABELS.add(ENTITIES.student)}</AddButton>}
+      />
 
       <DataTable
         label={FIELD_LABELS.students}

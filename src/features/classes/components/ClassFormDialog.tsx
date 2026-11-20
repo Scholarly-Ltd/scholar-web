@@ -144,7 +144,13 @@ function ClassFormFields({ classId, defaults, onClose }: { classId?: number; def
           </FormField>
         )}
 
-        <FormField label={FIELD_LABELS.name} htmlFor="class-name" error={errors.name?.message} required hint="For example: Grade 5, Class 9 or O Level.">
+        <FormField
+          label={FIELD_LABELS.name}
+          htmlFor="class-name"
+          error={errors.name?.message}
+          required
+          hint="For example: Grade 5, Class 9 or O Level."
+        >
           <Input id="class-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
 
