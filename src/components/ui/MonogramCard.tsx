@@ -26,9 +26,9 @@ export function MonogramCard({ title, eyebrow, actionLabel, to, monogram }: Mono
     <Link
       to={to}
       className={clsx(
-        'group relative flex min-h-56 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm',
-        'transition duration-200 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-600/10',
-        'focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        'glass-panel group relative flex min-h-56 flex-col overflow-hidden rounded-2xl',
+        'transition duration-200 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]',
+        'focus:outline-none focus-visible:ring-4 focus-visible:ring-white/15 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
       )}
     >
       {/* The monogram again, oversized and faint, bleeding off the bottom-right corner like a watermark. */}
@@ -46,7 +46,7 @@ export function MonogramCard({ title, eyebrow, actionLabel, to, monogram }: Mono
         <span
           aria-hidden
           className={clsx(
-            'inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand-600 font-bold text-white shadow-sm',
+            'glass-pill inline-flex size-14 shrink-0 items-center justify-center rounded-2xl font-bold text-white',
             // Smaller type as the mark grows, so "10th" still fits the badge.
             mark.length <= 2 ? 'text-xl' : mark.length === 3 ? 'text-base' : 'text-sm',
           )}
@@ -63,7 +63,7 @@ export function MonogramCard({ title, eyebrow, actionLabel, to, monogram }: Mono
           <span className="text-sm font-semibold text-brand-700">{actionLabel}</span>
           <span
             aria-hidden
-            className="inline-flex size-9 items-center justify-center rounded-full border border-gray-200 text-brand-600 transition duration-200 group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white"
+            className="glass-pill inline-flex size-9 items-center justify-center rounded-full text-slate-200 transition duration-200 group-hover:border-white/25 group-hover:bg-white/10 group-hover:text-white"
           >
             <ArrowRight className="size-4" />
           </span>
@@ -78,7 +78,7 @@ export function MonogramCard({ title, eyebrow, actionLabel, to, monogram }: Mono
  */
 export function MonogramCardSkeleton() {
   return (
-    <div aria-hidden className="flex min-h-56 flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div aria-hidden className="glass-panel flex min-h-56 flex-col rounded-2xl p-5">
       <div className="size-14 animate-pulse rounded-2xl bg-gray-100" />
       <div className="mt-6 h-3 w-28 animate-pulse rounded bg-gray-100" />
       <div className="mt-2 h-7 w-2/3 animate-pulse rounded bg-gray-100" />

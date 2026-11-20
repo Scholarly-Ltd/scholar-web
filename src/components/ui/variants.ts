@@ -9,6 +9,7 @@ type ValueOf<T> = T[keyof T]
 export const BUTTON_VARIANTS = {
   primary: 'primary',
   secondary: 'secondary',
+  glass: 'glass',
   danger: 'danger',
   ghost: 'ghost',
 } as const
@@ -20,6 +21,8 @@ export const BUTTON_SIZES = {
   sm: 'sm',
   // A square button for a lone icon; give it an aria-label.
   icon: 'icon',
+  // Larger square control, used where pagination targets need a wider touch area.
+  iconLg: 'iconLg',
 } as const
 
 export type ButtonSize = ValueOf<typeof BUTTON_SIZES>
@@ -86,6 +89,8 @@ export type ColumnAlign = ValueOf<typeof COLUMN_ALIGNS>
 export const FORM_SECTION_APPEARANCES = {
   // A bordered card, for a page.
   card: 'card',
+  // The shared translucent glass surface.
+  glass: 'glass',
   // A heading and a divider without the card's padding, for a narrow space such as a sidebar.
   plain: 'plain',
 } as const

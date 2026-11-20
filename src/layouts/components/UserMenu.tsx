@@ -1,5 +1,8 @@
 import { LogOut } from 'lucide-react'
 import { useState } from 'react'
+import { Button } from '@/components/ui/Button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/DropdownMenu'
+import { BUTTON_SIZES } from '@/components/ui/variants'
 import { A11Y_LABELS, ACTION_LABELS } from '@/constants/labels'
 import { PROGRESS_MESSAGES } from '@/constants/messages'
 import { useAuth } from '@/hooks/useAuth'
@@ -16,34 +19,32 @@ export function UserMenu() {
   const displayName = user.fullName || user.email
 
   return (
-    <details className="group relative">
-      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100">
-        <span className="inline-flex size-9 items-center justify-center rounded-full bg-brand-600 text-sm font-medium text-white">
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
+        <Button size={BUTTON_SIZES.iconLg} aria-label={A11Y_LABELS.openUserMenu}>
           {initials(displayName)}
-        </span>
-        <span className="sr-only">{A11Y_LABELS.openUserMenu}</span>
-      </summary>
+        </Button>
+      </DropdownMenuTrigger>
 
-      <div className="absolute right-0 z-50 mt-2 w-60 divide-y divide-gray-100 rounded-lg border border-gray-100 bg-white shadow-lg">
+      <DropdownMenuContent className="w-60 divide-y divide-white/8 overflow-hidden rounded-2xl p-0">
         <div className="px-4 py-3">
-          <p className="truncate text-sm font-medium text-gray-900">{displayName}</p>
-          <p className="truncate text-sm text-gray-500">{user.email}</p>
+          <p className="truncate text-sm font-medium text-slate-100">{displayName}</p>
+          <p className="truncate text-sm text-slate-500">{user.email}</p>
         </div>
         <div className="py-1">
-          <button
-            type="button"
+          <DropdownMenuItem
             disabled={signingOut}
-            onClick={async () => {
+            onSelect={async () => {
               setSigningOut(true)
               await logout()
             }}
-            className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 disabled:opacity-60"
+            className="rounded-none px-4 py-2 text-slate-300"
           >
             <LogOut aria-hidden className="size-4" />
             {signingOut ? PROGRESS_MESSAGES.signingOut : ACTION_LABELS.signOut}
-          </button>
+          </DropdownMenuItem>
         </div>
-      </div>
-    </details>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

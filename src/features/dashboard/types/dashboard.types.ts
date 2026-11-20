@@ -5,4 +5,5 @@ export interface Stat {
   value: number
   hint?: string
   icon: LucideIcon
+  accent?: 'violet' | 'orange' | 'emerald'
 }

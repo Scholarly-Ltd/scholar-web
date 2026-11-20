@@ -2,7 +2,8 @@ import { clsx } from 'clsx'
 import { X } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { ACTION_LABELS } from '@/constants/labels'
-import { DIALOG_SIZES, type DialogSize } from './variants'
+import { Button } from './Button'
+import { BUTTON_SIZES, DIALOG_SIZES, type DialogSize } from './variants'
 
 interface DialogProps {
   open: boolean
@@ -67,7 +68,7 @@ export function Dialog({ open, title, onClose, children, footer, size = DIALOG_S
       }}
       aria-labelledby={titleId}
       className={clsx(
-        'm-auto w-[calc(100%-2rem)] rounded-xl border border-gray-200 bg-white p-0 shadow-xl backdrop:bg-gray-900/40',
+        'glass-panel m-auto w-[calc(100%-2rem)] rounded-2xl p-0 backdrop:bg-black/55 backdrop:backdrop-blur-sm',
         sizes[size].dialog,
       )}
     >
@@ -75,10 +76,9 @@ export function Dialog({ open, title, onClose, children, footer, size = DIALOG_S
         <h2 id={titleId} className="text-base font-semibold text-gray-900">
           {title}
         </h2>
-        <button type="button" onClick={onClose} className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
+        <Button type="button" size={BUTTON_SIZES.icon} aria-label={ACTION_LABELS.close} onClick={onClose}>
           <X aria-hidden className="size-5" />
-          <span className="sr-only">{ACTION_LABELS.close}</span>
-        </button>
+        </Button>
       </div>
       <div className={flush ? 'relative flex min-h-0 flex-1 flex-col' : sizes[size].body}>{children}</div>
       {footer && <div className="flex shrink-0 justify-end gap-2 border-t border-gray-100 px-5 py-3">{footer}</div>}

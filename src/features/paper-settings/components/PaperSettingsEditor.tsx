@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import { useId, useState } from 'react'
 import { FormField } from '@/components/ui/FormField'
 import { PageSpinner } from '@/components/ui/Spinner'
@@ -52,7 +53,12 @@ export function PaperSettingsEditor({ variant = PAPER_SETTINGS_VARIANTS.page }: 
   return (
     <>
       {isSuperAdmin && (
-        <div className="mb-6 flex flex-wrap items-end gap-x-4 gap-y-2">
+        <div
+          className={clsx(
+            'mb-6 flex flex-wrap items-end gap-x-4 gap-y-2',
+            variant === PAPER_SETTINGS_VARIANTS.page && 'glass-panel rounded-2xl p-5',
+          )}
+        >
           <div className="w-full max-w-md">
             <FormField label={FIELD_LABELS.institute} htmlFor={instituteFieldId}>
               <InstituteCombobox id={instituteFieldId} value={instituteValue} onValueChange={setInstituteValue} />

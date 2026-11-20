@@ -133,7 +133,7 @@ export function MultiCombobox({
     <Base.Root items={items} multiple value={[...value]} onValueChange={(next) => onValueChange(next)} disabled={disabled} autoHighlight>
       <Base.InputGroup
         ref={findContainer}
-        className={clsx('flex min-h-[38px] w-full items-center gap-1 py-1 pr-1 pl-2', fieldGroupClasses(invalid, disabled))}
+        className={clsx('flex min-h-[42px] w-full items-center gap-1 py-1 pr-1 pl-2', fieldGroupClasses(invalid, disabled))}
       >
         <Base.Value>
           {(selected: string[]) => (
@@ -164,7 +164,7 @@ export function MultiCombobox({
                 placeholder={selected.length > 0 ? undefined : loading ? PROGRESS_MESSAGES.loading : placeholder}
                 onBlur={onBlur}
                 aria-invalid={invalid || undefined}
-                className="min-w-16 flex-1 border-0 bg-transparent p-0 py-1 text-sm text-gray-900 outline-none placeholder:text-gray-400 disabled:cursor-not-allowed any-pointer-coarse:text-base"
+                className="min-w-16 flex-1 border-0 bg-transparent p-0 py-1 text-sm text-slate-100 outline-none placeholder:text-slate-400 disabled:cursor-not-allowed any-pointer-coarse:text-base"
               />
             </Base.Chips>
           )}
@@ -213,7 +213,7 @@ function ComboboxPopup({
         <Base.Popup
           className={clsx(
             'w-[max(var(--anchor-width),12rem)] max-w-[var(--available-width)] origin-[var(--transform-origin)]',
-            'rounded-lg border border-gray-200 bg-white text-sm shadow-lg',
+            'glass-panel rounded-xl text-sm shadow-2xl shadow-black/35',
             'transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0',
             'data-starting-style:scale-95 data-starting-style:opacity-0',
           )}
