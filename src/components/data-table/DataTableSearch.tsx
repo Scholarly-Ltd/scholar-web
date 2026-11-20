@@ -46,7 +46,7 @@ export function DataTableSearch({ value, onChange, placeholder = ACTION_LABELS.s
         placeholder={placeholder}
         value={text}
         onChange={(event) => setText(event.target.value)}
-        className="pl-9"
+        className="h-11 pr-4 pl-9"
       />
     </div>
   )

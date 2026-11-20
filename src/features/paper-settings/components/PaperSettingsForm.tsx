@@ -154,8 +154,8 @@ interface PaperSettingsFormProps {
  */
 export function PaperSettingsForm({ settings, options, disabled = false, variant = PAPER_SETTINGS_VARIANTS.page }: PaperSettingsFormProps) {
   const isPage = variant === PAPER_SETTINGS_VARIANTS.page
-  // In a sidebar, sections drop their card padding so the fields get the full width.
-  const sectionAppearance = isPage ? FORM_SECTION_APPEARANCES.card : FORM_SECTION_APPEARANCES.plain
+  // Page sections use shared glass panels; in a sidebar they drop the cards to save space.
+  const sectionAppearance = isPage ? FORM_SECTION_APPEARANCES.glass : FORM_SECTION_APPEARANCES.plain
 
   const saveSettings = useSavePaperSettings()
 
@@ -279,7 +279,7 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
           {numberField('logoHeight', 'Logo height')}
           {numberField('logoWidth', 'Logo width')}
           {isPage && (
-            <div className="col-span-full flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+            <div className="glass-pill col-span-full flex items-center gap-3 rounded-xl p-3">
               {settings?.logoUrl ? (
                 <>
                   <img
@@ -321,7 +321,7 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
             {OPTIONS.map(({ name, label, hint }) => (
               <label
                 key={name}
-                className="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50 has-checked:border-brand-500/40 has-checked:bg-brand-50/60"
+                className="glass-pill flex cursor-pointer items-start gap-3 rounded-xl p-3 transition-colors hover:bg-white/[0.06] has-checked:border-white/25 has-checked:bg-white/[0.1]"
               >
                 <Checkbox className="mt-0.5" {...register(name)} />
                 <span>
@@ -336,7 +336,7 @@ export function PaperSettingsForm({ settings, options, disabled = false, variant
 
       {isPage && (
         <StickyActionBar className="flex-wrap">
-          {saveSettings.isSuccess && !isDirty && <p className="mr-auto text-sm text-green-700">Settings saved.</p>}
+          {saveSettings.isSuccess && !isDirty && <p className="mr-auto text-sm text-emerald-300">Settings saved.</p>}
           <Button variant={BUTTON_VARIANTS.secondary} onClick={() => reset()} disabled={disabled || !isDirty || isSubmitting}>
             Discard changes
           </Button>

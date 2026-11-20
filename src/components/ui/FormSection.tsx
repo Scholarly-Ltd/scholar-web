@@ -19,14 +19,18 @@ interface FormSectionProps {
  */
 export function FormSection({ title, children, appearance = FORM_SECTION_APPEARANCES.card }: FormSectionProps) {
   const headingId = useId()
-  const isCard = appearance === FORM_SECTION_APPEARANCES.card
+  const isCard = appearance !== FORM_SECTION_APPEARANCES.plain
 
   return (
     <section
       aria-labelledby={headingId}
       className={clsx(
         '@container',
-        isCard ? 'rounded-xl border border-gray-200 bg-white p-5' : 'border-t border-gray-200 pt-5 first:border-t-0 first:pt-0',
+        appearance === FORM_SECTION_APPEARANCES.glass
+          ? 'glass-panel rounded-2xl p-5'
+          : isCard
+            ? 'rounded-xl border border-gray-200 bg-white p-5'
+            : 'border-t border-gray-200 pt-5 first:border-t-0 first:pt-0',
       )}
     >
       <h2 id={headingId} className={clsx('font-semibold text-gray-900', isCard ? 'mb-4 text-base' : 'mb-3 text-sm')}>

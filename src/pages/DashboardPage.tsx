@@ -29,41 +29,54 @@ export function DashboardPage() {
 
   const totalInstitutes = data.totalInstitutes ?? 0
   const activeInstitutes = data.activeInstitutes ?? 0
+  const totalStudents = data.totalStudents ?? 0
+  const totalPapers = data.totalTests ?? 0
+  const studentsThisMonth = data.studentsThisMonth ?? 0
+  const papersThisMonth = data.testsThisMonth ?? 0
 
   const stats: Stat[] = data.isSuperAdmin
     ? [
-        { label: FIELD_LABELS.institutes, value: totalInstitutes, icon: Building2 },
-        { label: 'Active institutes', value: activeInstitutes, hint: `of ${totalInstitutes} institutes`, icon: CircleCheck },
-        { label: FIELD_LABELS.students, value: data.totalStudents ?? 0, icon: GraduationCap },
-        { label: FIELD_LABELS.questions, value: data.totalQuestions ?? 0, icon: FileQuestion },
-        { label: 'Papers', value: data.totalTests ?? 0, hint: `${data.testsThisMonth ?? 0} this month`, icon: FileText },
-        { label: 'Past papers', value: data.totalPastPapers ?? 0, icon: FileStack },
+        { label: FIELD_LABELS.institutes, value: totalInstitutes, icon: Building2, accent: 'violet' },
+        {
+          label: 'Active institutes',
+          value: activeInstitutes,
+          hint: `of ${totalInstitutes} institutes`,
+          icon: CircleCheck,
+          accent: 'emerald',
+        },
+        { label: FIELD_LABELS.students, value: totalStudents, icon: GraduationCap, accent: 'violet' },
+        { label: FIELD_LABELS.questions, value: data.totalQuestions ?? 0, icon: FileQuestion, accent: 'orange' },
+        { label: 'Papers', value: totalPapers, hint: `${papersThisMonth} this month`, icon: FileText, accent: 'orange' },
+        { label: 'Past papers', value: data.totalPastPapers ?? 0, icon: FileStack, accent: 'violet' },
       ]
     : [
         {
           label: FIELD_LABELS.students,
-          value: data.totalStudents ?? 0,
-          hint: `${data.studentsThisMonth ?? 0} joined this month`,
+          value: totalStudents,
+          hint: `${studentsThisMonth} joined this month`,
           icon: GraduationCap,
+          accent: 'violet',
         },
-        { label: FIELD_LABELS.teachers, value: data.totalTeachers ?? 0, icon: Users },
-        { label: 'Papers', value: data.totalTests ?? 0, hint: `${data.testsThisMonth ?? 0} this month`, icon: FileText },
-        { label: FIELD_LABELS.questions, value: data.totalQuestions ?? 0, icon: FileQuestion },
+        { label: FIELD_LABELS.teachers, value: data.totalTeachers ?? 0, icon: Users, accent: 'orange' },
+        { label: 'Papers', value: totalPapers, hint: `${papersThisMonth} this month`, icon: FileText, accent: 'orange' },
+        { label: FIELD_LABELS.questions, value: data.totalQuestions ?? 0, icon: FileQuestion, accent: 'emerald' },
       ]
 
   return (
-    <>
-      <PageHeader title={greeting} documentTitle={PAGE_TITLES.dashboard} description="Here's what's happening at a glance." />
+    <div className="dashboard-scene relative mx-auto w-full max-w-[1600px]">
+      <PageHeader
+        title={greeting}
+        documentTitle={PAGE_TITLES.dashboard}
+        description="Your academic activity."
+      />
 
-      {/* One row on laptops and up: six cards for super admins, four for everyone else. */}
-      <div className={clsx('grid gap-4 sm:grid-cols-2', stats.length > 4 ? 'lg:grid-cols-3 xl:grid-cols-6' : 'xl:grid-cols-4')}>
+      <div className={clsx('grid gap-2.5 sm:grid-cols-2 sm:gap-3', stats.length > 4 ? 'lg:grid-cols-3 2xl:grid-cols-6' : 'xl:grid-cols-4')}>
         {stats.map((stat) => (
           <StatCard key={stat.label} {...stat} />
         ))}
       </div>
 
-      {/* Thirds on full-size screens: a chart is as wide as two of the six stat cards above. */}
-      <div className="mt-6 grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-4 w-full lg:w-1/2">
         <Suspense fallback={<ChartPlaceholder title={FIELD_LABELS.questions} />}>
           <QuestionTypesChart
             mcqs={data.totalMcqs ?? 0}
@@ -72,16 +85,15 @@ export function DashboardPage() {
           />
         </Suspense>
       </div>
-    </>
+    </div>
   )
 }
 
-// The chart card's frame while its code loads, about as tall as the chart, so nothing shifts.
 function ChartPlaceholder({ title }: { title: string }) {
   return (
-    <section role="status" className="rounded-xl border border-gray-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-gray-900">{title}</h2>
-      <div className="mt-4 h-48 animate-pulse rounded-lg bg-gray-50" />
+    <section role="status" className="glass-panel rounded-2xl p-5 sm:p-6">
+      <h2 className="text-base font-semibold text-white">{title}</h2>
+      <div className="mt-6 h-64 animate-pulse rounded-2xl bg-white/[0.035]" />
       <span className="sr-only">Loading chart…</span>
     </section>
   )

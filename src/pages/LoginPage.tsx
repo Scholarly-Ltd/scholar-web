@@ -10,7 +10,7 @@ export function LoginPage() {
         <div className="rounded-xl bg-brand-600 p-2.5 text-white">
           <GraduationCap aria-hidden className="size-7" />
         </div>
-        <h1 className="text-2xl font-semibold text-gray-900">Sign in to Scholar</h1>
+        <h1 className="text-2xl font-medium text-gray-900">Sign in to Scholar</h1>
         <p className="text-sm text-gray-500">Use the email and password your institute gave you.</p>
       </div>
 

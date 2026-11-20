@@ -17,7 +17,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       {groups.map((group, index) => (
         <div key={group.label ?? index}>
           {group.label && <p className="mb-1.5 px-3 text-xs font-semibold tracking-wide text-gray-400 uppercase">{group.label}</p>}
-          <ul className="space-y-0.5">
+          <ul className="space-y-1.5">
             {group.items.map(({ label, to, icon: Icon }) => (
               <li key={to}>
                 <NavLink
@@ -26,8 +26,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   className={({ isActive }) =>
                     clsx(
-                      'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                      isActive ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900',
+                      'flex items-center gap-3 rounded-full border border-transparent px-3 py-2.5 text-sm font-medium transition-colors',
+                      isActive
+                        ? 'border-white/10 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                        : 'text-slate-400 hover:bg-white/5 hover:text-slate-100',
                     )
                   }
                 >
