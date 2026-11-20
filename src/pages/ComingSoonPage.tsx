@@ -9,7 +9,7 @@ export function ComingSoonPage({ title }: { title: string }) {
   return (
     <>
       <PageHeader title={title} />
-      <div className="rounded-xl border border-gray-200 bg-white">
+      <div className="glass-panel rounded-2xl">
         <EmptyState icon={Construction} title="Coming soon" description={`${title} is being moved to the new app.`} />
       </div>
     </>

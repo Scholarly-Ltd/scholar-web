@@ -34,7 +34,7 @@ export function ChaptersPage() {
     content = <Alert>{ERROR_MESSAGES.notFoundInList(path.notFound)}</Alert>
   } else if (path.isPending || chapters.isPending) {
     content = (
-      <div role="status" aria-label="Loading chapters" className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
+      <div role="status" aria-label="Loading chapters" className="glass-panel divide-y divide-gray-100 rounded-2xl">
         {Array.from({ length: SKELETON_ROWS }, (_, index) => (
           <div key={index} className="flex items-center gap-3 px-5 py-4">
             <div className="size-9 animate-pulse rounded-lg bg-gray-100" />
@@ -51,7 +51,7 @@ export function ChaptersPage() {
     content = null
   } else if (chapters.data.length === 0) {
     content = (
-      <div className="rounded-xl border-2 border-dashed border-gray-200 bg-white">
+      <div className="glass-panel rounded-2xl">
         <EmptyState
           icon={BookOpen}
           title="No chapters yet"

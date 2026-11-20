@@ -1,9 +1,8 @@
-import { clsx } from 'clsx'
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
 import { useId } from 'react'
 import { A11Y_LABELS, PAGINATION_TEXT } from '@/constants/labels'
 import { Button } from './Button'
-import { BUTTON_SIZES, BUTTON_VARIANTS } from './variants'
+import { BUTTON_SIZES } from './variants'
 
 interface PaginationProps {
   page: number
@@ -71,19 +70,12 @@ export function Pagination({
         )}
       </div>
 
-      <div className="flex items-center gap-1">
-        <Button
-          variant={BUTTON_VARIANTS.ghost}
-          size={BUTTON_SIZES.icon}
-          aria-label={A11Y_LABELS.firstPage}
-          disabled={!canGoBack}
-          onClick={() => onPageChange(1)}
-        >
+      <div className="flex items-center gap-2">
+        <Button size={BUTTON_SIZES.iconLg} aria-label={A11Y_LABELS.firstPage} disabled={!canGoBack} onClick={() => onPageChange(1)}>
           <ChevronsLeft aria-hidden className="size-4" />
         </Button>
         <Button
-          variant={BUTTON_VARIANTS.ghost}
-          size={BUTTON_SIZES.icon}
+          size={BUTTON_SIZES.iconLg}
           aria-label={A11Y_LABELS.previousPage}
           disabled={!canGoBack}
           onClick={() => onPageChange(page - 1)}
@@ -91,7 +83,7 @@ export function Pagination({
           <ChevronLeft aria-hidden className="size-4" />
         </Button>
 
-        <ol className="hidden items-center gap-1 sm:flex">
+        <ol className="hidden items-center gap-2 sm:flex">
           {pageItems(page, lastPage).map((item, index) =>
             item === 'gap' ? (
               <li key={`gap-${index}`} aria-hidden className="px-1 text-gray-400">
@@ -99,19 +91,15 @@ export function Pagination({
               </li>
             ) : (
               <li key={item}>
-                <button
-                  type="button"
+                <Button
+                  size={BUTTON_SIZES.iconLg}
                   disabled={disabled}
                   aria-label={`Page ${item}`}
                   aria-current={item === page ? 'page' : undefined}
                   onClick={() => onPageChange(item)}
-                  className={clsx(
-                    'min-w-9 rounded-lg px-2 py-1.5 text-sm font-medium transition-colors focus-visible:ring-4 focus-visible:ring-brand-100 focus-visible:outline-none disabled:cursor-not-allowed',
-                    item === page ? 'bg-brand-600 text-white' : 'text-gray-700 hover:bg-gray-100',
-                  )}
                 >
                   {item}
-                </button>
+                </Button>
               </li>
             ),
           )}
@@ -121,8 +109,7 @@ export function Pagination({
         </span>
 
         <Button
-          variant={BUTTON_VARIANTS.ghost}
-          size={BUTTON_SIZES.icon}
+          size={BUTTON_SIZES.iconLg}
           aria-label={A11Y_LABELS.nextPage}
           disabled={!canGoForward}
           onClick={() => onPageChange(page + 1)}
@@ -130,8 +117,7 @@ export function Pagination({
           <ChevronRight aria-hidden className="size-4" />
         </Button>
         <Button
-          variant={BUTTON_VARIANTS.ghost}
-          size={BUTTON_SIZES.icon}
+          size={BUTTON_SIZES.iconLg}
           aria-label={A11Y_LABELS.lastPage}
           disabled={!canGoForward}
           onClick={() => onPageChange(lastPage)}

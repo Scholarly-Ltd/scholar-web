@@ -15,7 +15,7 @@ export function ChapterTopicPicker({ picker }: { picker: TopicPicker }) {
   return (
     <>
       {topicIds.length > 0 && (
-        <div className="mb-5 flex items-center gap-3 text-sm font-medium text-gray-700">
+        <div className="glass-pill mb-5 flex w-fit items-center gap-3 rounded-full px-3 py-2 text-sm font-medium text-slate-200">
           <SelectAllCheckbox
             id={selectAllId}
             selected={selectedCount}
@@ -73,7 +73,7 @@ export function ChapterTopicPicker({ picker }: { picker: TopicPicker }) {
                           checked={selected.has(topic.id)}
                           onChange={(event) => setTopicsSelected([topic.id], event.target.checked)}
                         />
-                        <span className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md bg-gray-100 px-1 text-xs font-semibold text-gray-500 tabular-nums @md:min-w-8 @md:px-1.5">
+                        <span className="glass-pill inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full px-1 text-xs font-semibold text-gray-500 tabular-nums @md:min-w-8 @md:px-1.5">
                           {topic.number}
                         </span>
                         <span className="min-w-0 pt-0.5 break-words text-gray-800">{topic.name}</span>

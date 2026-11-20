@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import type { InputHTMLAttributes, Ref, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
-import { fieldClasses, fieldStateClasses as stateClasses } from './field-styles'
+import { fieldClasses, fieldStateClasses as stateClasses, textareaClasses } from './field-styles'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   invalid?: boolean
@@ -34,7 +34,7 @@ export function Textarea({ invalid = false, className, rows = 3, ...props }: Tex
     <textarea
       aria-invalid={invalid || undefined}
       rows={rows}
-      className={clsx(fieldClasses, stateClasses(invalid), 'resize-y', className)}
+      className={clsx(textareaClasses, stateClasses(invalid), 'resize-y', className)}
       {...props}
     />
   )
