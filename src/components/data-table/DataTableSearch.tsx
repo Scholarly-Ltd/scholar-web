@@ -1,6 +1,7 @@
 import { Search } from 'lucide-react'
 import { useEffect, useEffectEvent, useState } from 'react'
 import { Input } from '@/components/ui/Input'
+import { ACTION_LABELS } from '@/constants/labels'
 
 interface DataTableSearchProps {
   value: string
@@ -9,7 +10,7 @@ interface DataTableSearchProps {
   delayMs?: number
 }
 
-export function DataTableSearch({ value, onChange, placeholder = 'Search', delayMs = 300 }: DataTableSearchProps) {
+export function DataTableSearch({ value, onChange, placeholder = ACTION_LABELS.search, delayMs = 300 }: DataTableSearchProps) {
   const [text, setText] = useState(value)
   const [applied, setApplied] = useState(value)
 

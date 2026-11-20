@@ -10,26 +10,20 @@ import { FormField } from '@/components/ui/FormField'
 import { Input, Select, Textarea } from '@/components/ui/Input'
 import { StickyActionBar } from '@/components/ui/StickyActionBar'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS } from '@/components/ui/variants'
+import { ACTION_LABELS, FIELD_HINTS, FIELD_LABELS, NO_MATCH_MESSAGES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { isSuperAdmin } from '@/features/auth'
-import { toOptions, useClassOptions, useInstituteOptions, useSectionOptions } from '@/features/lookups'
+import { InstituteCombobox, toOptions, useClassOptions, useSectionOptions } from '@/features/lookups'
 import { useAuth } from '@/hooks/useAuth'
 import { applyFieldErrors } from '@/services/api-error'
 import { toApiDateTime, todayInputValue } from '@/utils/dates'
 import { checkFile, FILE_RULES } from '@/utils/files'
 import { academicSessions } from '@/utils/sessions'
+import { instituteIdField, optionalEmail, optionalText, requiredText } from '@/utils/validation'
+import { STUDENT_LABELS } from '../constants'
 import { useAdmissionDefaults, useSaveStudent } from '../hooks/useStudentRegistration'
-import {
-  BLOOD_GROUPS,
-  CONCESSION_TYPES,
-  GENDERS,
-  GUARDIAN_TYPES,
-  RELIGIONS,
-  STUDENT_CATEGORIES,
-} from '../types/student.types'
+import { BLOOD_GROUPS, CONCESSION_TYPES, GENDERS, GUARDIAN_TYPES, RELIGIONS, STUDENT_CATEGORIES } from '../types/student.types'
 
-const text = (max: number) => z.string().max(max, `Use ${max} characters or fewer.`)
-const required = (message: string, max: number) => z.string().trim().min(1, message).max(max, `Use ${max} characters or fewer.`)
-const optionalEmail = z.union([z.literal(''), z.email('Enter a valid email address.')])
 const photo = z
   .instanceof(File)
   .nullable()
@@ -44,65 +38,67 @@ const photo = z
 // The API's SaveStudentRequest rules; field names match its (case-insensitive) error keys.
 function admissionSchema(choosesInstitute: boolean) {
   return z.object({
-    instituteId: choosesInstitute ? z.string().min(1, 'Select an institute.') : z.string(),
-    admissionNumber: required('Admission number is required.', 50),
-    rollNumber: text(50),
-    admissionSession: text(50),
+    instituteId: instituteIdField(choosesInstitute),
+    admissionNumber: requiredText('Admission number is required.', 50),
+    rollNumber: optionalText(50),
+    admissionSession: optionalText(50),
     classId: z.string().min(1, 'Please select a class.'),
-    section: text(50),
+    section: optionalText(50),
     admissionDate: z.string().min(1, 'Admission date is required.'),
     studentPhoto: photo,
 
-    firstName: required('First name is required.', 100),
-    lastName: text(100),
+    firstName: requiredText('First name is required.', 100),
+    lastName: optionalText(100),
     gender: z.union([z.literal(''), z.enum(GENDERS)]).refine((gender) => gender.length > 0, 'Select a gender.'),
     dateOfBirth: z.string().min(1, 'Date of birth is required.'),
-    category: text(50),
-    religion: text(50),
-    caste: text(50),
-    bloodGroup: text(10),
-    height: text(20),
-    weight: text(20),
-    bFormCnic: text(20),
-    cardId: text(50),
+    category: optionalText(50),
+    religion: optionalText(50),
+    caste: optionalText(50),
+    bloodGroup: optionalText(10),
+    height: optionalText(20),
+    weight: optionalText(20),
+    bFormCnic: optionalText(20),
+    cardId: optionalText(50),
 
-    mobileNumber: required('Mobile number is required.', 20),
-    whatsappNumber: text(20),
-    email: optionalEmail,
+    mobileNumber: requiredText('Mobile number is required.', 20),
+    whatsappNumber: optionalText(20),
+    email: optionalEmail(),
 
-    familyNo: text(50),
+    familyNo: optionalText(50),
     isFamilyHead: z.string(),
     asOnDate: z.string(),
-    refBy: text(100),
-    lastClassAttended: text(100),
-    previousSchoolDetails: text(500),
+    refBy: optionalText(100),
+    lastClassAttended: optionalText(100),
+    previousSchoolDetails: optionalText(500),
 
-    fatherName: text(100),
-    fatherCnic: text(20),
-    fatherPhone: text(20),
-    fatherOccupation: text(100),
+    fatherName: optionalText(100),
+    fatherCnic: optionalText(20),
+    fatherPhone: optionalText(20),
+    fatherOccupation: optionalText(100),
     fatherPhoto: photo,
-    motherName: text(100),
-    motherCnic: text(20),
-    motherPhone: text(20),
-    motherOccupation: text(100),
+    motherName: optionalText(100),
+    motherCnic: optionalText(20),
+    motherPhone: optionalText(20),
+    motherOccupation: optionalText(100),
     motherPhoto: photo,
 
     guardianType: z.enum(GUARDIAN_TYPES),
-    guardianName: required('Guardian name is required.', 100),
-    guardianRelation: text(50),
-    guardianEmail: optionalEmail,
-    guardianPhone: required('Guardian phone is required.', 20),
-    guardianOccupation: text(100),
-    guardianAddress: text(500),
+    guardianName: requiredText('Guardian name is required.', 100),
+    guardianRelation: optionalText(50),
+    guardianEmail: optionalEmail(),
+    guardianPhone: requiredText('Guardian phone is required.', 20),
+    guardianOccupation: optionalText(100),
+    guardianAddress: optionalText(500),
     guardianPhoto: photo,
 
-    concessionType: text(100),
+    concessionType: optionalText(100),
     concessionValidTill: z.string(),
-    tuitionFeeHead: text(100),
-    admissionHead: text(100),
-    admissionDiscount: z.string().refine((value) => value === '' || (Number(value) >= 0 && Number(value) <= 100_000_000), 'Enter a valid amount.'),
-    termsAndConditions: text(1000),
+    tuitionFeeHead: optionalText(100),
+    admissionHead: optionalText(100),
+    admissionDiscount: z
+      .string()
+      .refine((value) => value === '' || (Number(value) >= 0 && Number(value) <= 100_000_000), 'Enter a valid amount.'),
+    termsAndConditions: optionalText(1000),
   })
 }
 
@@ -198,11 +194,9 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
   const classId = Number(useWatch({ control, name: 'classId' })) || undefined
   const instituteReady = !choosesInstitute || instituteId !== undefined
 
-  const institutes = useInstituteOptions(choosesInstitute)
   const classes = useClassOptions(choosesInstitute ? instituteId : undefined, instituteReady)
   const sections = useSectionOptions(classId, classId !== undefined)
 
-  const instituteOptions = useMemo(() => toOptions(institutes.data), [institutes.data])
   const classOptions = useMemo(() => toOptions(classes.data), [classes.data])
   // The API stores a student's section by name.
   const sectionOptions = useMemo(() => sections.data?.map(({ name }) => ({ value: name, label: name })), [sections.data])
@@ -314,7 +308,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
     </FormField>
   )
 
-  const select = (name: keyof AdmissionForm, label: string, options: readonly string[], placeholder = 'Select', req = false) => (
+  const select = (name: keyof AdmissionForm, label: string, options: readonly string[], placeholder = ACTION_LABELS.select, req = false) => (
     <FormField label={label} htmlFor={`student-${name}`} error={errors[name]?.message} required={req}>
       <Select id={`student-${name}`} invalid={!!errors[name]} {...register(name)}>
         <option value="">{placeholder}</option>
@@ -337,15 +331,14 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
     <form onSubmit={onSubmit} noValidate className="space-y-6">
       <FormSection title="Admission">
         {choosesInstitute && (
-          <FormField label="Institute" htmlFor="student-instituteId" error={errors.instituteId?.message} required>
+          <FormField label={FIELD_LABELS.institute} htmlFor="student-instituteId" error={errors.instituteId?.message} required>
             <Controller
               control={control}
               name="instituteId"
               render={({ field }) => (
-                <Combobox
+                <InstituteCombobox
                   id="student-instituteId"
                   ref={field.ref}
-                  options={instituteOptions}
                   value={field.value}
                   onValueChange={(value) => {
                     field.onChange(value)
@@ -354,18 +347,19 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
                     setValue('section', '')
                   }}
                   onBlur={field.onBlur}
-                  loading={institutes.isPending}
-                  placeholder="Search institute"
                   invalid={!!errors.instituteId}
                 />
               )}
             />
           </FormField>
         )}
-        {input('admissionNumber', 'Admission no.', { req: true, hint: lastAdmissionNumber ? `Last used: ${lastAdmissionNumber}` : undefined })}
+        {input('admissionNumber', 'Admission no.', {
+          req: true,
+          hint: lastAdmissionNumber ? `Last used: ${lastAdmissionNumber}` : undefined,
+        })}
         {input('rollNumber', 'Roll no.', { hint: lastRollNumber ? `Last used: ${lastRollNumber}` : undefined })}
         {select('admissionSession', 'Session', academicSessions())}
-        <FormField label="Class" htmlFor="student-classId" error={errors.classId?.message} required>
+        <FormField label={FIELD_LABELS.class} htmlFor="student-classId" error={errors.classId?.message} required>
           <Controller
             control={control}
             name="classId"
@@ -382,14 +376,14 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
                 onBlur={field.onBlur}
                 disabled={!instituteReady}
                 loading={instituteReady && classes.isPending}
-                placeholder={instituteReady ? 'Search class' : 'Select an institute first'}
-                emptyMessage="No classes match"
+                placeholder={instituteReady ? SEARCH_PLACEHOLDERS.class : FIELD_HINTS.selectInstituteFirst}
+                emptyMessage={NO_MATCH_MESSAGES.classes}
                 invalid={!!errors.classId}
               />
             )}
           />
         </FormField>
-        <FormField label="Section" htmlFor="student-section" error={errors.section?.message}>
+        <FormField label={FIELD_LABELS.section} htmlFor="student-section" error={errors.section?.message}>
           <Controller
             control={control}
             name="section"
@@ -403,8 +397,8 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
                 onBlur={field.onBlur}
                 disabled={classId === undefined}
                 loading={classId !== undefined && sections.isPending}
-                placeholder={classId === undefined ? 'Select a class first' : 'Search section'}
-                emptyMessage={sectionOptions?.length === 0 ? 'This class has no sections.' : 'No sections match'}
+                placeholder={classId === undefined ? FIELD_HINTS.selectClassFirst : SEARCH_PLACEHOLDERS.section}
+                emptyMessage={sectionOptions?.length === 0 ? FIELD_HINTS.classHasNoSections : NO_MATCH_MESSAGES.sections}
                 invalid={!!errors.section}
               />
             )}
@@ -439,7 +433,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
         {input('familyNo', 'Family no.')}
         <FormField label="Family head" htmlFor="student-isFamilyHead">
           <Select id="student-isFamilyHead" {...register('isFamilyHead')}>
-            <option value="">Select</option>
+            <option value="">{ACTION_LABELS.select}</option>
             <option value="true">Yes</option>
             <option value="false">No</option>
           </Select>
@@ -473,7 +467,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
         {photoField('motherPhoto', "Mother's photo")}
       </FormSection>
 
-      <FormSection title="Guardian">
+      <FormSection title={STUDENT_LABELS.guardian}>
         <FormField label="Guardian is" htmlFor="student-guardianType" error={errors.guardianType?.message}>
           <Select
             id="student-guardianType"
@@ -492,14 +486,14 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
         {input('guardianEmail', 'Guardian email', { type: 'email' })}
         {input('guardianOccupation', 'Occupation')}
         <div className="@lg:col-span-2">
-          <FormField label="Address" htmlFor="student-guardianAddress" error={errors.guardianAddress?.message}>
+          <FormField label={FIELD_LABELS.address} htmlFor="student-guardianAddress" error={errors.guardianAddress?.message}>
             <Textarea id="student-guardianAddress" rows={2} invalid={!!errors.guardianAddress} {...register('guardianAddress')} />
           </FormField>
         </div>
         {photoField('guardianPhoto', "Guardian's photo")}
       </FormSection>
 
-      <FormSection title="Fees">
+      <FormSection title={FIELD_LABELS.fees}>
         {select('concessionType', 'Concession type', CONCESSION_TYPES)}
         {input('concessionValidTill', 'Concession valid till', { type: 'date' })}
         {input('admissionDiscount', 'Admission discount (Rs.)', { type: 'number' })}
@@ -513,8 +507,8 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
       </FormSection>
 
       <StickyActionBar>
-        <Button variant="secondary" onClick={onCancel} disabled={isSubmitting}>
-          Cancel
+        <Button variant={BUTTON_VARIANTS.secondary} onClick={onCancel} disabled={isSubmitting}>
+          {ACTION_LABELS.cancel}
         </Button>
         <Button type="submit" loading={isSubmitting}>
           Register student

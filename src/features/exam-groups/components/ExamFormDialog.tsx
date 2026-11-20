@@ -10,22 +10,26 @@ import { FormField } from '@/components/ui/FormField'
 import { Input, Select, Textarea } from '@/components/ui/Input'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels, NO_MATCH_MESSAGES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { toOptions, useClassOptions, useInstituteSectionOptions, useSectionOptions } from '@/features/lookups'
 import { applyFieldErrors } from '@/services/api-error'
 import { academicSessions } from '@/utils/sessions'
+import { optionalText, requiredText } from '@/utils/validation'
+import { EXAM_LABELS } from '../constants'
 import { useExam, useSaveExam } from '../hooks/useExams'
 import type { Exam } from '../types/examGroup.types'
 
 // The API's SaveExamRequest rules; field names match its (case-insensitive) error keys.
 const examSchema = z.object({
-  name: z.string().trim().min(1, 'Exam name is required.').max(100, 'Use 100 characters or fewer.'),
-  session: z.string().max(50, 'Use 50 characters or fewer.'),
+  name: requiredText('Exam name is required.', 100),
+  session: optionalText(50),
   classId: z.string(),
   sectionIds: z.array(z.string()),
   noOfFailedSubjects: z.string().refine((value) => /^\d+$/.test(value) && Number(value) <= 100, 'Enter 0 to 100.'),
   publish: z.boolean(),
   publishResult: z.boolean(),
-  description: z.string().max(500, 'Use 500 characters or fewer.'),
+  description: optionalText(500),
 })
 
 type ExamFormValues = z.infer<typeof examSchema>
@@ -44,7 +48,7 @@ export function ExamFormDialog({ examGroupId, instituteId, examId, onClose }: Ex
   const existing = useExam(examId)
 
   if (examId !== undefined && !existing.data) {
-    return <LoadingDialog title="Edit exam" error={existing.error} onClose={onClose} />
+    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.exam)} error={existing.error} onClose={onClose} />
   }
 
   return <ExamFormFields examGroupId={examGroupId} instituteId={instituteId} exam={existing.data} onClose={onClose} />
@@ -63,6 +67,7 @@ interface ExamFormFieldsProps {
  */
 function ExamFormFields({ examGroupId, instituteId, exam, onClose }: ExamFormFieldsProps) {
   const isEditing = exam !== undefined
+  const labels = formDialogLabels(ENTITIES.exam, isEditing)
   const saveExam = useSaveExam(examGroupId)
 
   const {
@@ -131,29 +136,29 @@ function ExamFormFields({ examGroupId, instituteId, exam, onClose }: ExamFormFie
   return (
     <Dialog
       open
-      size="lg"
-      title={isEditing ? 'Edit exam' : 'Add exam'}
+      size={DIALOG_SIZES.lg}
+      title={labels.title}
       onClose={close}
       footer={
         <>
-          <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={close} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="exam-form" loading={isSubmitting}>
-            {isEditing ? 'Save changes' : 'Add exam'}
+            {labels.submit}
           </Button>
         </>
       }
     >
       <form id="exam-form" onSubmit={onSubmit} noValidate className="space-y-4">
-        <FormField label="Name" htmlFor="exam-name" error={errors.name?.message} required hint="For example: Mathematics mid-term.">
+        <FormField label={FIELD_LABELS.name} htmlFor="exam-name" error={errors.name?.message} required hint="For example: Mathematics mid-term.">
           <Input id="exam-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Session" htmlFor="exam-session" error={errors.session?.message}>
+          <FormField label={EXAM_LABELS.session} htmlFor="exam-session" error={errors.session?.message}>
             <Select id="exam-session" invalid={!!errors.session} {...register('session')}>
-              <option value="">Select</option>
+              <option value="">{ACTION_LABELS.select}</option>
               {sessions.map((session) => (
                 <option key={session} value={session}>
                   {session}
@@ -162,7 +167,7 @@ function ExamFormFields({ examGroupId, instituteId, exam, onClose }: ExamFormFie
             </Select>
           </FormField>
 
-          <FormField label="Failed subjects" htmlFor="exam-failed" error={errors.noOfFailedSubjects?.message}>
+          <FormField label={EXAM_LABELS.failedSubjects} htmlFor="exam-failed" error={errors.noOfFailedSubjects?.message}>
             <Input
               id="exam-failed"
               type="number"
@@ -175,7 +180,7 @@ function ExamFormFields({ examGroupId, instituteId, exam, onClose }: ExamFormFie
           </FormField>
         </div>
 
-        <FormField label="Class" htmlFor="exam-class" error={errors.classId?.message} hint="Optional.">
+        <FormField label={FIELD_LABELS.class} htmlFor="exam-class" error={errors.classId?.message} hint="Optional.">
           <Controller
             control={control}
             name="classId"
@@ -192,8 +197,8 @@ function ExamFormFields({ examGroupId, instituteId, exam, onClose }: ExamFormFie
                 }}
                 onBlur={field.onBlur}
                 loading={classes.isPending}
-                placeholder="Search class"
-                emptyMessage="No classes match"
+                placeholder={SEARCH_PLACEHOLDERS.class}
+                emptyMessage={NO_MATCH_MESSAGES.classes}
                 invalid={!!errors.classId}
               />
             )}
@@ -201,7 +206,7 @@ function ExamFormFields({ examGroupId, instituteId, exam, onClose }: ExamFormFie
         </FormField>
 
         <FormField
-          label="Sections"
+          label={FIELD_LABELS.sections}
           htmlFor="exam-sections"
           error={errors.sectionIds?.message}
           hint={classId === undefined ? "Any of the institute's sections." : "The class's sections."}
@@ -218,26 +223,26 @@ function ExamFormFields({ examGroupId, instituteId, exam, onClose }: ExamFormFie
                 onValueChange={field.onChange}
                 onBlur={field.onBlur}
                 loading={sections.isPending}
-                placeholder="Search sections"
-                emptyMessage={sectionOptions?.length === 0 ? 'No sections.' : 'No sections match'}
+                placeholder={SEARCH_PLACEHOLDERS.sections}
+                emptyMessage={sectionOptions?.length === 0 ? 'No sections.' : NO_MATCH_MESSAGES.sections}
                 invalid={!!errors.sectionIds}
               />
             )}
           />
         </FormField>
 
-        <FormField label="Description" htmlFor="exam-description" error={errors.description?.message}>
+        <FormField label={FIELD_LABELS.description} htmlFor="exam-description" error={errors.description?.message}>
           <Textarea id="exam-description" rows={2} invalid={!!errors.description} {...register('description')} />
         </FormField>
 
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           <label className="flex items-center gap-3 text-sm font-medium text-gray-700">
             <Checkbox {...register('publish')} />
-            Publish
+            {EXAM_LABELS.publish}
           </label>
           <label className="flex items-center gap-3 text-sm font-medium text-gray-700">
             <Checkbox {...register('publishResult')} />
-            Publish result
+            {EXAM_LABELS.publishResult}
           </label>
         </div>
       </form>

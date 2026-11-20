@@ -11,6 +11,8 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { FormField } from '@/components/ui/FormField'
 import { StickyActionBar } from '@/components/ui/StickyActionBar'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS } from '@/components/ui/variants'
+import { ACTION_LABELS, FIELD_LABELS, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { toOptions, useSubjectGroupOptions } from '@/features/lookups'
 import { useSaveTestGroupTest, useTestGroupTest } from '../hooks/useTestGroupTest'
 import type { TestGroupTest, TestSubjectRow } from '../types/testGroup.types'
@@ -49,7 +51,7 @@ export function AddTestForm({ testGroupId, instituteId, onDone }: AddTestFormPro
               value={subjectGroupId}
               onValueChange={setSubjectGroupId}
               loading={subjectGroups.isPending}
-              placeholder="Search subject group"
+              placeholder={SEARCH_PLACEHOLDERS.subjectGroup}
               emptyMessage={
                 subjectGroupOptions?.length === 0 ? 'No subject groups yet. Add one on the Subject Groups page.' : 'No subject groups match'
               }
@@ -161,7 +163,7 @@ function TestCoverageForm({ testGroupId, test, tableState, onDone }: TestCoverag
         <section className="rounded-xl border border-gray-200 bg-white p-5">
           <fieldset>
             <legend className="mb-3 text-sm font-medium text-gray-700">
-              Sections <span className="text-red-600">*</span>
+              {FIELD_LABELS.sections} <span className="text-red-600">*</span>
             </legend>
             {sections.length === 0 ? (
               <p className="text-sm text-gray-500">This subject group has no sections.</p>
@@ -215,7 +217,15 @@ interface SubjectsTableProps {
 }
 
 // The subject group's subjects, loaded whole: tick a row to put the subject in the test.
-function SubjectsTable({ subjects, state, loading = false, error = null, rowSelection, onRowSelectionChange, emptyMessage }: SubjectsTableProps) {
+function SubjectsTable({
+  subjects,
+  state,
+  loading = false,
+  error = null,
+  rowSelection,
+  onRowSelectionChange,
+  emptyMessage,
+}: SubjectsTableProps) {
   const query = {
     data: { items: subjects ?? [], totalCount: subjects?.length ?? 0 },
     isPending: loading,
@@ -227,7 +237,7 @@ function SubjectsTable({ subjects, state, loading = false, error = null, rowSele
 
   return (
     <DataTable
-      label="Subjects"
+      label={FIELD_LABELS.subjects}
       columns={testSubjectColumns}
       query={query}
       state={state}
@@ -245,8 +255,8 @@ function SubjectsTable({ subjects, state, loading = false, error = null, rowSele
 function FormFooter({ saving, canSave, onCancel }: { saving: boolean; canSave: boolean; onCancel: () => void }) {
   return (
     <StickyActionBar>
-      <Button variant="secondary" onClick={onCancel} disabled={saving}>
-        Cancel
+      <Button variant={BUTTON_VARIANTS.secondary} onClick={onCancel} disabled={saving}>
+        {ACTION_LABELS.cancel}
       </Button>
       <Button type="submit" form={FORM_ID} loading={saving} disabled={!canSave}>
         Save test

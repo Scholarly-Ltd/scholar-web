@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router'
 import { Alert } from '@/components/ui/Alert'
 import { PageSpinner } from '@/components/ui/Spinner'
+import { ACTION_LABELS, ENTITIES } from '@/constants/labels'
 import { AddTestForm, useTestGroup } from '@/features/test-groups'
 import { PageHeader } from '@/layouts/components/PageHeader'
 import { ROUTES } from '@/routes/paths'
@@ -23,7 +24,7 @@ export function AddTestPage() {
 
   return (
     <>
-      <PageHeader title="Add test" backTo={ROUTES.testGroups} />
+      <PageHeader title={ACTION_LABELS.add(ENTITIES.test)} backTo={ROUTES.testGroups} />
       <AddTestForm testGroupId={testGroupId} instituteId={group.data.instituteId ?? 0} onDone={backToList} />
     </>
   )

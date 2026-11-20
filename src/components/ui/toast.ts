@@ -1,8 +1,7 @@
 import { Toast } from '@base-ui/react/toast'
 import type { ReactNode } from 'react'
 import { errorMessage } from '@/services/api-error'
-
-export type ToastType = 'success' | 'error' | 'info'
+import { TOAST_TYPES, type ToastType } from './variants'
 
 export interface ToastOptions {
   description?: ReactNode
@@ -39,16 +38,16 @@ const show = (type: ToastType, title: ReactNode, { action, ...options }: ToastOp
 }
 
 export const toast = {
-  success: (title: ReactNode, options?: ToastOptions) => show('success', title, options),
+  success: (title: ReactNode, options?: ToastOptions) => show(TOAST_TYPES.success, title, options),
 
-  info: (title: ReactNode, options?: ToastOptions) => show('info', title, options),
+  info: (title: ReactNode, options?: ToastOptions) => show(TOAST_TYPES.info, title, options),
 
   /**
    * Takes a message, or anything thrown (an ApiError shows the API's message). Announced
    * assertively and kept up longer than the others, since it's something to read.
    */
   error: (error: unknown, options?: ToastOptions) =>
-    show('error', typeof error === 'string' ? error : errorMessage(error), { priority: 'high', timeout: 8000, ...options }),
+    show(TOAST_TYPES.error, typeof error === 'string' ? error : errorMessage(error), { priority: 'high', timeout: 8000, ...options }),
 
   // Closes one toast, or all of them without an id.
   dismiss: (id?: string) => toastManager.close(id),

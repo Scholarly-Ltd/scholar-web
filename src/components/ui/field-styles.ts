@@ -5,9 +5,7 @@ export const fieldClasses =
   'focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:bg-gray-100'
 
 export function fieldStateClasses(invalid: boolean) {
-  return invalid
-    ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
-    : 'border-gray-300 focus:border-brand-500 focus:ring-brand-100'
+  return invalid ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-gray-300 focus:border-brand-500 focus:ring-brand-100'
 }
 
 /**

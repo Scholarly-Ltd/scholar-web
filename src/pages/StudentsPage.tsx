@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router'
 import { DataTable, type RowAction, rowIdFromId, toggleActiveAction, useDataTableState } from '@/components/data-table'
 import { AddButton } from '@/components/ui/AddButton'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import {
   STUDENT_FILTER_KEYS,
   StudentFiltersBar,
@@ -29,7 +30,7 @@ export function StudentsPage() {
   const studentActions = (student: StudentListItem): RowAction[] => [
     toggleActiveAction({
       active: student.isActive,
-      entity: 'student',
+      entity: ENTITIES.student,
       name: student.fullName,
       run: (active) => setActive.mutateAsync({ id: student.id!, active }),
     }),
@@ -37,10 +38,10 @@ export function StudentsPage() {
 
   return (
     <>
-      <PageHeader title="Students" actions={<AddButton onClick={() => navigate(ROUTES.registerStudent)}>Add student</AddButton>} />
+      <PageHeader title={PAGE_TITLES.students} actions={<AddButton onClick={() => navigate(ROUTES.registerStudent)}>{ACTION_LABELS.add(ENTITIES.student)}</AddButton>} />
 
       <DataTable
-        label="Students"
+        label={FIELD_LABELS.students}
         columns={studentColumns}
         query={students}
         state={tableState}
@@ -48,7 +49,7 @@ export function StudentsPage() {
         getRowId={rowIdFromId}
         selectable
         rowActions={studentActions}
-        searchPlaceholder="Search student"
+        searchPlaceholder={SEARCH_PLACEHOLDERS.student}
         toolbar={<StudentFiltersBar values={tableState.filters} onChange={tableState.setFilters} />}
         emptyState={
           <EmptyState

@@ -45,7 +45,10 @@ export function IdCardView({ card }: { card: IdCard }) {
           {card.photoUrl ? (
             <img src={card.photoUrl} alt="" className="size-24 rounded-lg border border-gray-200 object-cover" />
           ) : (
-            <span aria-hidden className="flex size-24 items-center justify-center rounded-lg border border-gray-200 bg-gray-100 text-gray-400">
+            <span
+              aria-hidden
+              className="flex size-24 items-center justify-center rounded-lg border border-gray-200 bg-gray-100 text-gray-400"
+            >
               <UserRound className="size-12" strokeWidth={1.5} />
             </span>
           )}

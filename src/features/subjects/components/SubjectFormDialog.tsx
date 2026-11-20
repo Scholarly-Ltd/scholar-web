@@ -1,27 +1,28 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
 import { Dialog } from '@/components/ui/Dialog'
 import { FormField } from '@/components/ui/FormField'
 import { Input, Select } from '@/components/ui/Input'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels } from '@/constants/labels'
 import { isSuperAdmin } from '@/features/auth'
-import { toOptions, useInstituteOptions } from '@/features/lookups'
+import { InstituteCombobox } from '@/features/lookups'
 import { useAuth } from '@/hooks/useAuth'
 import { applyFieldErrors } from '@/services/api-error'
+import { instituteIdField, requiredText } from '@/utils/validation'
 import { useSaveSubject, useSubject } from '../hooks/useSubjectMutations'
 import { SUBJECT_TYPES } from '../types/subject.types'
 
 function subjectSchema(choosesInstitute: boolean) {
   return z.object({
-    name: z.string().trim().min(1, 'Subject name is required.').max(100, 'Use 100 characters or fewer.'),
-    code: z.string().trim().min(1, 'Subject code is required.').max(30, 'Use 30 characters or fewer.'),
+    name: requiredText('Subject name is required.', 100),
+    code: requiredText('Subject code is required.', 30),
     type: z.enum(SUBJECT_TYPES),
-    instituteId: choosesInstitute ? z.string().min(1, 'Select an institute.') : z.string(),
+    instituteId: instituteIdField(choosesInstitute),
   })
 }
 
@@ -39,7 +40,7 @@ export function SubjectFormDialog({ subjectId, onClose }: SubjectFormDialogProps
   const existing = useSubject(subjectId)
 
   if (subjectId !== undefined && !existing.data) {
-    return <LoadingDialog title="Edit subject" error={existing.error} onClose={onClose} />
+    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.subject)} error={existing.error} onClose={onClose} />
   }
 
   const subject = existing.data
@@ -62,10 +63,9 @@ function SubjectFormFields({ subjectId, defaults, onClose }: { subjectId?: numbe
   const { user } = useAuth()
   const choosesInstitute = isSuperAdmin(user)
   const isEditing = subjectId !== undefined
+  const labels = formDialogLabels(ENTITIES.subject, isEditing)
 
   const saveSubject = useSaveSubject()
-  const institutes = useInstituteOptions(choosesInstitute)
-  const instituteOptions = useMemo(() => toOptions(institutes.data), [institutes.data])
 
   const {
     register,
@@ -101,36 +101,33 @@ function SubjectFormFields({ subjectId, defaults, onClose }: { subjectId?: numbe
   return (
     <Dialog
       open
-      size="lg"
-      title={isEditing ? 'Edit subject' : 'Add subject'}
+      size={DIALOG_SIZES.lg}
+      title={labels.title}
       onClose={close}
       footer={
         <>
-          <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={close} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="subject-form" loading={isSubmitting}>
-            {isEditing ? 'Save changes' : 'Add subject'}
+            {labels.submit}
           </Button>
         </>
       }
     >
       <form id="subject-form" onSubmit={onSubmit} noValidate className="space-y-4">
         {choosesInstitute && (
-          <FormField label="Institute" htmlFor="subject-institute" error={errors.instituteId?.message} required>
+          <FormField label={FIELD_LABELS.institute} htmlFor="subject-institute" error={errors.instituteId?.message} required>
             <Controller
               control={control}
               name="instituteId"
               render={({ field }) => (
-                <Combobox
+                <InstituteCombobox
                   id="subject-institute"
                   ref={field.ref}
-                  options={instituteOptions}
                   value={field.value}
                   onValueChange={field.onChange}
                   onBlur={field.onBlur}
-                  loading={institutes.isPending}
-                  placeholder="Search institute"
                   invalid={!!errors.instituteId}
                 />
               )}
@@ -138,16 +135,16 @@ function SubjectFormFields({ subjectId, defaults, onClose }: { subjectId?: numbe
           </FormField>
         )}
 
-        <FormField label="Name" htmlFor="subject-name" error={errors.name?.message} required>
+        <FormField label={FIELD_LABELS.name} htmlFor="subject-name" error={errors.name?.message} required>
           <Input id="subject-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Code" htmlFor="subject-code" error={errors.code?.message} required hint="For example: MATH-9.">
+          <FormField label={FIELD_LABELS.code} htmlFor="subject-code" error={errors.code?.message} required hint="For example: MATH-9.">
             <Input id="subject-code" autoComplete="off" invalid={!!errors.code} {...register('code')} />
           </FormField>
 
-          <FormField label="Type" htmlFor="subject-type" error={errors.type?.message}>
+          <FormField label={FIELD_LABELS.type} htmlFor="subject-type" error={errors.type?.message}>
             <Select id="subject-type" {...register('type')}>
               {SUBJECT_TYPES.map((type) => (
                 <option key={type} value={type}>

@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router'
+import { PAGE_TITLES } from '@/constants/labels'
 import { StudentAdmissionForm } from '@/features/students'
 import { PageHeader } from '@/layouts/components/PageHeader'
 import { ROUTES } from '@/routes/paths'
@@ -8,7 +9,7 @@ export function StudentRegistrationPage() {
 
   return (
     <>
-      <PageHeader title="Register student" />
+      <PageHeader title={PAGE_TITLES.registerStudent} />
       <StudentAdmissionForm onSaved={() => navigate(ROUTES.students)} onCancel={() => navigate(ROUTES.students)} />
     </>
   )

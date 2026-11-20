@@ -5,8 +5,10 @@ import { Combobox } from '@/components/ui/Combobox'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { FormField } from '@/components/ui/FormField'
 import { PageSpinner } from '@/components/ui/Spinner'
+import { BUTTON_VARIANTS } from '@/components/ui/variants'
+import { FIELD_HINTS, FIELD_LABELS, FILTER_LABELS, NO_MATCH_MESSAGES, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { type IdCardRequest, IdCardView, useIdCards, useIdCardSections, useIdCardStudents } from '@/features/id-cards'
-import { toOptions, useClassOptions, useInstituteOptions } from '@/features/lookups'
+import { InstituteCombobox, toOptions, useClassOptions } from '@/features/lookups'
 import { usePermissions } from '@/hooks/usePermissions'
 import { PageHeader } from '@/layouts/components/PageHeader'
 
@@ -34,13 +36,11 @@ export function IdCardsPage() {
   const scopeId = isSuperAdmin ? instituteId : undefined
   const instituteChosen = !isSuperAdmin || instituteId !== undefined
 
-  const institutes = useInstituteOptions(isSuperAdmin)
   const classes = useClassOptions(scopeId, instituteChosen)
   const sections = useIdCardSections(classId, scopeId)
   const students = useIdCardStudents(classId, section, scopeId)
   const cards = useIdCards(request)
 
-  const instituteOptions = useMemo(() => toOptions(institutes.data), [institutes.data])
   const classOptions = useMemo(() => toOptions(classes.data), [classes.data])
   const sectionOptions = useMemo(() => sections.data?.map((name) => ({ value: name, label: name })), [sections.data])
   const studentOptions = useMemo(() => toOptions(students.data), [students.data])
@@ -83,7 +83,7 @@ export function IdCardsPage() {
             <p className="text-sm text-gray-600">
               {cards.data.length} {cards.data.length === 1 ? 'card' : 'cards'}
             </p>
-            <Button variant="secondary" onClick={() => window.print()}>
+            <Button variant={BUTTON_VARIANTS.secondary} onClick={() => window.print()}>
               <Printer aria-hidden className="size-4" />
               Print
             </Button>
@@ -101,26 +101,22 @@ export function IdCardsPage() {
   return (
     <>
       <div className="print:hidden">
-        <PageHeader title="ID Cards" description="Generate and print student ID cards." />
+        <PageHeader title={PAGE_TITLES.idCards} description="Generate and print student ID cards." />
 
         <div className="mb-6 rounded-xl border border-gray-200 bg-white p-5">
           {/* The dropdowns and Generate share one row: five columns with the institute, four without. */}
           <div className={isSuperAdmin ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-5' : 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4'}>
             {isSuperAdmin && (
-              <FormField label="Institute" htmlFor="id-card-institute" required>
-                <Combobox
+              <FormField label={FIELD_LABELS.institute} htmlFor="id-card-institute" required>
+                <InstituteCombobox
                   id="id-card-institute"
-                  options={instituteOptions}
                   value={values.instituteId}
                   onValueChange={(value) => choose('instituteId', value)}
-                  loading={institutes.isPending}
-                  placeholder="Search institute"
-                  emptyMessage="No institutes match"
                 />
               </FormField>
             )}
 
-            <FormField label="Class" htmlFor="id-card-class" required>
+            <FormField label={FIELD_LABELS.class} htmlFor="id-card-class" required>
               <Combobox
                 id="id-card-class"
                 options={classOptions}
@@ -128,12 +124,12 @@ export function IdCardsPage() {
                 onValueChange={(value) => choose('classId', value)}
                 disabled={!instituteChosen}
                 loading={instituteChosen && classes.isPending}
-                placeholder={instituteChosen ? 'Search class' : 'Select an institute first'}
-                emptyMessage="No classes match"
+                placeholder={instituteChosen ? SEARCH_PLACEHOLDERS.class : FIELD_HINTS.selectInstituteFirst}
+                emptyMessage={NO_MATCH_MESSAGES.classes}
               />
             </FormField>
 
-            <FormField label="Section" htmlFor="id-card-section">
+            <FormField label={FIELD_LABELS.section} htmlFor="id-card-section">
               <Combobox
                 id="id-card-section"
                 options={sectionOptions}
@@ -141,12 +137,12 @@ export function IdCardsPage() {
                 onValueChange={(value) => choose('section', value)}
                 disabled={classId === undefined}
                 loading={classId !== undefined && sections.isPending}
-                placeholder={classId === undefined ? 'Select a class first' : 'All sections'}
-                emptyMessage={sectionOptions?.length === 0 ? 'This class has no sections.' : 'No sections match'}
+                placeholder={classId === undefined ? FIELD_HINTS.selectClassFirst : FILTER_LABELS.allSections}
+                emptyMessage={sectionOptions?.length === 0 ? FIELD_HINTS.classHasNoSections : NO_MATCH_MESSAGES.sections}
               />
             </FormField>
 
-            <FormField label="Student" htmlFor="id-card-student">
+            <FormField label={FIELD_LABELS.student} htmlFor="id-card-student">
               <Combobox
                 id="id-card-student"
                 options={studentOptions}
@@ -154,19 +150,14 @@ export function IdCardsPage() {
                 onValueChange={(value) => choose('studentId', value)}
                 disabled={classId === undefined}
                 loading={classId !== undefined && students.isPending}
-                placeholder={classId === undefined ? 'Select a class first' : 'All students'}
+                placeholder={classId === undefined ? FIELD_HINTS.selectClassFirst : 'All students'}
                 emptyMessage={studentOptions?.length === 0 ? 'No students in this class.' : 'No students match'}
               />
             </FormField>
 
             {/* Bottom-aligned, so the button lines up with the fields under their labels. */}
             <div className="flex items-end">
-              <Button
-                className="w-full"
-                onClick={generate}
-                disabled={classId === undefined}
-                loading={request !== null && cards.isFetching}
-              >
+              <Button className="w-full" onClick={generate} disabled={classId === undefined} loading={request !== null && cards.isFetching}>
                 <IdCardIcon aria-hidden className="size-4" />
                 Generate
               </Button>

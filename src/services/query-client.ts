@@ -1,5 +1,6 @@
 import { QueryCache, QueryClient } from '@tanstack/react-query'
 import { toast } from '@/components/ui/toast'
+import { ACTION_LABELS } from '@/constants/labels'
 import { ApiError, errorMessage } from './api-error'
 
 export const queryClient = new QueryClient({
@@ -12,7 +13,7 @@ export const queryClient = new QueryClient({
       if (!(error instanceof ApiError && error.status === 401)) {
         toast.error(error, {
           id: `request-error:${errorMessage(error)}`,
-          action: { label: 'Try again', onClick: retryFailedQueries },
+          action: { label: ACTION_LABELS.tryAgain, onClick: retryFailedQueries },
         })
       }
     },

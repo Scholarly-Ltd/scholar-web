@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent } from 'react'
 import { Dialog } from './Dialog'
 import { PageSpinner } from './Spinner'
+import { DIALOG_SIZES } from './variants'
 
 /**
  * Stands in for an edit dialog while the record it edits loads. If it fails to load, the dialog
@@ -16,7 +17,7 @@ export function LoadingDialog({ title, error, onClose }: { title: string; error:
   }, [error])
 
   return (
-    <Dialog open size="lg" title={title} onClose={onClose}>
+    <Dialog open size={DIALOG_SIZES.lg} title={title} onClose={onClose}>
       <PageSpinner />
     </Dialog>
   )

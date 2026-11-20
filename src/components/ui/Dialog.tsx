@@ -1,8 +1,9 @@
 import { clsx } from 'clsx'
 import { X } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
+import { ACTION_LABELS } from '@/constants/labels'
+import { DIALOG_SIZES, type DialogSize } from './variants'
 
-type Size = 'md' | 'lg' | 'xl'
 
 interface DialogProps {
   open: boolean
@@ -13,7 +14,7 @@ interface DialogProps {
   /**
    * `md` for confirmations; `lg` for forms; `xl` for a workspace that needs room (90% of the window).
    */
-  size?: Size
+  size?: DialogSize
   /**
    * The children fill the body edge to edge and scroll themselves, e.g. a SidebarLayout. For the
    * fixed-height sizes (`lg`, `xl`).
@@ -28,18 +29,18 @@ const FIXED_HEIGHT = 'open:flex open:flex-col'
 // instead of stretching the dialog itself (see SidebarLayout).
 const SCROLLING_BODY = 'relative min-h-0 flex-1 overflow-y-auto px-6 py-6'
 
-const sizes: Record<Size, { dialog: string; body: string }> = {
-  md: { dialog: 'max-w-lg', body: 'px-5 py-4' },
-  lg: { dialog: clsx(FIXED_HEIGHT, 'h-[80dvh] max-w-2xl'), body: SCROLLING_BODY },
+const sizes: Record<DialogSize, { dialog: string; body: string }> = {
+  [DIALOG_SIZES.md]: { dialog: 'max-w-lg', body: 'px-5 py-4' },
+  [DIALOG_SIZES.lg]: { dialog: clsx(FIXED_HEIGHT, 'h-[80dvh] max-w-2xl'), body: SCROLLING_BODY },
   // 90% of the window; on a phone, the full width less the margin, like the others.
-  xl: { dialog: clsx(FIXED_HEIGHT, 'h-[90dvh] sm:max-w-[90vw]'), body: SCROLLING_BODY },
+  [DIALOG_SIZES.xl]: { dialog: clsx(FIXED_HEIGHT, 'h-[90dvh] sm:max-w-[90vw]'), body: SCROLLING_BODY },
 }
 
 /**
  * Modal built on the native <dialog> element: focus trapping, Esc to close and the
  * backdrop come from the browser.
  */
-export function Dialog({ open, title, onClose, children, footer, size = 'md', flush = false }: DialogProps) {
+export function Dialog({ open, title, onClose, children, footer, size = DIALOG_SIZES.md, flush = false }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -77,7 +78,7 @@ export function Dialog({ open, title, onClose, children, footer, size = 'md', fl
         </h2>
         <button type="button" onClick={onClose} className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
           <X aria-hidden className="size-5" />
-          <span className="sr-only">Close</span>
+          <span className="sr-only">{ACTION_LABELS.close}</span>
         </button>
       </div>
       <div className={flush ? 'relative flex min-h-0 flex-1 flex-col' : sizes[size].body}>{children}</div>

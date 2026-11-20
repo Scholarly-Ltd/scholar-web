@@ -10,9 +10,13 @@ import { FormField } from '@/components/ui/FormField'
 import { Input } from '@/components/ui/Input'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
-import { toOptions, useCurriculumSubjectOptions, useGradeOptions, useInstituteOptions } from '@/features/lookups'
+import { BUTTON_SIZES, BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels, NO_MATCH_MESSAGES } from '@/constants/labels'
+import { VALIDATION_MESSAGES } from '@/constants/validation'
+import { InstituteCombobox, toOptions, useCurriculumSubjectOptions, useGradeOptions } from '@/features/lookups'
 import { usePermissions } from '@/hooks/usePermissions'
 import { applyFieldErrors } from '@/services/api-error'
+import { instituteIdField, requiredEmail, requiredText } from '@/utils/validation'
 import { useSaveTeacher, useTeacher } from '../hooks/useTeacherMutations'
 import type { TeacherDto } from '../types/teacher.types'
 
@@ -21,13 +25,16 @@ const STRONG_PASSWORD = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).{8,}$/
 
 function teacherSchema(choosesInstitute: boolean) {
   return z.object({
-    instituteId: choosesInstitute ? z.string().min(1, 'Select an institute.') : z.string(),
-    fullName: z.string().trim().min(1, 'Full name is required.').max(100, 'Use 100 characters or fewer.'),
-    email: z.email('Enter a valid email address.').max(100, 'Use 100 characters or fewer.'),
+    instituteId: instituteIdField(choosesInstitute),
+    fullName: requiredText('Full name is required.', 100),
+    email: requiredEmail().max(100, VALIDATION_MESSAGES.maxLength(100)),
     // Optional. Left empty: a new teacher is emailed a link to choose one; an edited one keeps theirs.
     password: z
       .string()
-      .refine((value) => value === '' || STRONG_PASSWORD.test(value), 'Use 8+ characters with upper and lower case letters, a number and a symbol.'),
+      .refine(
+        (value) => value === '' || STRONG_PASSWORD.test(value),
+        'Use 8+ characters with upper and lower case letters, a number and a symbol.',
+      ),
     // One row per subject, with the classes it's taught in; sent as subject/class pairs.
     assignments: z
       .array(
@@ -62,9 +69,7 @@ function toFormValues(teacher: TeacherDto | undefined): TeacherForm {
     email: teacher?.email ?? '',
     password: '',
     assignments:
-      gradesBySubject.size > 0
-        ? Array.from(gradesBySubject, ([subjectId, gradeIds]) => ({ subjectId, gradeIds }))
-        : [EMPTY_ASSIGNMENT],
+      gradesBySubject.size > 0 ? Array.from(gradesBySubject, ([subjectId, gradeIds]) => ({ subjectId, gradeIds })) : [EMPTY_ASSIGNMENT],
   }
 }
 
@@ -83,7 +88,7 @@ export function TeacherFormDialog({ teacherId, onClose }: TeacherFormDialogProps
   const existing = useTeacher(teacherId)
 
   if (teacherId !== undefined && !existing.data) {
-    return <LoadingDialog title="Edit teacher" error={existing.error} onClose={onClose} />
+    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.teacher)} error={existing.error} onClose={onClose} />
   }
 
   return <TeacherFormFields teacherId={teacherId} teacher={existing.data} onClose={onClose} />
@@ -92,6 +97,7 @@ export function TeacherFormDialog({ teacherId, onClose }: TeacherFormDialogProps
 function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogProps & { teacher: TeacherDto | undefined }) {
   const { isSuperAdmin } = usePermissions()
   const isEditing = teacherId !== undefined
+  const labels = formDialogLabels(ENTITIES.teacher, isEditing)
   // A teacher stays in their institute, so it's chosen only when adding one.
   const choosesInstitute = isSuperAdmin && !isEditing
 
@@ -108,11 +114,9 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
   const { fields, append, remove } = useFieldArray({ control, name: 'assignments' })
   const assignments = useWatch({ control, name: 'assignments' })
 
-  const institutes = useInstituteOptions(choosesInstitute)
   const subjects = useCurriculumSubjectOptions()
   const grades = useGradeOptions()
 
-  const instituteOptions = useMemo(() => toOptions(institutes.data), [institutes.data])
   const subjectOptions = useMemo(() => toOptions(subjects.data), [subjects.data])
   const gradeOptions = useMemo(() => toOptions(grades.data), [grades.data])
 
@@ -165,16 +169,16 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
   return (
     <Dialog
       open
-      size="lg"
-      title={isEditing ? 'Edit teacher' : 'Add teacher'}
+      size={DIALOG_SIZES.lg}
+      title={labels.title}
       onClose={close}
       footer={
         <>
-          <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={close} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="teacher-form" loading={isSubmitting}>
-            {isEditing ? 'Save changes' : 'Add teacher'}
+            {labels.submit}
           </Button>
         </>
       }
@@ -187,21 +191,17 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
         )}
 
         {choosesInstitute && (
-          <FormField label="Institute" htmlFor="teacher-institute" error={errors.instituteId?.message} required>
+          <FormField label={FIELD_LABELS.institute} htmlFor="teacher-institute" error={errors.instituteId?.message} required>
             <Controller
               control={control}
               name="instituteId"
               render={({ field }) => (
-                <Combobox
+                <InstituteCombobox
                   id="teacher-institute"
                   ref={field.ref}
-                  options={instituteOptions}
                   value={field.value}
                   onValueChange={field.onChange}
                   onBlur={field.onBlur}
-                  loading={institutes.isPending}
-                  placeholder="Search institute"
-                  emptyMessage="No institutes match"
                   invalid={!!errors.instituteId}
                 />
               )}
@@ -210,17 +210,17 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Full name" htmlFor="teacher-name" error={errors.fullName?.message} required>
+          <FormField label={FIELD_LABELS.fullName} htmlFor="teacher-name" error={errors.fullName?.message} required>
             <Input id="teacher-name" autoComplete="off" invalid={!!errors.fullName} {...register('fullName')} />
           </FormField>
 
-          <FormField label="Email" htmlFor="teacher-email" error={errors.email?.message} required>
+          <FormField label={FIELD_LABELS.email} htmlFor="teacher-email" error={errors.email?.message} required>
             <Input id="teacher-email" type="email" autoComplete="off" invalid={!!errors.email} {...register('email')} />
           </FormField>
         </div>
 
         <FormField
-          label="Password"
+          label={FIELD_LABELS.password}
           htmlFor="teacher-password"
           error={errors.password?.message}
           hint={isEditing ? 'Leave empty to keep their current password.' : 'Leave empty to email them a link to choose their own.'}
@@ -252,8 +252,8 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
                           onValueChange={field.onChange}
                           onBlur={field.onBlur}
                           loading={subjects.isPending}
-                          placeholder="Subject"
-                          emptyMessage="No subjects match"
+                          placeholder={FIELD_LABELS.subject}
+                          emptyMessage={NO_MATCH_MESSAGES.subjects}
                           invalid={!!rowErrors?.subjectId}
                         />
                       )}
@@ -274,8 +274,8 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
                           onValueChange={field.onChange}
                           onBlur={field.onBlur}
                           loading={grades.isPending}
-                          placeholder="Classes"
-                          emptyMessage="No classes match"
+                          placeholder={FIELD_LABELS.classes}
+                          emptyMessage={NO_MATCH_MESSAGES.classes}
                           invalid={!!rowErrors?.gradeIds}
                         />
                       )}
@@ -285,8 +285,8 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
                 </div>
 
                 <Button
-                  variant="ghost"
-                  size="icon"
+                  variant={BUTTON_VARIANTS.ghost}
+                  size={BUTTON_SIZES.icon}
                   aria-label={`Remove subject ${index + 1}`}
                   // A teacher teaches at least one subject.
                   disabled={fields.length === 1}
@@ -300,9 +300,9 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
 
           {errors.assignments?.message && <p className="text-xs text-red-600">{errors.assignments.message}</p>}
 
-          <Button variant="ghost" size="sm" disabled={allSubjectsUsed} onClick={() => append(EMPTY_ASSIGNMENT)}>
+          <Button variant={BUTTON_VARIANTS.ghost} size={BUTTON_SIZES.sm} disabled={allSubjectsUsed} onClick={() => append(EMPTY_ASSIGNMENT)}>
             <Plus aria-hidden className="size-4" />
-            Add subject
+            {ACTION_LABELS.add(ENTITIES.subject)}
           </Button>
         </fieldset>
       </form>

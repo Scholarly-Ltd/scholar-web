@@ -12,15 +12,21 @@ import { Input } from '@/components/ui/Input'
 import { SidebarLayout } from '@/components/ui/SidebarLayout'
 import { PageSpinner } from '@/components/ui/Spinner'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES, SIDEBAR_SCROLLS } from '@/components/ui/variants'
+import { A11Y_LABELS, ACTION_LABELS } from '@/constants/labels'
 import { useSelectionSet } from '@/hooks/useSelectionSet'
 import { pickRandom } from '@/utils/random'
-import { QUESTION_CATEGORIES, QUESTION_TYPES } from '../constants'
+import { QUESTION_CATEGORIES, QUESTION_LABELS, QUESTION_TYPES } from '../constants'
 import { useQuestionSearch } from '../hooks/useQuestionSearch'
 import type { PaperSection, QuestionCategory, QuestionSearch, QuestionType } from '../types/question.types'
 import { QuestionCard } from './QuestionCard'
 
 const count = (label: string) =>
-  z.number({ error: 'Enter a number.' }).int('Use a whole number.').min(1, `${label} must be at least 1.`).max(500, `${label} must be 500 or fewer.`)
+  z
+    .number({ error: 'Enter a number.' })
+    .int('Use a whole number.')
+    .min(1, `${label} must be at least 1.`)
+    .max(500, `${label} must be 500 or fewer.`)
 
 const filtersSchema = z.object({
   type: z.enum(QUESTION_TYPES.map((choice) => choice.value) as [QuestionType, ...QuestionType[]]),
@@ -77,7 +83,12 @@ export function QuestionMenuDialog({ open, onClose, topicsPanel, topicIds, onAdd
   })
 
   const randomSelect = handleSubmit(({ required }) => {
-    picks.replace(pickRandom(questions.map((question) => question.id), required))
+    picks.replace(
+      pickRandom(
+        questions.map((question) => question.id),
+        required,
+      ),
+    )
   })
 
   const addSection = handleSubmit(({ marks }) => {
@@ -131,14 +142,14 @@ export function QuestionMenuDialog({ open, onClose, topicsPanel, topicIds, onAdd
   return (
     <Dialog
       open={open}
-      size="xl"
+      size={DIALOG_SIZES.xl}
       flush
-      title="Question menu"
+      title={QUESTION_LABELS.menu}
       onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose}>
-            Close
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={onClose}>
+            {ACTION_LABELS.close}
           </Button>
           <Button onClick={addSection} disabled={picks.selected.size === 0}>
             Add questions
@@ -147,7 +158,7 @@ export function QuestionMenuDialog({ open, onClose, topicsPanel, topicIds, onAdd
       }
     >
       {/* The sidebar scrolls on its own; beside it the filters stay put and only the questions scroll. */}
-      <SidebarLayout sidebarLabel="Chapters and topics" sidebar={topicsPanel} scroll="content">
+      <SidebarLayout sidebarLabel="Chapters and topics" sidebar={topicsPanel} scroll={SIDEBAR_SCROLLS.content}>
         <div className="flex min-h-0 flex-1 flex-col gap-4">
           <form onSubmit={runSearch} noValidate className="@container shrink-0 space-y-3">
             <div className="grid gap-3 @lg:grid-cols-2 @3xl:grid-cols-4">
@@ -194,11 +205,25 @@ export function QuestionMenuDialog({ open, onClose, topicsPanel, topicIds, onAdd
               </FormField>
 
               <FormField label="Required questions" htmlFor={id('required')} error={errors.required?.message}>
-                <Input id={id('required')} type="number" min={1} inputMode="numeric" invalid={!!errors.required} {...register('required', { valueAsNumber: true })} />
+                <Input
+                  id={id('required')}
+                  type="number"
+                  min={1}
+                  inputMode="numeric"
+                  invalid={!!errors.required}
+                  {...register('required', { valueAsNumber: true })}
+                />
               </FormField>
 
               <FormField label="Each question marks" htmlFor={id('marks')} error={errors.marks?.message}>
-                <Input id={id('marks')} type="number" min={1} inputMode="numeric" invalid={!!errors.marks} {...register('marks', { valueAsNumber: true })} />
+                <Input
+                  id={id('marks')}
+                  type="number"
+                  min={1}
+                  inputMode="numeric"
+                  invalid={!!errors.marks}
+                  {...register('marks', { valueAsNumber: true })}
+                />
               </FormField>
             </div>
 
@@ -207,12 +232,12 @@ export function QuestionMenuDialog({ open, onClose, topicsPanel, topicIds, onAdd
                 <Search aria-hidden className="size-4" />
                 Search questions
               </Button>
-              <Button variant="secondary" onClick={randomSelect} disabled={questions.length === 0}>
+              <Button variant={BUTTON_VARIANTS.secondary} onClick={randomSelect} disabled={questions.length === 0}>
                 <Shuffle aria-hidden className="size-4" />
                 Random select
               </Button>
               <p role="status" className="ml-auto text-sm text-gray-500">
-                Selected {picks.selected.size} {picks.selected.size === 1 ? 'question' : 'questions'}
+                {A11Y_LABELS.selected} {picks.selected.size} {picks.selected.size === 1 ? 'question' : 'questions'}
               </p>
             </div>
           </form>

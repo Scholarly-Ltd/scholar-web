@@ -1,5 +1,6 @@
 import { clsx } from 'clsx'
 import { type ReactNode, useId } from 'react'
+import { FORM_SECTION_APPEARANCES, type FormSectionAppearance } from './variants'
 
 interface FormSectionProps {
   title: string
@@ -8,7 +9,7 @@ interface FormSectionProps {
    * `card` (default) is a bordered card, for a page. `plain` is a heading and a divider without
    * the card's padding, for a narrow space such as a sidebar, where fields get the full width.
    */
-  appearance?: 'card' | 'plain'
+  appearance?: FormSectionAppearance
 }
 
 /**
@@ -16,9 +17,9 @@ interface FormSectionProps {
  * the section's own width, not the screen's, so the same form fits a page or a sidebar.
  * A field spans the row with `col-span-full`.
  */
-export function FormSection({ title, children, appearance = 'card' }: FormSectionProps) {
+export function FormSection({ title, children, appearance = FORM_SECTION_APPEARANCES.card }: FormSectionProps) {
   const headingId = useId()
-  const isCard = appearance === 'card'
+  const isCard = appearance === FORM_SECTION_APPEARANCES.card
 
   return (
     <section

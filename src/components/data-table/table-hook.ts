@@ -10,9 +10,10 @@ import {
   tableFeatures,
 } from '@tanstack/react-table'
 import type { LucideIcon } from 'lucide-react'
+import type { ColumnAlign, MenuItemTone } from '@/components/ui/variants'
 
 export interface DataTableColumnMeta {
-  align?: 'left' | 'center' | 'right'
+  align?: ColumnAlign
   headerClassName?: string
   cellClassName?: string
 }
@@ -21,7 +22,7 @@ export interface RowAction {
   label: string
   icon?: LucideIcon
   onSelect: () => void
-  tone?: 'default' | 'danger'
+  tone?: MenuItemTone
   disabled?: boolean
   separatorBefore?: boolean
 }

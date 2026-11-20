@@ -2,6 +2,7 @@ import { Layers } from 'lucide-react'
 import { DataTable, deleteAction, editAction, noRowActions, type RowAction, rowIdFromId, useDataTableState } from '@/components/data-table'
 import { AddButton } from '@/components/ui/AddButton'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ACTION_LABELS, EMPTY_STATE_TEXT, ENTITIES, FIELD_LABELS, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { ClassFormDialog, type ClassListItem, classColumns, useClasses, useDeleteClass } from '@/features/classes'
 import { useConfirm } from '@/hooks/useConfirm'
 import { useFormDialog } from '@/hooks/useFormDialog'
@@ -23,7 +24,7 @@ export function ClassesPage() {
     editAction(() => form.openEdit(item.id!)),
     deleteAction({
       confirm,
-      entity: 'class',
+      entity: ENTITIES.class,
       name: item.name,
       warning: "A class with students, subject groups or exams can't be deleted.",
       run: () => deleteClass.mutateAsync(item.id!),
@@ -32,10 +33,10 @@ export function ClassesPage() {
 
   return (
     <>
-      <PageHeader title="Classes" actions={canEdit && <AddButton onClick={form.openCreate}>Add class</AddButton>} />
+      <PageHeader title={PAGE_TITLES.classes} actions={canEdit && <AddButton onClick={form.openCreate}>{ACTION_LABELS.add(ENTITIES.class)}</AddButton>} />
 
       <DataTable
-        label="Classes"
+        label={FIELD_LABELS.classes}
         columns={classColumns}
         query={classes}
         state={tableState}
@@ -43,12 +44,12 @@ export function ClassesPage() {
         getRowId={rowIdFromId}
         selectable
         rowActions={canEdit ? classActions : noRowActions}
-        searchPlaceholder="Search class"
+        searchPlaceholder={SEARCH_PLACEHOLDERS.class}
         emptyState={
           <EmptyState
             icon={Layers}
             title={tableState.isFiltered ? 'No classes match your search' : 'No classes yet'}
-            description={tableState.isFiltered ? 'Try a different name.' : 'Add your first class and choose the sections it is taught in.'}
+            description={tableState.isFiltered ? EMPTY_STATE_TEXT.tryDifferentName : 'Add your first class and choose the sections it is taught in.'}
           />
         }
       />

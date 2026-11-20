@@ -4,6 +4,7 @@ import { Alert } from '@/components/ui/Alert'
 import { CardGrid } from '@/components/ui/CardGrid'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { MonogramCard, MonogramCardSkeleton } from '@/components/ui/MonogramCard'
+import { ERROR_MESSAGES } from '@/constants/messages'
 import { useCurriculumPath, useGrades } from '@/features/curriculum'
 import { PageHeader } from '@/layouts/components/PageHeader'
 import { firstWord } from '@/utils/format'
@@ -26,7 +27,7 @@ export function GradesPage() {
       />
 
       {path.notFound ? (
-        <Alert>{path.notFound} not found. Go back and choose one from the list.</Alert>
+        <Alert>{ERROR_MESSAGES.notFoundInList(path.notFound)}</Alert>
       ) : (
         <CardGrid
           label="Grades"
@@ -45,7 +46,11 @@ export function GradesPage() {
           )}
           skeleton={<MonogramCardSkeleton />}
           emptyState={
-            <EmptyState icon={GraduationCap} title="No grades yet" description="Grades for this board will appear here once they've been added." />
+            <EmptyState
+              icon={GraduationCap}
+              title="No grades yet"
+              description="Grades for this board will appear here once they've been added."
+            />
           }
         />
       )}

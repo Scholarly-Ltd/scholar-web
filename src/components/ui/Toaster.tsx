@@ -1,19 +1,21 @@
 import { Toast } from '@base-ui/react/toast'
 import { clsx } from 'clsx'
 import { CircleAlert, CircleCheck, Info, type LucideIcon, X } from 'lucide-react'
-import { type ToastType, toastManager } from './toast'
+import { ACTION_LABELS } from '@/constants/labels'
+import { toastManager } from './toast'
+import { TOAST_TYPES, type ToastType } from './variants'
 
 const STYLES: Record<ToastType, { icon: LucideIcon; iconClass: string }> = {
-  success: { icon: CircleCheck, iconClass: 'text-green-600' },
-  error: { icon: CircleAlert, iconClass: 'text-red-600' },
-  info: { icon: Info, iconClass: 'text-brand-600' },
+  [TOAST_TYPES.success]: { icon: CircleCheck, iconClass: 'text-green-600' },
+  [TOAST_TYPES.error]: { icon: CircleAlert, iconClass: 'text-red-600' },
+  [TOAST_TYPES.info]: { icon: Info, iconClass: 'text-brand-600' },
 }
 
 function ToastList() {
   const { toasts } = Toast.useToastManager()
 
   return toasts.map((item) => {
-    const { icon: Icon, iconClass } = STYLES[(item.type as ToastType | undefined) ?? 'info']
+    const { icon: Icon, iconClass } = STYLES[(item.type as ToastType | undefined) ?? TOAST_TYPES.info]
 
     return (
       <Toast.Root
@@ -41,7 +43,7 @@ function ToastList() {
         </Toast.Content>
 
         <Toast.Close
-          aria-label="Dismiss"
+          aria-label={ACTION_LABELS.dismiss}
           className="-m-1 shrink-0 rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-brand-600"
         >
           <X aria-hidden className="size-4" />

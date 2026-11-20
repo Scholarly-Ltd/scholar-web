@@ -1,12 +1,13 @@
 import { type ReactNode, useState } from 'react'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { toast } from '@/components/ui/toast'
+import type { ConfirmTone } from '@/components/ui/variants'
 
 export interface ConfirmRequest {
   title: string
   message: ReactNode
   confirmLabel: string
-  tone?: 'danger' | 'primary'
+  tone?: ConfirmTone
   // The API call; the dialog closes when it resolves and shows the API's message if it throws.
   run: () => Promise<unknown>
 }

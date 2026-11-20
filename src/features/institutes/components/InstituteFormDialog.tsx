@@ -8,9 +8,12 @@ import { FormField } from '@/components/ui/FormField'
 import { Input, Select, Textarea } from '@/components/ui/Input'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels } from '@/constants/labels'
 import { ROLE_LABELS, Roles } from '@/constants/roles'
 import { applyFieldErrors } from '@/services/api-error'
 import { checkFile, FILE_RULES } from '@/utils/files'
+import { optionalText, requiredEmail, requiredText } from '@/utils/validation'
 import { useInstitute, useSaveInstitute } from '../hooks/useInstituteMutations'
 
 // Every role the API accepts. Only super admins open this form, so a super admin may create another.
@@ -19,10 +22,10 @@ const ROLE_OPTIONS = Object.values(Roles)
 // A new admin account needs a password; when editing, an empty one keeps the current password.
 function instituteSchema(isEditing: boolean) {
   return z.object({
-    instituteName: z.string().trim().min(1, 'Institute name is required.').max(200, 'Use 200 characters or fewer.'),
-    instituteAddress: z.string().max(500, 'Use 500 characters or fewer.'),
-    fullName: z.string().trim().min(1, 'Full name is required.').max(100, 'Use 100 characters or fewer.'),
-    email: z.email('Enter a valid email address.'),
+    instituteName: requiredText('Institute name is required.', 200),
+    instituteAddress: optionalText(500),
+    fullName: requiredText('Full name is required.', 100),
+    email: requiredEmail(),
     password: isEditing ? z.string() : z.string().min(1, 'Password is required.'),
     role: z.string().min(1, 'Please select a role.'),
     logo: z
@@ -52,7 +55,7 @@ export function InstituteFormDialog({ instituteId, onClose }: InstituteFormDialo
   const existing = useInstitute(instituteId)
 
   if (instituteId !== undefined && !existing.data) {
-    return <LoadingDialog title="Edit institute" error={existing.error} onClose={onClose} />
+    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.institute)} error={existing.error} onClose={onClose} />
   }
 
   const institute = existing.data
@@ -84,6 +87,7 @@ interface InstituteFormFieldsProps {
 
 function InstituteFormFields({ instituteId, currentLogo, defaults, onClose }: InstituteFormFieldsProps) {
   const isEditing = instituteId !== undefined
+  const labels = formDialogLabels(ENTITIES.institute, isEditing)
   const saveInstitute = useSaveInstitute()
 
   const {
@@ -128,27 +132,27 @@ function InstituteFormFields({ instituteId, currentLogo, defaults, onClose }: In
   return (
     <Dialog
       open
-      size="lg"
-      title={isEditing ? 'Edit institute' : 'Add institute'}
+      size={DIALOG_SIZES.lg}
+      title={labels.title}
       onClose={close}
       footer={
         <>
-          <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={close} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="institute-form" loading={isSubmitting}>
-            {isEditing ? 'Save changes' : 'Add institute'}
+            {labels.submit}
           </Button>
         </>
       }
     >
       <form id="institute-form" onSubmit={onSubmit} noValidate className="space-y-6">
         <div className="space-y-4">
-          <FormField label="Name" htmlFor="institute-name" error={errors.instituteName?.message} required>
+          <FormField label={FIELD_LABELS.name} htmlFor="institute-name" error={errors.instituteName?.message} required>
             <Input id="institute-name" autoComplete="off" invalid={!!errors.instituteName} {...register('instituteName')} />
           </FormField>
 
-          <FormField label="Address" htmlFor="institute-address" error={errors.instituteAddress?.message}>
+          <FormField label={FIELD_LABELS.address} htmlFor="institute-address" error={errors.instituteAddress?.message}>
             <Textarea id="institute-address" rows={2} invalid={!!errors.instituteAddress} {...register('instituteAddress')} />
           </FormField>
 
@@ -156,7 +160,11 @@ function InstituteFormFields({ instituteId, currentLogo, defaults, onClose }: In
             label="Logo"
             htmlFor="institute-logo"
             error={errors.logo?.message}
-            hint={isEditing ? 'PNG, JPG, WEBP or SVG, up to 2 MB. Leave empty to keep the current logo.' : 'Optional. PNG, JPG, WEBP or SVG, up to 2 MB.'}
+            hint={
+              isEditing
+                ? 'PNG, JPG, WEBP or SVG, up to 2 MB. Leave empty to keep the current logo.'
+                : 'Optional. PNG, JPG, WEBP or SVG, up to 2 MB.'
+            }
           >
             <div className="flex items-center gap-3">
               {currentLogo && (
@@ -184,7 +192,7 @@ function InstituteFormFields({ instituteId, currentLogo, defaults, onClose }: In
           <legend className="mb-3 text-xs font-medium tracking-wide text-gray-500 uppercase">Admin account</legend>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="Full name" htmlFor="institute-admin-name" error={errors.fullName?.message} required>
+            <FormField label={FIELD_LABELS.fullName} htmlFor="institute-admin-name" error={errors.fullName?.message} required>
               <Input id="institute-admin-name" autoComplete="off" invalid={!!errors.fullName} {...register('fullName')} />
             </FormField>
 
@@ -199,12 +207,12 @@ function InstituteFormFields({ instituteId, currentLogo, defaults, onClose }: In
             </FormField>
           </div>
 
-          <FormField label="Email" htmlFor="institute-admin-email" error={errors.email?.message} required>
+          <FormField label={FIELD_LABELS.email} htmlFor="institute-admin-email" error={errors.email?.message} required>
             <Input id="institute-admin-email" type="email" autoComplete="off" invalid={!!errors.email} {...register('email')} />
           </FormField>
 
           <FormField
-            label={isEditing ? 'New password' : 'Password'}
+            label={isEditing ? 'New password' : FIELD_LABELS.password}
             htmlFor="institute-admin-password"
             error={errors.password?.message}
             required={!isEditing}

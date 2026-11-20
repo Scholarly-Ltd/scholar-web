@@ -1,5 +1,6 @@
 import type { ColumnDef, RowData } from '@tanstack/react-table'
 import { Checkbox } from '@/components/ui/Checkbox'
+import { A11Y_LABELS } from '@/constants/labels'
 import { createDataTableColumnHelper, type DataTableFeatures } from './table-hook'
 
 const SELECTION_COLUMN_ID = 'select'
@@ -12,7 +13,7 @@ export function selectionColumn<TData extends RowData>(): ColumnDef<DataTableFea
     meta: { headerClassName: 'w-12 pr-0 pl-6', cellClassName: 'w-12 pr-0 pl-6' },
     header: ({ table }) => (
       <Checkbox
-        aria-label="Select all rows on this page"
+        aria-label={A11Y_LABELS.selectAllRows}
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
         onChange={(event) => table.toggleAllPageRowsSelected(event.target.checked)}
@@ -21,7 +22,7 @@ export function selectionColumn<TData extends RowData>(): ColumnDef<DataTableFea
     // The row handler (not toggleSelected) supports Shift+click range selection.
     cell: ({ row }) => (
       <Checkbox
-        aria-label="Select row"
+        aria-label={A11Y_LABELS.selectRow}
         checked={row.getIsSelected()}
         disabled={!row.getCanSelect()}
         onChange={row.getToggleSelectedHandler()}

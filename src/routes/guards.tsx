@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { PageSpinner } from '@/components/ui/Spinner'
+import { PROGRESS_MESSAGES } from '@/constants/messages'
 import { useAuth } from '@/hooks/useAuth'
 import { ROUTES } from './paths'
 
@@ -12,7 +13,7 @@ export function RequireAuth() {
   const location = useLocation()
 
   if (status === 'loading') {
-    return <PageSpinner label="Signing you in…" fullScreen />
+    return <PageSpinner label={PROGRESS_MESSAGES.signingIn} fullScreen />
   }
 
   if (status === 'signedOut') {

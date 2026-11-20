@@ -1,30 +1,31 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { components } from '@/@types/api'
-import { useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
 import { Dialog } from '@/components/ui/Dialog'
 import { FormField } from '@/components/ui/FormField'
 import { Input, Select, Textarea } from '@/components/ui/Input'
 import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
+import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels } from '@/constants/labels'
 import { isSuperAdmin } from '@/features/auth'
-import { toOptions, useInstituteOptions } from '@/features/lookups'
+import { InstituteCombobox } from '@/features/lookups'
 import { useAuth } from '@/hooks/useAuth'
 import { applyFieldErrors } from '@/services/api-error'
 import { toApiDateTime, toDateInputValue } from '@/utils/dates'
+import { instituteIdField, optionalText, requiredText } from '@/utils/validation'
 import { useExamGroup, useSaveExamGroup } from '../hooks/useExamGroupMutations'
 import { EXAM_TYPES } from '../types/examGroup.types'
 
 function examGroupSchema(choosesInstitute: boolean) {
   return z.object({
-    name: z.string().trim().min(1, 'Name is required.').max(100, 'Use 100 characters or fewer.'),
+    name: requiredText('Name is required.', 100),
     examType: z.enum(EXAM_TYPES),
     date: z.string(),
-    description: z.string().max(500, 'Use 500 characters or fewer.'),
-    instituteId: choosesInstitute ? z.string().min(1, 'Select an institute.') : z.string(),
+    description: optionalText(500),
+    instituteId: instituteIdField(choosesInstitute),
   })
 }
 
@@ -42,7 +43,7 @@ export function ExamGroupFormDialog({ groupId, onClose }: ExamGroupFormDialogPro
   const existing = useExamGroup(groupId)
 
   if (groupId !== undefined && !existing.data) {
-    return <LoadingDialog title="Edit exam group" error={existing.error} onClose={onClose} />
+    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.examGroup)} error={existing.error} onClose={onClose} />
   }
 
   const group = existing.data
@@ -75,10 +76,9 @@ function ExamGroupFormFields({ groupId, termType, defaults, onClose }: ExamGroup
   const { user } = useAuth()
   const choosesInstitute = isSuperAdmin(user)
   const isEditing = groupId !== undefined
+  const labels = formDialogLabels(ENTITIES.examGroup, isEditing)
 
   const saveGroup = useSaveExamGroup()
-  const institutes = useInstituteOptions(choosesInstitute)
-  const instituteOptions = useMemo(() => toOptions(institutes.data), [institutes.data])
 
   const {
     register,
@@ -116,36 +116,33 @@ function ExamGroupFormFields({ groupId, termType, defaults, onClose }: ExamGroup
   return (
     <Dialog
       open
-      size="lg"
-      title={isEditing ? 'Edit exam group' : 'Add exam group'}
+      size={DIALOG_SIZES.lg}
+      title={labels.title}
       onClose={close}
       footer={
         <>
-          <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-            Cancel
+          <Button variant={BUTTON_VARIANTS.secondary} onClick={close} disabled={isSubmitting}>
+            {ACTION_LABELS.cancel}
           </Button>
           <Button type="submit" form="exam-group-form" loading={isSubmitting}>
-            {isEditing ? 'Save changes' : 'Add exam group'}
+            {labels.submit}
           </Button>
         </>
       }
     >
       <form id="exam-group-form" onSubmit={onSubmit} noValidate className="space-y-4">
         {choosesInstitute && (
-          <FormField label="Institute" htmlFor="exam-group-institute" error={errors.instituteId?.message} required>
+          <FormField label={FIELD_LABELS.institute} htmlFor="exam-group-institute" error={errors.instituteId?.message} required>
             <Controller
               control={control}
               name="instituteId"
               render={({ field }) => (
-                <Combobox
+                <InstituteCombobox
                   id="exam-group-institute"
                   ref={field.ref}
-                  options={instituteOptions}
                   value={field.value}
                   onValueChange={field.onChange}
                   onBlur={field.onBlur}
-                  loading={institutes.isPending}
-                  placeholder="Search institute"
                   invalid={!!errors.instituteId}
                 />
               )}
@@ -153,12 +150,12 @@ function ExamGroupFormFields({ groupId, termType, defaults, onClose }: ExamGroup
           </FormField>
         )}
 
-        <FormField label="Name" htmlFor="exam-group-name" error={errors.name?.message} required hint="For example: Mid-term 2026.">
+        <FormField label={FIELD_LABELS.name} htmlFor="exam-group-name" error={errors.name?.message} required hint="For example: Mid-term 2026.">
           <Input id="exam-group-name" autoComplete="off" invalid={!!errors.name} {...register('name')} />
         </FormField>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Type" htmlFor="exam-group-type" error={errors.examType?.message}>
+          <FormField label={FIELD_LABELS.type} htmlFor="exam-group-type" error={errors.examType?.message}>
             <Select id="exam-group-type" {...register('examType')}>
               {EXAM_TYPES.map((type) => (
                 <option key={type} value={type}>
@@ -168,12 +165,12 @@ function ExamGroupFormFields({ groupId, termType, defaults, onClose }: ExamGroup
             </Select>
           </FormField>
 
-          <FormField label="Date" htmlFor="exam-group-date" error={errors.date?.message}>
+          <FormField label={FIELD_LABELS.date} htmlFor="exam-group-date" error={errors.date?.message}>
             <Input id="exam-group-date" type="date" invalid={!!errors.date} {...register('date')} />
           </FormField>
         </div>
 
-        <FormField label="Description" htmlFor="exam-group-description" error={errors.description?.message}>
+        <FormField label={FIELD_LABELS.description} htmlFor="exam-group-description" error={errors.description?.message}>
           <Textarea id="exam-group-description" invalid={!!errors.description} {...register('description')} />
         </FormField>
       </form>

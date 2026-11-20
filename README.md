@@ -22,11 +22,12 @@ no CORS or HTTPS certificate setup. To use the API's `https` profile instead, cr
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server with hot reload |
-| `npm run build` | Type-check and build to `dist/` |
-| `npm run lint` | Lint with oxlint |
+| Command             | What it does                                                                |
+| ------------------- | --------------------------------------------------------------------------- |
+| `npm run dev`       | Dev server with hot reload                                                  |
+| `npm run build`     | Type-check and build to `dist/`                                             |
+| `npm run lint`      | Lint with oxlint                                                            |
+| `npm run format`    | Format every file with Prettier (CI fails on unformatted files)             |
 | `npm run api:types` | Regenerate `src/@types/api.ts` from the running API (run after API changes) |
 
 ## Structure
@@ -36,7 +37,7 @@ src/
 ├── @types/        Global types: generated API types (api.ts), paging, Vite env
 ├── assets/        Styles, images, fonts
 ├── components/    Reusable UI: ui/ primitives, the generic data-table/, errors/ (error screens)
-├── constants/     App-wide constants: env, roles, navigation, paging
+├── constants/     App-wide constants: env, roles, navigation, paging, validation messages
 ├── context/       Global providers (AuthProvider)
 ├── features/      One folder per business area (auth, dashboard, lookups, sections, …)
 │   └── <area>/
@@ -50,18 +51,28 @@ src/
 ├── pages/         Route screens that put features and layouts together
 ├── routes/        Router config, auth guards and error boundaries
 ├── services/      API client (tokens + refresh), errors, query client, stale-build reload, error logging
-├── utils/         Pure helpers
+├── utils/         Pure helpers, and the shared form schema fields (validation.ts)
 ├── App.tsx        Providers and router
 └── main.tsx       Entry point
 ```
 
 **Adding a feature:**
+
 1. Create `features/<area>/` with `services/` (API calls), `hooks/` (queries and mutations), `types/`,
    `components/`, and an `index.ts` that exports them.
 2. Build the screen in `pages/<Area>Page.tsx`, importing only from `@/features/<area>`.
 3. Register it in `pages` in `src/routes/index.tsx`.
 
 The sidebar link already exists in `constants/navigation.ts`; until a page is registered it shows "Coming soon".
+
+**Forms:** build schemas from the shared fields in `utils/validation.ts` (`requiredText`, `optionalText`,
+`requiredEmail`, `optionalEmail`, `instituteIdField`), so a rule reads the same on every form; their
+messages are in `constants/validation.ts`. A super admin's institute picker is `InstituteCombobox` from
+`@/features/lookups`, which loads the institutes itself.
+
+**Formatting:** Prettier (`.prettierrc.json`) and `.editorconfig`: no semicolons, single quotes, 140
+columns, LF line endings (`.gitattributes` keeps LF on Windows checkouts too). Turn on format-on-save in
+your editor, or run `npm run format` before committing.
 
 ## Auth
 
@@ -93,25 +104,31 @@ The sidebar link already exists in `constants/navigation.ts`; until a page is re
   the new build loads (`services/stale-build.ts`). It doesn't reload while offline (the page opens once
   the connection is back), and it won't reload again within 30 seconds, so a broken deploy shows an
   error with a Reload button instead of looping.
-- Every error a boundary catches goes through `logError` (`services/error-reporting.ts`), the one
-  place to plug in an error monitor.
+- Every error a boundary catches goes through `logError` (`services/error-reporting.ts`), which logs
+  it to the console and, when `VITE_SENTRY_DSN` is set, reports it to Sentry. Sentry also reports
+  errors no boundary sees (unhandled promise rejections, errors in event handlers).
+- Sentry loads as its own chunk after the first render, so it never delays the app. A build without a
+  DSN leaves it out entirely. Reports carry the environment (stage or production), the commit and the
+  signed-in user's id and institute id. Names and email addresses are never sent.
 
 ## Deploy (Azure Static Web Apps)
 
-| Workflow | Trigger | Does |
-|---|---|---|
-| `build.yml` | Pull request into `stage` or `master` | Lint + build |
-| `deploy-stage.yml` | Push to `stage` | Build against the stage API, deploy to the stage Static Web App |
-| `deploy-master.yml` | Push to `master` | Build against the production API, deploy to the production Static Web App |
+| Workflow            | Trigger                               | Does                                                                      |
+| ------------------- | ------------------------------------- | ------------------------------------------------------------------------- |
+| `build.yml`         | Pull request into `stage` or `master` | Lint, format check + build                                                |
+| `deploy-stage.yml`  | Push to `stage`                       | Build against the stage API, deploy to the stage Static Web App           |
+| `deploy-master.yml` | Push to `master`                      | Build against the production API, deploy to the production Static Web App |
 
 GitHub settings (**Settings → Secrets and variables → Actions**):
 
-| Kind | Name | Value |
-|---|---|---|
-| Secret | `AZURE_STATIC_WEB_APPS_API_TOKEN_STAGE` | Stage Static Web App → Overview → *Manage deployment token* |
-| Secret | `AZURE_STATIC_WEB_APPS_API_TOKEN_PRODUCTION` | Same, from the production Static Web App |
-| Variable | `API_URL_STAGE` | e.g. `https://scholar-api-stage.azurewebsites.net` |
-| Variable | `API_URL_PRODUCTION` | e.g. `https://scholar-api.azurewebsites.net` |
+| Kind     | Name                                         | Value                                                       |
+| -------- | -------------------------------------------- | ----------------------------------------------------------- |
+| Secret   | `AZURE_STATIC_WEB_APPS_API_TOKEN_STAGE`      | Stage Static Web App → Overview → _Manage deployment token_ |
+| Secret   | `AZURE_STATIC_WEB_APPS_API_TOKEN_PRODUCTION` | Same, from the production Static Web App                    |
+| Variable | `API_URL_STAGE`                              | e.g. `https://scholar-api-stage.azurewebsites.net`          |
+| Variable | `API_URL_PRODUCTION`                         | e.g. `https://scholar-api.azurewebsites.net`                |
+| Variable | `SENTRY_DSN_STAGE`                           | Optional: the Sentry project's DSN for stage                |
+| Variable | `SENTRY_DSN_PRODUCTION`                      | Optional: the Sentry project's DSN for production           |
 
 On each API Web App, set `Cors__AllowedOrigins__0` and `Frontend__BaseUrl` to this app's URL.
 `public/staticwebapp.config.json` sends every unknown path to `index.html` so deep links work.

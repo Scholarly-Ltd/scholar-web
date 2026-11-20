@@ -4,7 +4,7 @@ name: Deploy (stage)
 # stage Static Web App.
 on:
   push:
-    branches: [ stage ]
+    branches: [stage]
   workflow_dispatch:
 
 # One deployment at a time; a newer push waits rather than racing the current one.
@@ -41,6 +41,10 @@ jobs:
           npm run build
         env:
           VITE_API_URL: ${{ vars.API_URL_STAGE }}
+          # Optional: without a DSN, errors are only logged to the browser console.
+          VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN_STAGE }}
+          VITE_APP_ENVIRONMENT: stage
+          VITE_APP_VERSION: ${{ github.sha }}
 
       - name: Deploy to Azure Static Web Apps
         uses: Azure/static-web-apps-deploy@v1

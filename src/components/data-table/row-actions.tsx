@@ -1,16 +1,19 @@
 import { CircleCheck, CircleOff, Pencil, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { toast } from '@/components/ui/toast'
+import { TONES } from '@/components/ui/variants'
+import { ACTION_LABELS, type Entity } from '@/constants/labels'
+import { CONFIRM_MESSAGES } from '@/constants/messages'
 import type { ConfirmRequest } from '@/hooks/useConfirm'
 import type { RowAction } from './table-hook'
 
 export function editAction(onSelect: () => void): RowAction {
-  return { label: 'Edit', icon: Pencil, onSelect }
+  return { label: ACTION_LABELS.edit, icon: Pencil, onSelect }
 }
 
 interface DeleteConfirmationOptions {
-  // What is deleted, in lower case: "class", "exam group".
-  entity: string
+  // What is deleted: ENTITIES.class, ENTITIES.examGroup.
+  entity: Entity
   // The row's name, shown in bold.
   name: ReactNode
   // Why the delete might be refused, or what it costs.
@@ -23,15 +26,15 @@ interface DeleteConfirmationOptions {
  * The confirm dialog for deleting a record: "Delete class <name>? <warning>". For a delete
  * button outside a ⋮ menu; in a menu, use deleteAction.
  */
-export function deleteConfirmation({ entity, name, warning = "This can't be undone.", run }: DeleteConfirmationOptions): ConfirmRequest {
+export function deleteConfirmation({ entity, name, warning = CONFIRM_MESSAGES.cannotUndo, run }: DeleteConfirmationOptions): ConfirmRequest {
   return {
-    title: `Delete ${entity}`,
+    title: `${ACTION_LABELS.delete} ${entity}`,
     message: (
       <>
-        Delete {entity} <strong className="text-gray-900">{name}</strong>? {warning}
+        {ACTION_LABELS.delete} {entity} <strong className="text-gray-900">{name}</strong>? {warning}
       </>
     ),
-    confirmLabel: 'Delete',
+    confirmLabel: ACTION_LABELS.delete,
     run,
   }
 }
@@ -46,9 +49,9 @@ interface DeleteActionOptions extends DeleteConfirmationOptions {
  */
 export function deleteAction({ confirm, ...options }: DeleteActionOptions): RowAction {
   return {
-    label: 'Delete',
+    label: ACTION_LABELS.delete,
     icon: Trash2,
-    tone: 'danger',
+    tone: TONES.danger,
     separatorBefore: true,
     onSelect: () => confirm(deleteConfirmation(options)),
   }
@@ -57,8 +60,8 @@ export function deleteAction({ confirm, ...options }: DeleteActionOptions): RowA
 interface ToggleActiveActionOptions {
   // The row's current state; the action offers the opposite.
   active: boolean | null | undefined
-  // What is (de)activated, in lower case: "institute", "student".
-  entity: string
+  // What is (de)activated: ENTITIES.institute, ENTITIES.student.
+  entity: Entity
   // The row's name, shown in bold.
   name: ReactNode
   // The API call, given the state to switch to.
@@ -73,29 +76,25 @@ interface ToggleActiveActionOptions {
  */
 export function toggleActiveAction({ active, entity, name, run, confirm }: ToggleActiveActionOptions): RowAction {
   const next = !active
-  const verb = next ? 'Activate' : 'Deactivate'
+  const verb = next ? ACTION_LABELS.activate : ACTION_LABELS.deactivate
   const switchState = () => run(next)
 
   return {
     label: verb,
     icon: next ? CircleCheck : CircleOff,
-    tone: next ? 'default' : 'danger',
+    tone: next ? TONES.default : TONES.danger,
     separatorBefore: true,
     onSelect: confirm
       ? () =>
           confirm({
             title: `${verb} ${entity}`,
-            message: next ? (
+            message: (
               <>
-                Activate {entity} <strong className="text-gray-900">{name}</strong> again?
-              </>
-            ) : (
-              <>
-                Deactivate {entity} <strong className="text-gray-900">{name}</strong>? You can activate it again at any time.
+                {verb} {entity} <strong className="text-gray-900">{name}</strong>? {!next && CONFIRM_MESSAGES.canActivateAgain}
               </>
             ),
             confirmLabel: verb,
-            tone: next ? 'primary' : 'danger',
+            tone: next ? TONES.primary : TONES.danger,
             run: switchState,
           })
       : () => {

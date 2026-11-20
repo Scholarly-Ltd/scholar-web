@@ -1,5 +1,6 @@
 import { clsx } from 'clsx'
 import type { ReactNode } from 'react'
+import { SIDEBAR_SCROLLS, type SidebarScroll } from './variants'
 
 interface SidebarLayoutProps {
   sidebar: ReactNode
@@ -11,7 +12,7 @@ interface SidebarLayoutProps {
    * the pane's height and scrolls a part itself (a `min-h-0 flex-1 overflow-y-auto` child), so
    * what's above it, such as filters, stays put.
    */
-  scroll?: 'pane' | 'content'
+  scroll?: SidebarScroll
 }
 
 /**
@@ -25,7 +26,7 @@ interface SidebarLayoutProps {
  * list, and the whole dialog grows a scrollbar onto empty space. A part that scrolls itself
  * should be `relative` for the same reason.
  */
-export function SidebarLayout({ sidebar, sidebarLabel, children, scroll = 'pane' }: SidebarLayoutProps) {
+export function SidebarLayout({ sidebar, sidebarLabel, children, scroll = SIDEBAR_SCROLLS.pane }: SidebarLayoutProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col sm:flex-row">
       <aside
@@ -34,7 +35,7 @@ export function SidebarLayout({ sidebar, sidebarLabel, children, scroll = 'pane'
       >
         {sidebar}
       </aside>
-      <div className={clsx('relative min-h-0 min-w-0 flex-1 p-6', scroll === 'pane' ? 'overflow-y-auto' : 'flex flex-col')}>{children}</div>
+      <div className={clsx('relative min-h-0 min-w-0 flex-1 p-6', scroll === SIDEBAR_SCROLLS.pane ? 'overflow-y-auto' : 'flex flex-col')}>{children}</div>
     </div>
   )
 }

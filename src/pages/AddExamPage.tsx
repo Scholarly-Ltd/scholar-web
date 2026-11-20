@@ -1,11 +1,12 @@
-import { ClipboardList, Pencil, Trash2 } from 'lucide-react'
+import { ClipboardList } from 'lucide-react'
 import { useState } from 'react'
 import { useParams } from 'react-router'
-import { DataTable, noRowActions, type RowAction, useDataTableState } from '@/components/data-table'
+import { DataTable, deleteAction, editAction, noRowActions, type RowAction, useDataTableState } from '@/components/data-table'
 import { Alert } from '@/components/ui/Alert'
 import { AddButton } from '@/components/ui/AddButton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { PageSpinner } from '@/components/ui/Spinner'
+import { ACTION_LABELS, ENTITIES, FIELD_LABELS } from '@/constants/labels'
 import { isAdmin } from '@/features/auth'
 import { ExamFormDialog, type ExamListItem, examColumns, useDeleteExam, useExamGroup, useExams } from '@/features/exam-groups'
 import { useAuth } from '@/hooks/useAuth'
@@ -50,38 +51,20 @@ function ExamGroupExams({ examGroupId, groupName, instituteId }: ExamGroupExamsP
   const [form, setForm] = useState<number | null | undefined>(undefined)
 
   const examActions = (exam: ExamListItem): RowAction[] => [
-    { label: 'Edit', icon: Pencil, onSelect: () => setForm(exam.id!) },
-    {
-      label: 'Delete',
-      icon: Trash2,
-      tone: 'danger',
-      separatorBefore: true,
-      onSelect: () =>
-        confirm({
-          title: 'Delete exam',
-          message: (
-            <>
-              Delete exam <strong className="text-gray-900">{exam.name}</strong>? This can't be undone.
-            </>
-          ),
-          confirmLabel: 'Delete',
-          run: () => deleteExam.mutateAsync(exam.id!),
-        }),
-    },
+    editAction(() => setForm(exam.id!)),
+    deleteAction({ confirm, entity: ENTITIES.exam, name: exam.name, run: () => deleteExam.mutateAsync(exam.id!) }),
   ]
 
   const isSearching = tableState.search !== ''
 
-  const addButton = canEdit && (
-    <AddButton onClick={() => setForm(null)}>Add exam</AddButton>
-  )
+  const addButton = canEdit && <AddButton onClick={() => setForm(null)}>{ACTION_LABELS.add(ENTITIES.exam)}</AddButton>
 
   return (
     <>
-      <PageHeader title="Exams" description={`Exam group: ${groupName}`} actions={addButton} backTo={ROUTES.examGroups} />
+      <PageHeader title={FIELD_LABELS.exams} description={`Exam group: ${groupName}`} actions={addButton} backTo={ROUTES.examGroups} />
 
       <DataTable
-        label="Exams"
+        label={FIELD_LABELS.exams}
         title={`Exams in ${groupName}`}
         columns={examColumns}
         query={exams}

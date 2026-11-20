@@ -4,6 +4,8 @@ import { Alert } from '@/components/ui/Alert'
 import { CardGrid } from '@/components/ui/CardGrid'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { MonogramCard, MonogramCardSkeleton } from '@/components/ui/MonogramCard'
+import { FIELD_LABELS, PAGE_TITLES } from '@/constants/labels'
+import { ERROR_MESSAGES } from '@/constants/messages'
 import { useCurriculumPath, useSubjects } from '@/features/curriculum'
 import { PageHeader } from '@/layouts/components/PageHeader'
 import { paths } from '@/routes/paths'
@@ -19,17 +21,13 @@ export function GradeSubjectsPage() {
 
   return (
     <>
-      <PageHeader
-        title="Subjects"
-        description="Choose a subject to continue."
-        backTo={paths.generatePaperGrades(boardSlug)}
-      />
+      <PageHeader title={PAGE_TITLES.subjects} description="Choose a subject to continue." backTo={paths.generatePaperGrades(boardSlug)} />
 
       {path.notFound ? (
-        <Alert>{path.notFound} not found. Go back and choose one from the list.</Alert>
+        <Alert>{ERROR_MESSAGES.notFoundInList(path.notFound)}</Alert>
       ) : (
         <CardGrid
-          label="Subjects"
+          label={FIELD_LABELS.subjects}
           items={subjects.data}
           isPending={path.isPending || subjects.isPending}
           error={path.error ?? subjects.error}
@@ -44,7 +42,11 @@ export function GradeSubjectsPage() {
           )}
           skeleton={<MonogramCardSkeleton />}
           emptyState={
-            <EmptyState icon={BookOpenCheck} title="No subjects yet" description="Subjects for this grade will appear here once they've been added." />
+            <EmptyState
+              icon={BookOpenCheck}
+              title="No subjects yet"
+              description="Subjects for this grade will appear here once they've been added."
+            />
           }
         />
       )}

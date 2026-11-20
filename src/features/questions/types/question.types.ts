@@ -9,7 +9,6 @@ export type QuestionType = 'Mcq' | 'Short' | 'Long'
 
 export type QuestionCategory = 'Exercise' | 'Additional' | 'PastPaper' | 'Example'
 
-
 export type Question = Omit<components['schemas']['QuestionDto'], 'id' | 'type' | 'category' | 'text' | 'marks'> & {
   id: number
   type: QuestionType

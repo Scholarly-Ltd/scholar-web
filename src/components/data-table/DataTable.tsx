@@ -5,11 +5,14 @@ import { type ReactNode, useMemo, useState } from 'react'
 import { Pagination } from '@/components/ui/Pagination'
 import { PencilLoader } from '@/components/ui/PencilLoader'
 import { PageSpinner } from '@/components/ui/Spinner'
+import { COLUMN_ALIGNS, type ColumnAlign } from '@/components/ui/variants'
 import type { PagedResult } from '@/@types/paging'
+import { ACTION_LABELS, EMPTY_STATE_TEXT } from '@/constants/labels'
+import { PROGRESS_MESSAGES } from '@/constants/messages'
 import { DataTableSearch } from './DataTableSearch'
 import { rowActionsColumn } from './row-actions-column'
 import { selectionColumn } from './selection-column'
-import { type DataTableColumnMeta, type DataTableColumns, type DataTableFeatures, type RowAction, useDataTable } from './table-hook'
+import { type DataTableColumns, type DataTableFeatures, type RowAction, useDataTable } from './table-hook'
 import { type DataTableState, useClampPage } from './use-data-table-state'
 
 interface DataTableQuery<TData extends RowData> {
@@ -50,10 +53,10 @@ const NO_SELECTION: RowSelectionState = {}
 // Header and body rows share one height.
 const CELL_CLASSES = 'h-[58.5px] px-4'
 
-const alignClasses: Record<NonNullable<DataTableColumnMeta['align']>, string> = {
-  left: 'text-left',
-  center: 'text-center',
-  right: 'text-right',
+const alignClasses: Record<ColumnAlign, string> = {
+  [COLUMN_ALIGNS.left]: 'text-left',
+  [COLUMN_ALIGNS.center]: 'text-center',
+  [COLUMN_ALIGNS.right]: 'text-right',
 }
 
 export function DataTable<TData extends RowData>({
@@ -66,7 +69,7 @@ export function DataTable<TData extends RowData>({
   columnVisibility = ALL_COLUMNS_VISIBLE,
   searchable = true,
   paginated = true,
-  searchPlaceholder = 'Search',
+  searchPlaceholder = ACTION_LABELS.search,
   toolbar,
   emptyState,
   rowSelection = NO_SELECTION,
@@ -156,7 +159,7 @@ export function DataTable<TData extends RowData>({
         {isFetching && !isPending && (
           <div role="status" className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-white/60">
             <PencilLoader className="size-14" />
-            <span className="sr-only">Loading…</span>
+            <span className="sr-only">{PROGRESS_MESSAGES.loading}</span>
           </div>
         )}
 
@@ -181,7 +184,7 @@ export function DataTable<TData extends RowData>({
           {/* Not after a failure: "No records" would claim the list is empty when it didn't load. */}
           {!isPending && !error && body === null && (
             <div className="flex flex-1 items-center justify-center">
-              {emptyState ?? <p className="px-4 py-14 text-center text-gray-500">No records found.</p>}
+              {emptyState ?? <p className="px-4 py-14 text-center text-gray-500">{EMPTY_STATE_TEXT.noRecords}</p>}
             </div>
           )}
         </div>
@@ -202,10 +205,16 @@ export function DataTable<TData extends RowData>({
   )
 }
 
-function HeaderCell<TData extends RowData>({ header, children }: { header: Header<DataTableFeatures, TData, unknown>; children: ReactNode }) {
+function HeaderCell<TData extends RowData>({
+  header,
+  children,
+}: {
+  header: Header<DataTableFeatures, TData, unknown>
+  children: ReactNode
+}) {
   const { column } = header
   const meta = column.columnDef.meta
-  const align = meta?.align ?? 'left'
+  const align = meta?.align ?? COLUMN_ALIGNS.left
   const className = clsx(CELL_CLASSES, 'whitespace-nowrap', alignClasses[align], meta?.headerClassName)
 
   if (!column.getCanSort()) {
@@ -231,7 +240,7 @@ function HeaderCell<TData extends RowData>({ header, children }: { header: Heade
         onClick={column.getToggleSortingHandler()}
         className={clsx(
           'group inline-flex items-center gap-1 rounded uppercase hover:text-gray-900 focus-visible:ring-4 focus-visible:ring-brand-100 focus-visible:outline-none',
-          align === 'right' && 'flex-row-reverse',
+          align === COLUMN_ALIGNS.right && 'flex-row-reverse',
           sorted && 'text-gray-900',
         )}
       >
