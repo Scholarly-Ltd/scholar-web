@@ -1,9 +1,9 @@
 import { clsx } from 'clsx'
 import { Building2, CircleCheck, FileQuestion, FileStack, FileText, GraduationCap, Users } from 'lucide-react'
-import { lazy, Suspense } from 'react'
+import { type CSSProperties, lazy, Suspense } from 'react'
 import { PageSpinner } from '@/components/ui/Spinner'
 import { FIELD_LABELS, PAGE_TITLES } from '@/constants/labels'
-import { type Stat, StatCard, useDashboard } from '@/features/dashboard'
+import { ENTRANCE_BEATS, type Stat, StatCard, useDashboard } from '@/features/dashboard'
 import { useAuth } from '@/hooks/useAuth'
 import { PageHeader } from '@/layouts/components/PageHeader'
 
@@ -37,13 +37,7 @@ export function DashboardPage() {
   const stats: Stat[] = data.isSuperAdmin
     ? [
         { label: FIELD_LABELS.institutes, value: totalInstitutes, icon: Building2, accent: 'violet' },
-        {
-          label: 'Active institutes',
-          value: activeInstitutes,
-          hint: `of ${totalInstitutes} institutes`,
-          icon: CircleCheck,
-          accent: 'emerald',
-        },
+        { label: 'Active institutes', value: activeInstitutes, icon: CircleCheck, accent: 'emerald' },
         { label: FIELD_LABELS.students, value: totalStudents, icon: GraduationCap, accent: 'violet' },
         { label: FIELD_LABELS.questions, value: data.totalQuestions ?? 0, icon: FileQuestion, accent: 'orange' },
         { label: 'Papers', value: totalPapers, hint: `${papersThisMonth} this month`, icon: FileText, accent: 'orange' },
@@ -64,11 +58,13 @@ export function DashboardPage() {
 
   return (
     <div className="dashboard-scene relative mx-auto w-full max-w-[1600px]">
-      <PageHeader title={greeting} documentTitle={PAGE_TITLES.dashboard} description="Your academic activity." />
+      <div className="enter-content" style={enterBeat(ENTRANCE_BEATS.heading)}>
+        <PageHeader title={greeting} documentTitle={PAGE_TITLES.dashboard} description="Your academic activity." />
+      </div>
 
       <div className={clsx('grid gap-2.5 sm:grid-cols-2 sm:gap-3', stats.length > 4 ? 'lg:grid-cols-3 2xl:grid-cols-6' : 'xl:grid-cols-4')}>
         {stats.map((stat) => (
-          <StatCard key={stat.label} {...stat} />
+          <StatCard key={stat.label} {...stat} className="enter-content" style={enterBeat(ENTRANCE_BEATS.stats)} />
         ))}
       </div>
 
@@ -78,6 +74,8 @@ export function DashboardPage() {
             mcqs={data.totalMcqs ?? 0}
             shortQuestions={data.totalShortQuestions ?? 0}
             longQuestions={data.totalLongQuestions ?? 0}
+            className="enter-content"
+            style={enterBeat(ENTRANCE_BEATS.chart)}
           />
         </Suspense>
       </div>
@@ -85,11 +83,18 @@ export function DashboardPage() {
   )
 }
 
+/**
+ * A block's beat in the dashboard's entrance (ENTRANCE_BEATS, animated by .enter-content).
+ */
+function enterBeat(beat: number): CSSProperties {
+  return { '--enter-i': beat } as CSSProperties
+}
+
 function ChartPlaceholder({ title }: { title: string }) {
   return (
-    <section role="status" className="glass-panel rounded-2xl p-5 sm:p-6">
+    <section role="status" className="glass-panel enter-content rounded-2xl p-5 sm:p-6" style={enterBeat(ENTRANCE_BEATS.chart)}>
       <h2 className="text-base font-semibold text-white">{title}</h2>
-      <div className="mt-6 h-64 animate-pulse rounded-2xl bg-white/[0.035]" />
+      <div className="mt-6 h-64 skeleton rounded-2xl bg-white/[0.035]" />
       <span className="sr-only">Loading chart…</span>
     </section>
   )
