@@ -1,4 +1,4 @@
-import { LogOut } from 'lucide-react'
+import { ChevronDown, LogOut } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/DropdownMenu'
@@ -21,8 +21,15 @@ export function UserMenu() {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button size={BUTTON_SIZES.iconLg} aria-label={A11Y_LABELS.openUserMenu}>
+        <Button size={BUTTON_SIZES.iconLg} aria-label={A11Y_LABELS.openUserMenu} className="group relative">
           {initials(displayName)}
+          {/* A small chevron on the avatar's edge says it opens a menu; it flips while the menu is open. */}
+          <span
+            aria-hidden
+            className="absolute -right-0.5 -bottom-0.5 flex size-4 items-center justify-center rounded-full border border-white/15 bg-(--surface-sticky) text-slate-300 shadow-[0_1px_2px_rgb(0_0_0/0.5)] transition-colors group-hover:text-white"
+          >
+            <ChevronDown className="size-3 transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
+          </span>
         </Button>
       </DropdownMenuTrigger>
 
