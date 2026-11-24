@@ -23,7 +23,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, actions, backTo, documentTitle = title }: PageHeaderProps) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-4">
       {/* React moves it into <head>, so each page names the tab and screen readers announce it. */}
       <title>{toDocumentTitle(documentTitle)}</title>
       <div className="flex items-start gap-3">

@@ -147,7 +147,7 @@ export function DataTable<TData extends RowData>({
   }
 
   return (
-    <div className="glass-panel -m-2 flex min-h-80 flex-1 flex-col overflow-hidden rounded-2xl">
+    <div className="glass-panel -mx-2 flex min-h-80 flex-1 flex-col overflow-hidden rounded-2xl">
       {/* From sm up, as tall as a table row (CELL_CLASSES); it only grows if the filters wrap. */}
       <div className="flex shrink-0 flex-col gap-3 border-b border-gray-200 bg-gray-50 p-4 sm:min-h-[58.5px] sm:flex-row sm:items-center sm:justify-between sm:py-2">
         {/* On phones the page header already names the table, so only the filters stay. */}
