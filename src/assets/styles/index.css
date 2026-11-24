@@ -169,6 +169,11 @@ body {
     color-scheme: dark;
 
     --surface-base: #08080b;
+    /*
+     * Solid stand-in for a light tint on a glass panel (bg-gray-50 over --glass-panel-tint), for things
+     * that must hide what scrolls under them, such as a sticky table header.
+     */
+    --surface-sticky: #151519;
 
     --color-gray-50: rgb(255 255 255 / 0.03);
     --color-gray-100: rgb(255 255 255 / 0.06);
@@ -565,15 +570,22 @@ body {
 
 @layer components {
   /*
-   * A page arriving. No fill mode on purpose: a transform held after the animation would make the
-   * page a containing block for fixed-position content inside it.
+   * A page arriving. The wrapper is `display: contents`, so it takes no part in layout: a page's
+   * blocks stay direct flex items of the scrolling <main>. That keeps a data table bounded by the
+   * window (it scrolls its own rows) and sticky action bars sticking. So the animation runs on the
+   * page's top-level blocks, except dialogs, which animate themselves. No fill mode on purpose: a
+   * transform held after the animation would make a block a containing block for fixed content.
    */
   .page-enter {
+    display: contents;
+  }
+
+  .page-enter > :not(dialog) {
     animation: page-enter var(--motion-slow) var(--motion-ease);
   }
 
   /* A page that brings in its own blocks (.enter-content) doesn't also slide in as a whole. */
-  .page-enter:has(.enter-content) {
+  .page-enter:has(.enter-content) > :not(dialog) {
     animation: none;
   }
 
@@ -670,7 +682,7 @@ body {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .page-enter,
+    .page-enter > :not(dialog),
     .enter-content > *,
     .menu-motion[data-state="open"] {
       animation-name: fade-in;

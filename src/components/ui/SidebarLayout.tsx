@@ -17,7 +17,7 @@ interface SidebarLayoutProps {
 
 /**
  * Content with a sidebar beside it, each scrolling on its own: the app's sidebar pattern for a
- * dialog or panel (the app's own sidebar is MainLayout's; both are w-80). It fills its parent's
+ * dialog or panel (the app's own sidebar is MainLayout's; both are w-72). It fills its parent's
  * height, so put it somewhere of fixed height, such as a `flush` Dialog. On a phone the sidebar
  * sits on top.
  *
@@ -31,7 +31,7 @@ export function SidebarLayout({ sidebar, sidebarLabel, children, scroll = SIDEBA
     <div className="flex min-h-0 flex-1 flex-col sm:flex-row">
       <aside
         aria-label={sidebarLabel}
-        className="relative max-h-[40%] shrink-0 overflow-y-auto border-b border-gray-200 bg-gray-50 p-4 sm:max-h-none sm:w-80 sm:border-r sm:border-b-0"
+        className="relative max-h-[40%] shrink-0 overflow-y-auto border-b border-gray-200 bg-gray-50 p-4 sm:max-h-none sm:w-72 sm:border-r sm:border-b-0"
       >
         {sidebar}
       </aside>

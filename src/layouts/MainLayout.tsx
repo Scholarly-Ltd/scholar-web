@@ -118,7 +118,7 @@ export function MainLayout() {
               // One width for the navigation and a page's own sidebar, so the page doesn't shift between them.
               // `visibility` transitions too, so the closed sidebar slides out first and then leaves the
               // tab order: off-screen links would otherwise still take keyboard focus.
-              'glass-panel fixed top-14 bottom-0 z-30 flex w-80 shrink-0 flex-col rounded-none border-x-0 border-y-0 border-r border-white/8 shadow-none transition-[translate,visibility]',
+              'glass-panel fixed top-14 bottom-0 z-30 flex w-72 shrink-0 flex-col rounded-none border-x-0 border-y-0 border-r border-white/8 shadow-none transition-[translate,visibility]',
               'lg:visible lg:static lg:translate-x-0 print:hidden',
               sidebarOpen ? 'translate-x-0' : 'invisible -translate-x-full',
             )}
@@ -153,7 +153,7 @@ export function MainLayout() {
             {/* Each page (and each institute picked in the top bar) starts afresh and settles into place:
                 a new institute's page shouldn't keep the old one's filters and choices. Keyed by the path
                 only, so a search or filter change in the URL doesn't replay it. */}
-            <div key={`${instituteId ?? 'all'}:${pathname}`} className="page-enter flex min-w-0 flex-1 flex-col print:block">
+            <div key={`${instituteId ?? 'all'}:${pathname}`} className="page-enter">
               <Outlet />
             </div>
           </main>

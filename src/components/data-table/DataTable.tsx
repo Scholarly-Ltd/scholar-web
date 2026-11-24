@@ -172,7 +172,7 @@ export function DataTable<TData extends RowData>({
 
         <div className="flex min-h-0 flex-1 flex-col overflow-auto">
           <table aria-label={label} aria-busy={isFetching} className="w-full text-sm text-gray-700">
-            <thead className="sticky top-0 z-10 bg-gray-50 text-xs font-medium tracking-wide text-gray-500 uppercase shadow-[inset_0_-1px_0] shadow-gray-200">
+            <thead className="sticky top-0 z-10 bg-(--surface-sticky) text-xs font-medium tracking-wide text-gray-500 uppercase shadow-[inset_0_-1px_0] shadow-gray-200">
               {headerGroups.map((group) => (
                 <tr key={group.id}>
                   {group.headers.map((header) => (
