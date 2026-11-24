@@ -68,7 +68,7 @@ export function AccordionItem({ value, title, subtitle, leading, control, childr
       </Base.Header>
       <Base.Panel
         className={clsx(
-          'h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200 ease-out motion-reduce:transition-none',
+          'h-(--accordion-panel-height) overflow-hidden transition-[height] duration-260 ease-snappy data-ending-style:duration-200 motion-reduce:transition-none',
           'data-ending-style:h-0 data-starting-style:h-0',
         )}
       >

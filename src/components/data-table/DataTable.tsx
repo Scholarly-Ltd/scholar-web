@@ -128,7 +128,11 @@ export function DataTable<TData extends RowData>({
     body = null
   } else {
     body = rows.map((row) => (
-      <tr key={row.id} data-selected={row.getIsSelected() || undefined} className="hover:bg-gray-50 data-selected:bg-brand-50">
+      <tr
+        key={row.id}
+        data-selected={row.getIsSelected() || undefined}
+        className="transition-colors hover:bg-gray-50 data-selected:bg-brand-50"
+      >
         {row.getVisibleCells().map((cell) => {
           const meta = cell.column.columnDef.meta
 

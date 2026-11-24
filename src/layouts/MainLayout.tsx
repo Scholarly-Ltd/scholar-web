@@ -150,8 +150,12 @@ export function MainLayout() {
             tabIndex={-1}
             className="app-surface scrollbar-hidden relative flex min-w-0 flex-1 flex-col overflow-y-auto px-(--scroll-px) py-(--scroll-py) outline-none [--scroll-px:1rem] [--scroll-py:1.5rem] sm:[--scroll-px:1.5rem] print:block print:overflow-visible print:p-0"
           >
-            {/* A new institute in the top bar starts the page afresh: its filters and choices were the old one's. */}
-            <Outlet key={instituteId ?? 'all'} />
+            {/* Each page (and each institute picked in the top bar) starts afresh and settles into place:
+                a new institute's page shouldn't keep the old one's filters and choices. Keyed by the path
+                only, so a search or filter change in the URL doesn't replay it. */}
+            <div key={`${instituteId ?? 'all'}:${pathname}`} className="page-enter flex min-w-0 flex-1 flex-col print:block">
+              <Outlet />
+            </div>
           </main>
         </div>
       </div>

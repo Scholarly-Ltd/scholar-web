@@ -25,7 +25,7 @@ function ToastList() {
         className={clsx(
           'glass-panel glass-elevated pointer-events-auto flex w-full items-start gap-3 rounded-2xl p-4 select-none',
           // Follows the finger while swiped; slides in and out from the right.
-          'translate-x-(--toast-swipe-movement-x) transition-[translate,opacity] duration-200 ease-out',
+          'translate-x-(--toast-swipe-movement-x) transition-[translate,opacity] duration-260 ease-snappy data-ending-style:duration-150 data-ending-style:ease-exit',
           'data-starting-style:translate-x-[calc(100%+1rem)] data-starting-style:opacity-0',
           'data-ending-style:translate-x-[calc(100%+1rem)] data-ending-style:opacity-0',
           'data-swiping:transition-none motion-reduce:transition-opacity',

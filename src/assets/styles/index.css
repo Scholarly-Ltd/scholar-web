@@ -135,6 +135,16 @@
   --color-chart-1: #8b5cf6;
   --color-chart-2: #fb923c;
   --color-chart-3: #34d399;
+
+  /*
+   * Motion. One curve for things arriving (quick start, gentle settle) and one for things leaving
+   * (they speed up out of the way). As `ease-snappy` and `ease-exit` utilities, and the default for
+   * every `transition-*` utility, so existing hovers pick it up too.
+   */
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 html,
@@ -248,6 +258,16 @@ body {
 
     --glass-invalid-rim: linear-gradient(180deg, rgb(248 113 113 / 0.55), rgb(248 113 113 / 0.8));
     --glass-invalid-ring: 0 0 0 3px rgb(248 113 113 / 0.16);
+
+    /*
+     * Motion durations. UI motion stays short: under 300ms it reads as responsive, over it as slow.
+     * Things leave faster than they arrive.
+     */
+    --motion-fast: 140ms;
+    --motion-base: 200ms;
+    --motion-slow: 260ms;
+    --motion-ease: var(--ease-snappy);
+    --motion-ease-exit: var(--ease-exit);
   }
 
   /* Stock Tailwind palette, for content that must stay light (printed ID cards). */
@@ -365,10 +385,10 @@ body {
   .glass-field {
     color: #e2e8f0;
     transition:
-      background 150ms ease,
-      box-shadow 150ms ease,
-      color 150ms ease,
-      transform 100ms ease;
+      background var(--motion-fast) var(--motion-ease),
+      box-shadow var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease),
+      transform 100ms var(--motion-ease);
   }
 
   /*
@@ -479,6 +499,224 @@ body {
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Motion. Small, quick and purposeful: things fade in and settle a few pixels into place, popups
+ * grow out of what opened them, and leaving is faster than arriving. With reduced motion, nothing
+ * moves or scales; it only fades.
+ * ------------------------------------------------------------------------------------------- */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes content-up {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@layer components {
+  /*
+   * A page arriving. No fill mode on purpose: a transform held after the animation would make the
+   * page a containing block for fixed-position content inside it.
+   */
+  .page-enter {
+    animation: page-enter var(--motion-slow) var(--motion-ease);
+  }
+
+  /* A page that brings in its own blocks (.enter-content) doesn't also slide in as a whole. */
+  .page-enter:has(.enter-content) {
+    animation: none;
+  }
+
+  /*
+   * Entrance for a page's blocks (the dashboard), built to stay smooth on slow machines. The glass card
+   * itself never moves or fades: a blurred surface that changes has its blur redrawn on every frame.
+   * Only what sits on it (text, numbers, the chart) fades up, which the GPU composites without
+   * repainting. Blocks arrive in beats by --enter-i (the heading, then all stat cards together, then
+   * the chart), so few animations run at once. `backwards` hides content only until its beat.
+   */
+  .enter-content > * {
+    animation: content-up 300ms var(--motion-ease) calc(40ms + var(--enter-i, 0) * 120ms) backwards;
+  }
+
+  /* A bar growing from its start to its value (chart bars). Scale only, so it stays on the GPU. */
+  .grow-x {
+    transform-origin: left;
+    animation: grow-x 700ms var(--motion-ease) backwards;
+  }
+
+  /*
+   * A native <dialog>. Opening transitions from the @starting-style values; closing transitions back
+   * while `display` and `overlay` hold it in the top layer until it's done. The duration on each state
+   * is the one used when moving into it, so closing (to the base state) is the quicker one.
+   */
+  .dialog-motion,
+  .dialog-motion::backdrop {
+    transition:
+      opacity var(--motion-fast) var(--motion-ease-exit),
+      scale var(--motion-fast) var(--motion-ease-exit),
+      translate var(--motion-fast) var(--motion-ease-exit),
+      overlay var(--motion-fast) allow-discrete,
+      display var(--motion-fast) allow-discrete;
+  }
+
+  .dialog-motion {
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 8px;
+  }
+
+  .dialog-motion::backdrop {
+    opacity: 0;
+  }
+
+  .dialog-motion[open] {
+    opacity: 1;
+    scale: none;
+    translate: none;
+    transition-duration: var(--motion-slow);
+    transition-timing-function: var(--motion-ease);
+  }
+
+  .dialog-motion[open]::backdrop {
+    opacity: 1;
+    transition-duration: var(--motion-slow);
+    transition-timing-function: var(--motion-ease);
+  }
+
+  @starting-style {
+    .dialog-motion[open] {
+      opacity: 0;
+      scale: 0.97;
+      translate: 0 8px;
+    }
+
+    .dialog-motion[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /*
+   * A Radix menu. It grows out of its trigger (Radix gives the origin) and waits for the closing
+   * animation before it unmounts.
+   */
+  .menu-motion {
+    transform-origin: var(--radix-dropdown-menu-content-transform-origin, top);
+  }
+
+  .menu-motion[data-state="open"] {
+    animation: pop-in var(--motion-base) var(--motion-ease);
+  }
+
+  .menu-motion[data-state="closed"] {
+    animation: pop-out var(--motion-fast) var(--motion-ease-exit);
+  }
+
+  /* A loading placeholder: a soft band of light sweeps across its own fill. */
+  .skeleton {
+    background-image: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.07) 50%, transparent 65%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: shimmer 1.6s var(--motion-ease) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-enter,
+    .enter-content > *,
+    .menu-motion[data-state="open"] {
+      animation-name: fade-in;
+    }
+
+    .menu-motion[data-state="closed"] {
+      animation-name: fade-out;
+    }
+
+    .dialog-motion,
+    .dialog-motion[open] {
+      scale: none;
+      translate: none;
+    }
+
+    @starting-style {
+      .dialog-motion[open] {
+        scale: none;
+        translate: none;
+      }
+    }
+
+    .grow-x,
+    .skeleton {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * Moving between pages crossfades the whole view (React Router's viewTransition, on the sidebar
+ * links); the new page's own .page-enter settles it into place.
+ */
+::view-transition-old(root) {
+  animation: fade-out var(--motion-fast) var(--motion-ease-exit) both;
+}
+
+::view-transition-new(root) {
+  animation: fade-in var(--motion-base) var(--motion-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
