@@ -68,7 +68,7 @@ export function Dialog({ open, title, onClose, children, footer, size = DIALOG_S
       }}
       aria-labelledby={titleId}
       className={clsx(
-        'glass-panel m-auto w-[calc(100%-2rem)] rounded-2xl p-0 backdrop:bg-black/55 backdrop:backdrop-blur-sm',
+        'glass-panel glass-elevated m-auto w-[calc(100%-2rem)] rounded-3xl p-0 backdrop:bg-black/55 backdrop:backdrop-blur-sm',
         sizes[size].dialog,
       )}
     >

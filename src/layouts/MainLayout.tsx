@@ -69,8 +69,8 @@ export function MainLayout() {
   return (
     // Printing shows only the page: no header or sidebar, and the scrolling area grows to fit.
     <SidebarSlotContext value={sidebarSlot}>
-      <div className="flex h-full flex-col bg-[#090a0f] text-slate-100 print:h-auto">
-        <header className="sticky top-0 z-40 border-b border-white/8 bg-[#0c0d12]/85 backdrop-blur-xl print:hidden">
+      <div className="flex h-full flex-col bg-(--surface-base) text-slate-100 print:h-auto">
+        <header className="glass-panel sticky top-0 z-40 rounded-none border-x-0 border-t-0 print:hidden">
           <div className="flex h-14 items-center justify-between px-4 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
               <button

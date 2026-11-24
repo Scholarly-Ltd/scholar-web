@@ -42,7 +42,7 @@ export function AddTestForm({ testGroupId, instituteId, onDone }: AddTestFormPro
 
   return (
     <div className="flex flex-1 flex-col gap-6">
-      <section className="rounded-xl border border-gray-200 bg-white p-5">
+      <section className="glass-panel rounded-2xl p-5">
         <div className="max-w-md">
           <FormField label="Subject group" htmlFor="test-subject-group" required>
             <Combobox
@@ -160,7 +160,7 @@ function TestCoverageForm({ testGroupId, test, tableState, onDone }: TestCoverag
           </p>
         )}
 
-        <section className="rounded-xl border border-gray-200 bg-white p-5">
+        <section className="glass-panel rounded-2xl p-5">
           <fieldset>
             <legend className="mb-3 text-sm font-medium text-gray-700">
               {FIELD_LABELS.sections} <span className="text-red-600">*</span>

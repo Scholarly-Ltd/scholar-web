@@ -58,7 +58,7 @@ export function Pagination({
               value={pageSize}
               disabled={disabled}
               onChange={(event) => onPageSizeChange(Number(event.target.value))}
-              className="rounded-lg border border-gray-300 bg-white py-1 pr-7 pl-2 text-sm text-gray-900 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none"
+              className="glass-field rounded-full py-1 pr-7 pl-3 text-sm"
             >
               {pageSizeOptions.map((option) => (
                 <option key={option} value={option}>

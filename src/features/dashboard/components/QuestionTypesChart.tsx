@@ -74,7 +74,7 @@ export function QuestionTypesChart({ mcqs, shortQuestions, longQuestions }: Ques
                     }
 
                     return (
-                      <div className="rounded-xl border border-white/10 bg-[#191a23]/95 px-3 py-2 text-sm shadow-2xl shadow-black/30 backdrop-blur-xl">
+                      <div className="glass-panel glass-elevated rounded-xl px-3 py-2 text-sm">
                         <p className="flex items-center gap-2 text-slate-300">
                           <span aria-hidden className="size-2.5 rounded-full" style={{ background: segment.fill }} />
                           {segment.label}

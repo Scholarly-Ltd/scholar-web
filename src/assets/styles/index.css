@@ -144,8 +144,131 @@ body,
 }
 
 body {
-  @apply bg-[#090a0f] text-slate-100 antialiased;
+  @apply bg-(--surface-base) text-slate-100 antialiased;
   font-size: 14px;
+}
+
+/*
+ * The app is dark only. Components written with Tailwind's gray and brand scales (text-gray-900 for
+ * a title, bg-gray-50 for a header row) get light text and translucent white fills here, so they read
+ * on glass without each one knowing about the theme. `.surface-paper` puts the stock light palette back
+ * for content that must stay white, such as printable ID cards.
+ */
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    --surface-base: #08080b;
+
+    --color-gray-50: rgb(255 255 255 / 0.03);
+    --color-gray-100: rgb(255 255 255 / 0.06);
+    --color-gray-200: rgb(255 255 255 / 0.09);
+    --color-gray-300: rgb(255 255 255 / 0.16);
+    --color-gray-400: #94a3b8;
+    --color-gray-500: #94a3b8;
+    --color-gray-600: #cbd5e1;
+    --color-gray-700: #e2e8f0;
+    --color-gray-800: #f1f5f9;
+    --color-gray-900: #f8fafc;
+    --color-brand-50: rgb(255 255 255 / 0.08);
+    --color-brand-100: rgb(255 255 255 / 0.12);
+    --color-brand-500: rgb(255 255 255 / 0.28);
+    --color-brand-600: #e2e8f0;
+    --color-brand-700: #f8fafc;
+
+    /*
+     * Glass. Every surface is the same recipe in three layers, front to back:
+     *   grain  a faint noise, so the surface reads as frosted glass rather than flat plastic;
+     *   tint   the body of the glass, dark and translucent;
+     *   rim    a gradient painted under the 1px transparent border. It is the light catching the
+     *          edge (bright at the top left, fading round the sides), and through the tint it also
+     *          lights the glass a little from that corner.
+     * Surfaces only change these variables; the layering lives in one place (.glass-*, below).
+     */
+    --glass-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+    --glass-blur: 20px;
+    --glass-saturate: 130%;
+
+    /* Cards, sidebars, bars. */
+    --glass-panel-tint: rgb(16 16 21 / 0.7);
+    --glass-panel-rim: linear-gradient(
+      155deg,
+      rgb(255 255 255 / 0.18),
+      rgb(255 255 255 / 0.05) 28%,
+      rgb(255 255 255 / 0.03) 55%,
+      rgb(255 255 255 / 0.08)
+    );
+    --glass-panel-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 32px -16px rgb(0 0 0 / 0.45);
+
+    /* Menus, dialogs, toasts: they float over text, so they're denser to keep their own text legible. */
+    --glass-elevated-tint: rgb(20 20 26 / 0.84);
+    --glass-elevated-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.35), 0 20px 40px -12px rgb(0 0 0 / 0.6);
+
+    /*
+     * Raised controls: buttons, chips, the active navigation link. A glass bead resting on the surface:
+     *   rim    bright at both curved ends (top left and bottom right), almost gone between them, the way
+     *          light runs round a rounded piece of glass;
+     *   bevel  a soft inner highlight just inside each lit end, so the edge reads as thick glass;
+     *   sheen  a faint glow inside the top-left end;
+     *   lift   a tight contact shadow plus a soft spread one: the pill sits on the surface, above it.
+     */
+    --glass-control-tint: rgb(24 24 29 / 0.88);
+    --glass-control-sheen: radial-gradient(120% 140% at 0% 0%, rgb(255 255 255 / 0.065), transparent 55%);
+    --glass-control-rim: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.36),
+      rgb(255 255 255 / 0.07) 22%,
+      rgb(255 255 255 / 0.03) 50%,
+      rgb(255 255 255 / 0.06) 78%,
+      rgb(255 255 255 / 0.22)
+    );
+    --glass-control-tint-hover: rgb(34 34 40 / 0.9);
+    --glass-control-sheen-hover: radial-gradient(120% 140% at 0% 0%, rgb(255 255 255 / 0.1), transparent 60%);
+    --glass-control-rim-hover: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.48),
+      rgb(255 255 255 / 0.1) 22%,
+      rgb(255 255 255 / 0.05) 50%,
+      rgb(255 255 255 / 0.09) 78%,
+      rgb(255 255 255 / 0.32)
+    );
+    --glass-control-bevel:
+      inset 1px 1px 1px -1px rgb(255 255 255 / 0.24), inset -1px -1px 1px -1px rgb(255 255 255 / 0.12),
+      inset 0 0 8px rgb(255 255 255 / 0.015);
+    --glass-control-lift: 0 1px 1px rgb(0 0 0 / 0.5), 0 5px 12px -4px rgb(0 0 0 / 0.55);
+    --glass-control-shadow: var(--glass-control-bevel), var(--glass-control-lift);
+
+    /* Recessed fields: inputs, selects, textareas. Lit from below, the opposite of a raised control. */
+    --glass-field-tint: rgb(6 6 9 / 0.6);
+    --glass-field-rim: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.15));
+    --glass-field-rim-focus: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.4));
+    --glass-field-shadow: inset 0 1px 3px rgb(0 0 0 / 0.45);
+    --glass-focus-ring: 0 0 0 3px rgb(255 255 255 / 0.08);
+
+    --glass-invalid-rim: linear-gradient(180deg, rgb(248 113 113 / 0.55), rgb(248 113 113 / 0.8));
+    --glass-invalid-ring: 0 0 0 3px rgb(248 113 113 / 0.16);
+  }
+
+  /* Stock Tailwind palette, for content that must stay light (printed ID cards). */
+  .surface-paper {
+    color-scheme: light;
+    --color-gray-50: oklch(98.5% 0.002 247.839);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-200: oklch(92.8% 0.006 264.531);
+    --color-gray-300: oklch(87.2% 0.01 258.338);
+    --color-gray-400: oklch(70.7% 0.022 261.325);
+    --color-gray-500: oklch(55.1% 0.027 264.364);
+    --color-gray-600: oklch(44.6% 0.03 256.802);
+    --color-gray-700: oklch(37.3% 0.034 259.733);
+    --color-gray-800: oklch(27.8% 0.033 256.848);
+    --color-gray-900: oklch(21% 0.034 264.665);
+    --color-brand-50: #f2f0f7;
+    --color-brand-100: #e3dfef;
+    --color-brand-500: #7d68b0;
+    --color-brand-600: #675496;
+    --color-brand-700: #524478;
+  }
 }
 
 @layer components {
@@ -158,6 +281,18 @@ body {
     display: none;
     width: 0;
     height: 0;
+  }
+
+  /*
+   * The scene behind the glass. Blur needs something to blur: on a flat black page frosted glass looks
+   * like a grey box. Two soft lights in the chart colours, fixed to the scrolling area, show through
+   * every panel as a gentle, shifting tint.
+   */
+  .app-surface {
+    background:
+      radial-gradient(60rem 40rem at 8% -10%, rgb(139 92 246 / 0.11), transparent 70%),
+      radial-gradient(50rem 36rem at 105% 110%, rgb(251 146 60 / 0.07), transparent 70%),
+      radial-gradient(40rem 30rem at 60% 40%, rgb(255 255 255 / 0.025), transparent 70%), var(--surface-base);
   }
 
   .dashboard-scene {
@@ -178,152 +313,173 @@ body {
       radial-gradient(ellipse at 56% 96%, rgb(255 255 255 / 0.018), transparent 34rem);
   }
 
+  /* ---------------------------------------------------------------------------------------------
+   * Glass surfaces. Each sets its variables; the shared rule below paints them.
+   *
+   *   .glass-panel                  a card or a large surface (frosted: blurs what's behind it)
+   *   .glass-panel.glass-elevated   a menu, popover, dialog or toast
+   *   .glass-pill                   a static raised chip (badge, count, avatar)
+   *   .glass-control                a raised interactive control (button, nav link): adds states
+   *   .glass-field                  a recessed text field or field group: adds focus and invalid
+   * ------------------------------------------------------------------------------------------- */
+
   .glass-panel {
-    color-scheme: dark;
-    --color-gray-50: rgb(255 255 255 / 0.025);
-    --color-gray-100: rgb(255 255 255 / 0.05);
-    --color-gray-200: rgb(255 255 255 / 0.09);
-    --color-gray-300: rgb(255 255 255 / 0.15);
-    --color-gray-400: #94a3b8;
-    --color-gray-500: #94a3b8;
-    --color-gray-600: #cbd5e1;
-    --color-gray-700: #e2e8f0;
-    --color-gray-800: #f1f5f9;
-    --color-gray-900: #f8fafc;
-    --color-brand-50: rgb(255 255 255 / 0.08);
-    --color-brand-100: rgb(255 255 255 / 0.12);
-    --color-brand-500: rgb(255 255 255 / 0.28);
-    --color-brand-600: #e2e8f0;
-    --color-brand-700: #f8fafc;
+    --_tint: var(--glass-panel-tint);
+    --_rim: var(--glass-panel-rim);
+    --_shadow: var(--glass-panel-shadow);
+  }
 
-    border: 1px solid rgb(255 255 255 / 0.105);
+  .glass-elevated {
+    --_tint: var(--glass-elevated-tint);
+    --_shadow: var(--glass-elevated-shadow);
+  }
+
+  .glass-pill,
+  .glass-control {
+    --_tint: var(--glass-control-tint);
+    --_sheen: var(--glass-control-sheen);
+    --_rim: var(--glass-control-rim);
+    --_shadow: var(--glass-control-shadow);
+  }
+
+  .glass-field {
+    --_tint: var(--glass-field-tint);
+    --_rim: var(--glass-field-rim);
+    --_shadow: var(--glass-field-shadow);
+  }
+
+  .glass-panel,
+  .glass-pill,
+  .glass-control,
+  .glass-field {
+    border: 1px solid transparent;
     background:
-      linear-gradient(145deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.018) 48%, rgb(255 255 255 / 0.03)), rgb(15 16 22 / 0.38);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.1),
-      inset 0 -1px 0 rgb(255 255 255 / 0.025),
-      0 22px 48px rgb(0 0 0 / 0.28);
-    backdrop-filter: blur(24px) saturate(135%);
-    -webkit-backdrop-filter: blur(24px) saturate(135%);
+      var(--glass-grain) padding-box,
+      var(--_sheen, none) padding-box,
+      linear-gradient(var(--_tint), var(--_tint)) padding-box,
+      var(--_rim) border-box;
+    box-shadow: var(--_shadow);
   }
 
-  .glass-pill {
-    border: 1px solid rgb(255 255 255 / 0.13);
-    background: linear-gradient(145deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.022));
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.1),
-      0 4px 12px rgb(0 0 0 / 0.14);
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
+  .glass-control,
+  .glass-field {
+    color: #e2e8f0;
+    transition:
+      background 150ms ease,
+      box-shadow 150ms ease,
+      color 150ms ease,
+      transform 100ms ease;
   }
 
-  .app-surface {
-    background: radial-gradient(ellipse at 50% -20%, rgb(255 255 255 / 0.045), transparent 36rem), #090a0f;
+  /*
+   * Only panels blur. A blurring element becomes the backdrop for everything inside it, so a blurred
+   * button inside a blurred card would only blur the card: same look, extra GPU work. A nested panel
+   * (a card in the sidebar) is in the same position. A <dialog> is excluded: it sits in the top layer,
+   * over the page, wherever it is in the DOM.
+   */
+  .glass-panel {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   }
-}
 
-/* Shared glass treatment for compact controls, reused by glass buttons and the table search field. */
-.glass-accent {
-  border-color: rgb(255 255 255 / 0.15);
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.025)), rgb(15 16 22 / 0.54);
-  color: #cbd5e1;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    inset 0 -1px 0 rgb(255 255 255 / 0.035),
-    0 6px 18px rgb(0 0 0 / 0.24);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  transition:
-    border-color 150ms ease,
-    background 150ms ease,
-    color 150ms ease,
-    box-shadow 150ms ease;
-}
+  .glass-panel :where(.glass-panel:not(dialog)) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 
-.glass-accent:hover {
-  border-color: rgb(255 255 255 / 0.25);
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.045)), rgb(15 16 22 / 0.54);
-  color: #fff;
-}
+  /* Raised control states. */
+  .glass-control:where(:hover, [data-state="open"], [aria-expanded="true"], [aria-current="page"]):not(:disabled) {
+    --_tint: var(--glass-control-tint-hover);
+    --_sheen: var(--glass-control-sheen-hover);
+    --_rim: var(--glass-control-rim-hover);
+    color: #fff;
+  }
 
-.glass-accent[aria-current="page"] {
-  border-color: rgb(255 255 255 / 0.3);
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.055)), rgb(15 16 22 / 0.6);
-  color: #fff;
-}
+  /* Pressed: the pill settles onto the surface, so the lift goes and the bevel dims. */
+  .glass-control:active:not(:disabled) {
+    --_shadow: inset 1px 1px 1px -1px rgb(255 255 255 / 0.2), inset 0 2px 6px rgb(0 0 0 / 0.45), 0 1px 1px rgb(0 0 0 / 0.5);
+    transform: translateY(0.5px);
+  }
 
-.glass-accent:focus {
-  border-color: rgb(255 255 255 / 0.3);
-  outline: none;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    inset 0 -1px 0 rgb(255 255 255 / 0.035),
-    0 0 0 3px rgb(255 255 255 / 0.1);
-}
+  .glass-control:focus-visible {
+    outline: none;
+    --_rim: var(--glass-control-rim-hover);
+    --_shadow: var(--glass-control-shadow), 0 0 0 3px rgb(255 255 255 / 0.2);
+  }
 
-.glass-accent:focus-visible {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    inset 0 -1px 0 rgb(255 255 255 / 0.035),
-    0 0 0 4px rgb(255 255 255 / 0.18);
-}
+  .glass-control:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
 
-.glass-accent:focus-within {
-  border-color: rgb(255 255 255 / 0.3);
-  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.1);
-}
+  /* Field states. A group (a multi-select with chips) lights up while any input inside it has focus. */
+  .glass-field:where(:focus, :focus-within) {
+    outline: none;
+    --_rim: var(--glass-field-rim-focus);
+    --_shadow: var(--glass-field-shadow), var(--glass-focus-ring);
+  }
 
-.glass-accent.glass-invalid {
-  border-color: rgb(248 113 113 / 0.75);
-}
+  .glass-field:where(.glass-invalid, [aria-invalid="true"]) {
+    --_rim: var(--glass-invalid-rim);
+  }
 
-.glass-accent.glass-invalid:focus,
-.glass-accent.glass-invalid:focus-within {
-  border-color: rgb(248 113 113 / 0.85);
-  box-shadow: 0 0 0 3px rgb(248 113 113 / 0.18);
-}
+  .glass-field:where(.glass-invalid, [aria-invalid="true"]):where(:focus, :focus-within) {
+    --_shadow: var(--glass-field-shadow), var(--glass-invalid-ring);
+  }
 
-/* Form controls keep their normal glass edge when focused, without a browser-like halo. */
-.glass-field:focus,
-.glass-field:focus-visible,
-.glass-field-group:focus-within,
-.glass-panel :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):not(.glass-accent):focus {
-  border-color: rgb(255 255 255 / 0.15);
-  outline: none;
-  box-shadow: none;
-}
+  .glass-field:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 
-.glass-field.glass-invalid:focus,
-.glass-field.glass-invalid:focus-visible,
-.glass-field-group.glass-invalid:focus-within,
-.glass-panel :is(input, select, textarea)[aria-invalid="true"]:focus {
-  border-color: rgb(248 113 113 / 0.75);
-  box-shadow: none;
-}
+  /*
+   * Native controls placed straight on a panel (not through Input/Select) still look like fields.
+   * Low specificity, so a component's own classes win.
+   */
+  .glass-panel :where(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea):where(:not([class*="glass-"])) {
+    border-color: rgb(255 255 255 / 0.12);
+    background-color: rgb(6 6 9 / 0.6);
+    color: #f1f5f9;
+  }
 
-.glass-accent[data-state="open"] {
-  border-color: rgb(255 255 255 / 0.25);
-  color: #fff;
-}
+  /*
+   * Fallbacks. Without backdrop-filter, or when the viewer asks for less transparency, the glass gets
+   * dense enough to read on its own.
+   */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+      --glass-panel-tint: rgb(18 18 23 / 0.94);
+      --glass-elevated-tint: rgb(22 22 28 / 0.98);
+    }
+  }
 
-.glass-accent:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
+  @media (prefers-reduced-transparency: reduce) {
+    :root {
+      --glass-panel-tint: rgb(18 18 23 / 0.96);
+      --glass-elevated-tint: rgb(22 22 28 / 0.99);
+      --glass-control-tint: rgb(32 32 38);
+      --glass-field-tint: rgb(10 10 13);
+    }
 
-.glass-input-pill {
-  border-radius: 9999px;
-}
+    .glass-panel {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
 
-/* Other controls inside a glass surface use the same translucent neutral treatment. */
-.glass-panel :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):not(.glass-accent) {
-  border-color: rgb(255 255 255 / 0.14);
-  background-color: rgb(255 255 255 / 0.045);
-  color: #f1f5f9;
-}
-
-.glass-panel :is(input, select, textarea)[aria-invalid="true"] {
-  border-color: rgb(248 113 113 / 0.75);
+  /* Printing drops the glass: no blur, no tint, plain hairlines. */
+  @media print {
+    .glass-panel,
+    .glass-pill,
+    .glass-control,
+    .glass-field {
+      border-color: #d1d5db;
+      background: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
 }
 
 /*
