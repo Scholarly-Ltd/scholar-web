@@ -39,7 +39,7 @@ export function LoginForm() {
   })
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <form onSubmit={onSubmit} noValidate className="glass-panel space-y-4 rounded-3xl p-6">
       <FormField label={FIELD_LABELS.email} htmlFor="email" error={errors.email?.message}>
         {/* Signing in is the page's only task and the field comes right after its heading, so starting there skips nothing. */}
         {/* oxlint-disable-next-line jsx-a11y/no-autofocus */}

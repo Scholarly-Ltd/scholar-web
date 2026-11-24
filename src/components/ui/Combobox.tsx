@@ -213,8 +213,8 @@ function ComboboxPopup({
         <Base.Popup
           className={clsx(
             'w-[max(var(--anchor-width),12rem)] max-w-[var(--available-width)] origin-[var(--transform-origin)]',
-            'glass-panel rounded-xl text-sm shadow-2xl shadow-black/35',
-            'transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0',
+            'glass-panel glass-elevated rounded-2xl text-sm',
+            'transition-[scale,opacity] duration-200 ease-snappy data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-exit',
             'data-starting-style:scale-95 data-starting-style:opacity-0',
           )}
         >

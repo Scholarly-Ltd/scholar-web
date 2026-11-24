@@ -2,6 +2,7 @@ import createClient, { type Middleware } from 'openapi-fetch'
 import type { paths } from '@/@types/api'
 import { type AuthResponse, endSession, getAccessToken, hasSession, storeTokens } from './auth-tokens'
 import { API_BASE_URL } from '@/constants/env'
+import { getInstituteScope, INSTITUTE_SCOPE_HEADER } from './institute-scope'
 
 /**
  * Typed API client: paths, parameters and responses all come from api-types.ts.
@@ -113,6 +114,13 @@ const authMiddleware: Middleware = {
 
     if (token) {
       request.headers.set('Authorization', `Bearer ${token}`)
+    }
+
+    // A super admin working in one institute: the API scopes the request to it.
+    const instituteId = getInstituteScope()
+
+    if (instituteId !== null) {
+      request.headers.set(INSTITUTE_SCOPE_HEADER, String(instituteId))
     }
 
     pendingRequests.set(id, request.clone())

@@ -11,9 +11,8 @@ import { toast } from '@/components/ui/toast'
 import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
 import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels } from '@/constants/labels'
 import { PAYMENT_METHODS } from '@/constants/payment-methods'
-import { isSuperAdmin } from '@/features/auth'
 import { InstituteCombobox } from '@/features/lookups'
-import { useAuth } from '@/hooks/useAuth'
+import { usePermissions } from '@/hooks/usePermissions'
 import { applyFieldErrors } from '@/services/api-error'
 import { toDateInputValue, todayInputValue } from '@/utils/dates'
 import { checkFile, FILE_RULES } from '@/utils/files'
@@ -93,8 +92,8 @@ interface ExpenseFormFieldsProps {
 }
 
 function ExpenseFormFields({ expenseId, currentAttachment, defaults, onClose }: ExpenseFormFieldsProps) {
-  const { user } = useAuth()
-  const choosesInstitute = isSuperAdmin(user)
+  const { seesAllInstitutes } = usePermissions()
+  const choosesInstitute = seesAllInstitutes
   const isEditing = expenseId !== undefined
   const labels = formDialogLabels(ENTITIES.expense, isEditing)
 

@@ -15,7 +15,7 @@ export function DropdownMenuContent({ className, align = MENU_ALIGNS.end, sideOf
         align={align}
         sideOffset={sideOffset}
         collisionPadding={8}
-        className={clsx('glass-panel z-50 min-w-40 rounded-xl p-1 text-sm shadow-2xl shadow-black/35', className)}
+        className={clsx('glass-panel glass-elevated menu-motion z-50 min-w-40 rounded-2xl p-1 text-sm', className)}
         {...props}
       />
     </Menu.Portal>

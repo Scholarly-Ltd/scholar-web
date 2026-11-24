@@ -79,12 +79,12 @@ export function MonogramCard({ title, eyebrow, actionLabel, to, monogram }: Mono
 export function MonogramCardSkeleton() {
   return (
     <div aria-hidden className="glass-panel flex min-h-56 flex-col rounded-2xl p-5">
-      <div className="size-14 animate-pulse rounded-2xl bg-gray-100" />
-      <div className="mt-6 h-3 w-28 animate-pulse rounded bg-gray-100" />
-      <div className="mt-2 h-7 w-2/3 animate-pulse rounded bg-gray-100" />
+      <div className="size-14 skeleton rounded-2xl bg-gray-100" />
+      <div className="mt-6 h-3 w-28 skeleton rounded bg-gray-100" />
+      <div className="mt-2 h-7 w-2/3 skeleton rounded bg-gray-100" />
       <div className="mt-auto flex items-center justify-between pt-8">
-        <div className="h-4 w-24 animate-pulse rounded bg-gray-100" />
-        <div className="size-9 animate-pulse rounded-full bg-gray-100" />
+        <div className="h-4 w-24 skeleton rounded bg-gray-100" />
+        <div className="size-9 skeleton rounded-full bg-gray-100" />
       </div>
     </div>
   )

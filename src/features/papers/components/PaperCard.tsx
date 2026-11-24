@@ -111,14 +111,14 @@ export function PaperCardSkeleton() {
   return (
     <div aria-hidden className="glass-panel flex flex-col overflow-hidden rounded-2xl">
       <div className="space-y-3 p-5">
-        <div className="h-5 w-24 animate-pulse rounded-full bg-gray-100" />
-        <div className="h-5 w-4/5 animate-pulse rounded bg-gray-100" />
-        <div className="h-4 w-1/2 animate-pulse rounded bg-gray-100" />
+        <div className="h-5 w-24 skeleton rounded-full bg-gray-100" />
+        <div className="h-5 w-4/5 skeleton rounded bg-gray-100" />
+        <div className="h-4 w-1/2 skeleton rounded bg-gray-100" />
       </div>
-      <div className="h-16 animate-pulse border-t border-dashed border-gray-200 bg-gray-50/70" />
+      <div className="h-16 skeleton border-t border-dashed border-gray-200 bg-gray-50/70" />
       <div className="flex justify-between border-t border-gray-100 px-5 py-3">
-        <div className="h-4 w-24 animate-pulse rounded bg-gray-100" />
-        <div className="h-4 w-16 animate-pulse rounded bg-gray-100" />
+        <div className="h-4 w-24 skeleton rounded bg-gray-100" />
+        <div className="h-4 w-16 skeleton rounded bg-gray-100" />
       </div>
     </div>
   )

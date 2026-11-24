@@ -11,9 +11,8 @@ import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
 import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
 import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels, NO_MATCH_MESSAGES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
-import { isSuperAdmin } from '@/features/auth'
 import { InstituteCombobox, toOptions, useInstituteSectionOptions } from '@/features/lookups'
-import { useAuth } from '@/hooks/useAuth'
+import { usePermissions } from '@/hooks/usePermissions'
 import { applyFieldErrors } from '@/services/api-error'
 import { instituteIdField, requiredText } from '@/utils/validation'
 import { useClass, useSaveClass } from '../hooks/useClassMutations'
@@ -61,8 +60,8 @@ export function ClassFormDialog({ classId, onClose }: ClassFormDialogProps) {
 }
 
 function ClassFormFields({ classId, defaults, onClose }: { classId?: number; defaults: ClassForm; onClose: () => void }) {
-  const { user } = useAuth()
-  const choosesInstitute = isSuperAdmin(user)
+  const { seesAllInstitutes } = usePermissions()
+  const choosesInstitute = seesAllInstitutes
   const isEditing = classId !== undefined
   const labels = formDialogLabels(ENTITIES.class, isEditing)
 

@@ -8,16 +8,15 @@ import { Input } from '@/components/ui/Input'
 import { toast } from '@/components/ui/toast'
 import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
 import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels } from '@/constants/labels'
-import { isSuperAdmin } from '@/features/auth'
 import { InstituteCombobox } from '@/features/lookups'
-import { useAuth } from '@/hooks/useAuth'
+import { usePermissions } from '@/hooks/usePermissions'
 import { applyFieldErrors } from '@/services/api-error'
 import { instituteIdField, requiredText } from '@/utils/validation'
 import { useSaveSection } from '../hooks/useSectionMutations'
 import type { SectionListItem } from '../types/section.types'
 
 /**
- * The institute is required only when the user must choose one (super admins creating).
+ * The institute is required only when the user must choose one (a super admin creating one with no institute selected in the top bar).
  */
 function sectionSchema(choosesInstitute: boolean) {
   return z.object({
@@ -40,11 +39,11 @@ interface SectionFormDialogProps {
  * Mounted only while open (with a key per section), so every opening starts from a fresh form.
  */
 export function SectionFormDialog({ section, onClose }: SectionFormDialogProps) {
-  const { user } = useAuth()
+  const { seesAllInstitutes } = usePermissions()
   const isEditing = section !== null
   const labels = formDialogLabels(ENTITIES.section, isEditing)
   // Only super admins pick an institute, and only when creating.
-  const choosesInstitute = isSuperAdmin(user) && !isEditing
+  const choosesInstitute = seesAllInstitutes && !isEditing
 
   const saveSection = useSaveSection()
 

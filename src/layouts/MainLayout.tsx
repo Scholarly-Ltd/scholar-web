@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { A11Y_LABELS, APP_NAME } from '@/constants/labels'
 import { useAuth } from '@/hooks/useAuth'
+import { useInstituteScope } from '@/hooks/useInstituteScope'
+import { usePermissions } from '@/hooks/usePermissions'
+import { InstituteSwitcher } from './components/InstituteSwitcher'
 import { Sidebar } from './components/Sidebar'
 import { SidebarUserCard } from './components/SidebarUserCard'
 import { UserMenu } from './components/UserMenu'
@@ -16,6 +19,8 @@ import { ROUTES } from '@/routes/paths'
  */
 export function MainLayout() {
   const { user } = useAuth()
+  const { instituteId } = useInstituteScope()
+  const { isSuperAdmin } = usePermissions()
   const { pathname } = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -64,8 +69,8 @@ export function MainLayout() {
   return (
     // Printing shows only the page: no header or sidebar, and the scrolling area grows to fit.
     <SidebarSlotContext value={sidebarSlot}>
-      <div className="flex h-full flex-col bg-[#090a0f] text-slate-100 print:h-auto">
-        <header className="sticky top-0 z-40 border-b border-white/8 bg-[#0c0d12]/85 backdrop-blur-xl print:hidden">
+      <div className="flex h-full flex-col bg-(--surface-base) text-slate-100 print:h-auto">
+        <header className="glass-panel sticky top-0 z-40 rounded-none border-x-0 border-t-0 print:hidden">
           <div className="flex h-14 items-center justify-between px-4 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
               <button
@@ -83,7 +88,8 @@ export function MainLayout() {
                 <span className="rounded-xl border border-violet-400/20 bg-violet-500/15 p-2 text-violet-300">
                   <GraduationCap aria-hidden className="size-5" />
                 </span>
-                {APP_NAME}
+                {/* A super admin's institute picker needs the room on a phone; the logo still links home. */}
+                <span className={clsx(isSuperAdmin && 'max-sm:sr-only')}>{APP_NAME}</span>
               </Link>
               {user?.institute && (
                 <span className="hidden truncate border-l border-white/10 pl-3 text-sm text-slate-400 sm:inline">
@@ -91,7 +97,10 @@ export function MainLayout() {
                 </span>
               )}
             </div>
-            <UserMenu />
+            <div className="flex items-center gap-3">
+              <InstituteSwitcher />
+              <UserMenu />
+            </div>
           </div>
         </header>
 
@@ -109,7 +118,7 @@ export function MainLayout() {
               // One width for the navigation and a page's own sidebar, so the page doesn't shift between them.
               // `visibility` transitions too, so the closed sidebar slides out first and then leaves the
               // tab order: off-screen links would otherwise still take keyboard focus.
-              'glass-panel fixed top-14 bottom-0 z-30 flex w-80 shrink-0 flex-col rounded-none border-x-0 border-y-0 border-r border-white/8 shadow-none transition-[translate,visibility]',
+              'glass-panel fixed top-14 bottom-0 z-30 flex w-72 shrink-0 flex-col rounded-none border-x-0 border-y-0 border-r border-white/8 shadow-none transition-[translate,visibility]',
               'lg:visible lg:static lg:translate-x-0 print:hidden',
               sidebarOpen ? 'translate-x-0' : 'invisible -translate-x-full',
             )}
@@ -139,9 +148,14 @@ export function MainLayout() {
           <main
             ref={mainRef}
             tabIndex={-1}
-            className="app-surface scrollbar-hidden relative flex min-w-0 flex-1 flex-col overflow-y-auto px-(--scroll-px) py-(--scroll-py) outline-none [--scroll-px:1rem] [--scroll-py:1.5rem] sm:[--scroll-px:1.5rem] print:block print:overflow-visible print:p-0"
+            className="app-surface scrollbar-hidden relative flex min-w-0 flex-1 flex-col overflow-y-auto px-(--scroll-px) py-(--scroll-py) outline-none [--scroll-px:1rem] [--scroll-py:0.75rem] sm:[--scroll-px:1.5rem] print:block print:overflow-visible print:p-0"
           >
-            <Outlet />
+            {/* Each page (and each institute picked in the top bar) starts afresh and settles into place:
+                a new institute's page shouldn't keep the old one's filters and choices. Keyed by the path
+                only, so a search or filter change in the URL doesn't replay it. */}
+            <div key={`${instituteId ?? 'all'}:${pathname}`} className="page-enter">
+              <Outlet />
+            </div>
           </main>
         </div>
       </div>

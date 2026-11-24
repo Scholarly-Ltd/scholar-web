@@ -1,17 +1,15 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type PaperSettingsValues, paperSettingsService } from '../services/paperSettings.service'
 import { paperSettingsKeys } from './paperSettingsKeys'
 
 /**
- * An institute's paper settings, or the caller's own institute's when no id is given.
+ * The paper settings of the caller's institute: their own, or the one a super admin picked in the top bar.
  */
-export function usePaperSettings(instituteId: number | undefined, enabled = true) {
+export function usePaperSettings(enabled = true) {
   return useQuery({
-    queryKey: paperSettingsKeys.detail(instituteId),
-    queryFn: () => paperSettingsService.get(instituteId),
+    queryKey: paperSettingsKeys.detail,
+    queryFn: paperSettingsService.get,
     enabled,
-    // Switching institutes keeps the last one's values on screen (greyed out) until the next arrive.
-    placeholderData: keepPreviousData,
   })
 }
 

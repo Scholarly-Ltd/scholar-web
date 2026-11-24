@@ -3,15 +3,17 @@ import type { ButtonHTMLAttributes } from 'react'
 import { Spinner } from './Spinner'
 import { BUTTON_SIZES, BUTTON_VARIANTS, type ButtonSize, type ButtonVariant } from './variants'
 
+/**
+ * Primary is the one solid, bright pill on a screen (the reference's selected tab); everything else
+ * is raised glass (.glass-control in index.css), which also draws hover, pressed, focus and disabled.
+ */
 const variants: Record<ButtonVariant, string> = {
   [BUTTON_VARIANTS.primary]:
-    'border-white/20 bg-gradient-to-br from-white/[0.16] via-white/[0.07] to-white/[0.025] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.16)] hover:from-white/[0.22] hover:via-white/[0.1] hover:to-white/[0.04] focus-visible:ring-white/20',
-  [BUTTON_VARIANTS.secondary]:
-    'border-gray-300/70 bg-gradient-to-br from-white/70 to-white/35 text-gray-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] hover:from-white/85 hover:to-white/50 focus-visible:ring-gray-200',
-  [BUTTON_VARIANTS.glass]: 'glass-accent',
-  [BUTTON_VARIANTS.danger]:
-    'border-red-300/40 bg-gradient-to-br from-red-400/15 to-red-500/5 text-red-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] hover:from-red-400/25 hover:to-red-500/10 focus-visible:ring-red-200',
-  [BUTTON_VARIANTS.ghost]: 'border-transparent text-current hover:bg-white/10 focus-visible:ring-gray-400/20',
+    'border border-white bg-white text-neutral-950 shadow-[inset_0_-1px_0_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.35)] hover:bg-slate-100 active:bg-slate-200 focus-visible:ring-4 focus-visible:ring-white/25 disabled:opacity-60',
+  [BUTTON_VARIANTS.secondary]: 'glass-control',
+  [BUTTON_VARIANTS.glass]: 'glass-control',
+  [BUTTON_VARIANTS.danger]: 'glass-control text-red-300 hover:text-red-200 [--_tint:rgb(60_22_26/0.88)] hover:[--_tint:rgb(80_26_30/0.9)]',
+  [BUTTON_VARIANTS.ghost]: 'border border-transparent text-current hover:bg-white/8 focus-visible:ring-4 focus-visible:ring-white/15',
 }
 
 const sizes: Record<ButtonSize, string> = {
@@ -45,8 +47,8 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       className={clsx(
-        'inline-flex items-center justify-center gap-2 rounded-full border text-sm font-medium backdrop-blur-xl transition-colors',
-        'focus-visible:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60',
+        'inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors',
+        'focus-visible:outline-none disabled:cursor-not-allowed',
         variants[variant],
         sizes[size],
         className,

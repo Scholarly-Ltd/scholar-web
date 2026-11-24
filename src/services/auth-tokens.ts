@@ -1,4 +1,5 @@
 import type { components } from '@/@types/api'
+import { clearInstituteScope } from './institute-scope'
 
 export type AuthResponse = components['schemas']['AuthResponse']
 
@@ -47,6 +48,8 @@ export function storeTokens(auth: AuthResponse): void {
 export function clearTokens(): void {
   accessToken = null
   writeSessionFlag(false)
+  // The next person to sign in here shouldn't inherit a super admin's chosen institute.
+  clearInstituteScope()
 }
 
 function writeSessionFlag(signedIn: boolean): void {

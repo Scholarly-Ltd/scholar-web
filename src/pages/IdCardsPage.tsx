@@ -8,37 +8,35 @@ import { PageSpinner } from '@/components/ui/Spinner'
 import { BUTTON_VARIANTS } from '@/components/ui/variants'
 import { FIELD_HINTS, FIELD_LABELS, FILTER_LABELS, NO_MATCH_MESSAGES, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { type IdCardRequest, IdCardView, useIdCards, useIdCardSections, useIdCardStudents } from '@/features/id-cards'
-import { InstituteCombobox, toOptions, useClassOptions } from '@/features/lookups'
+import { toOptions, useClassOptions } from '@/features/lookups'
 import { usePermissions } from '@/hooks/usePermissions'
 import { PageHeader } from '@/layouts/components/PageHeader'
 
 // Each choice narrows the next, so changing one clears the ones after it.
-const FILTER_ORDER = ['instituteId', 'classId', 'section', 'studentId'] as const
+const FILTER_ORDER = ['classId', 'section', 'studentId'] as const
 
 type Filter = (typeof FILTER_ORDER)[number]
 
 type FilterValues = Record<Filter, string>
 
-const NO_FILTERS: FilterValues = { instituteId: '', classId: '', section: '', studentId: '' }
+const NO_FILTERS: FilterValues = { classId: '', section: '', studentId: '' }
 
 export function IdCardsPage() {
-  const { isSuperAdmin } = usePermissions()
+  const { seesAllInstitutes } = usePermissions()
 
   const [values, setValues] = useState<FilterValues>(NO_FILTERS)
   // What Generate last asked for; the cards stay put while the filters change until it's pressed again.
   const [request, setRequest] = useState<IdCardRequest | null>(null)
 
-  const instituteId = Number(values.instituteId) || undefined
   const classId = Number(values.classId) || undefined
   const section = values.section || undefined
   const studentId = Number(values.studentId) || undefined
-  // A super admin's lists belong to the institute they pick; everyone else's to their own.
-  const scopeId = isSuperAdmin ? instituteId : undefined
-  const instituteChosen = !isSuperAdmin || instituteId !== undefined
+  // Everything here belongs to one institute: the caller's own, or the one a super admin picked in the top bar.
+  const instituteChosen = !seesAllInstitutes
 
-  const classes = useClassOptions(scopeId, instituteChosen)
-  const sections = useIdCardSections(classId, scopeId)
-  const students = useIdCardStudents(classId, section, scopeId)
+  const classes = useClassOptions(undefined, instituteChosen)
+  const sections = useIdCardSections(classId)
+  const students = useIdCardStudents(classId, section)
   const cards = useIdCards(request)
 
   const classOptions = useMemo(() => toOptions(classes.data), [classes.data])
@@ -58,7 +56,7 @@ export function IdCardsPage() {
 
   const generate = () => {
     if (classId !== undefined) {
-      setRequest({ instituteId: scopeId, classId, section, studentId })
+      setRequest({ classId, section, studentId })
     }
   }
 
@@ -104,18 +102,8 @@ export function IdCardsPage() {
         <PageHeader title={PAGE_TITLES.idCards} description="Generate and print student ID cards." />
 
         <div className="glass-panel mb-6 rounded-2xl p-5">
-          {/* The dropdowns and Generate share one row: five columns with the institute, four without. */}
-          <div className={isSuperAdmin ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-5' : 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4'}>
-            {isSuperAdmin && (
-              <FormField label={FIELD_LABELS.institute} htmlFor="id-card-institute" required>
-                <InstituteCombobox
-                  id="id-card-institute"
-                  value={values.instituteId}
-                  onValueChange={(value) => choose('instituteId', value)}
-                />
-              </FormField>
-            )}
-
+          {/* The dropdowns and Generate share one row. */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <FormField label={FIELD_LABELS.class} htmlFor="id-card-class" required>
               <Combobox
                 id="id-card-class"
@@ -124,7 +112,7 @@ export function IdCardsPage() {
                 onValueChange={(value) => choose('classId', value)}
                 disabled={!instituteChosen}
                 loading={instituteChosen && classes.isPending}
-                placeholder={instituteChosen ? SEARCH_PLACEHOLDERS.class : FIELD_HINTS.selectInstituteFirst}
+                placeholder={instituteChosen ? SEARCH_PLACEHOLDERS.class : FIELD_HINTS.selectInstituteInTopBar}
                 emptyMessage={NO_MATCH_MESSAGES.classes}
               />
             </FormField>

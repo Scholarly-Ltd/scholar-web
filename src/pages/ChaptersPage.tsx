@@ -37,10 +37,10 @@ export function ChaptersPage() {
       <div role="status" aria-label="Loading chapters" className="glass-panel divide-y divide-gray-100 rounded-2xl">
         {Array.from({ length: SKELETON_ROWS }, (_, index) => (
           <div key={index} className="flex items-center gap-3 px-5 py-4">
-            <div className="size-9 animate-pulse rounded-lg bg-gray-100" />
+            <div className="size-9 skeleton rounded-lg bg-gray-100" />
             <div className="flex-1 space-y-2">
-              <div className="h-4 w-1/3 animate-pulse rounded bg-gray-100" />
-              <div className="h-3 w-16 animate-pulse rounded bg-gray-100" />
+              <div className="h-4 w-1/3 skeleton rounded bg-gray-100" />
+              <div className="h-3 w-16 skeleton rounded bg-gray-100" />
             </div>
           </div>
         ))}

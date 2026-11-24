@@ -29,7 +29,7 @@ export function FormSection({ title, children, appearance = FORM_SECTION_APPEARA
         appearance === FORM_SECTION_APPEARANCES.glass
           ? 'glass-panel rounded-2xl p-5'
           : isCard
-            ? 'rounded-xl border border-gray-200 bg-white p-5'
+            ? 'glass-panel rounded-2xl p-5'
             : 'border-t border-gray-200 pt-5 first:border-t-0 first:pt-0',
       )}
     >

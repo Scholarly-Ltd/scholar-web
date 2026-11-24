@@ -31,7 +31,8 @@ const SCROLLING_BODY = 'relative min-h-0 flex-1 overflow-y-auto px-6 py-6'
 
 const sizes: Record<DialogSize, { dialog: string; body: string }> = {
   [DIALOG_SIZES.md]: { dialog: 'max-w-lg', body: 'px-5 py-4' },
-  [DIALOG_SIZES.lg]: { dialog: clsx(FIXED_HEIGHT, 'h-[80dvh] max-w-2xl'), body: SCROLLING_BODY },
+  // The window's height less a 1.5rem margin above and below, so a form gets as much room as it can.
+  [DIALOG_SIZES.lg]: { dialog: clsx(FIXED_HEIGHT, 'h-[calc(100dvh-3rem)] max-w-2xl'), body: SCROLLING_BODY },
   // 90% of the window; on a phone, the full width less the margin, like the others.
   [DIALOG_SIZES.xl]: { dialog: clsx(FIXED_HEIGHT, 'h-[90dvh] sm:max-w-[90vw]'), body: SCROLLING_BODY },
 }
@@ -68,7 +69,7 @@ export function Dialog({ open, title, onClose, children, footer, size = DIALOG_S
       }}
       aria-labelledby={titleId}
       className={clsx(
-        'glass-panel m-auto w-[calc(100%-2rem)] rounded-2xl p-0 backdrop:bg-black/55 backdrop:backdrop-blur-sm',
+        'glass-panel glass-elevated dialog-motion m-auto w-[calc(100%-2rem)] rounded-3xl p-0 backdrop:bg-black/55 backdrop:backdrop-blur-sm',
         sizes[size].dialog,
       )}
     >
