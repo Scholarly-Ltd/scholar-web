@@ -9,9 +9,8 @@ import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
 import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
 import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels } from '@/constants/labels'
-import { isSuperAdmin } from '@/features/auth'
 import { InstituteCombobox } from '@/features/lookups'
-import { useAuth } from '@/hooks/useAuth'
+import { usePermissions } from '@/hooks/usePermissions'
 import { applyFieldErrors } from '@/services/api-error'
 import { instituteIdField, requiredText } from '@/utils/validation'
 import { useSaveSubject, useSubject } from '../hooks/useSubjectMutations'
@@ -60,8 +59,8 @@ export function SubjectFormDialog({ subjectId, onClose }: SubjectFormDialogProps
 }
 
 function SubjectFormFields({ subjectId, defaults, onClose }: { subjectId?: number; defaults: SubjectForm; onClose: () => void }) {
-  const { user } = useAuth()
-  const choosesInstitute = isSuperAdmin(user)
+  const { seesAllInstitutes } = usePermissions()
+  const choosesInstitute = seesAllInstitutes
   const isEditing = subjectId !== undefined
   const labels = formDialogLabels(ENTITIES.subject, isEditing)
 

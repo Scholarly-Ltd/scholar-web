@@ -95,11 +95,11 @@ export function TeacherFormDialog({ teacherId, onClose }: TeacherFormDialogProps
 }
 
 function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogProps & { teacher: TeacherDto | undefined }) {
-  const { isSuperAdmin } = usePermissions()
+  const { seesAllInstitutes } = usePermissions()
   const isEditing = teacherId !== undefined
   const labels = formDialogLabels(ENTITIES.teacher, isEditing)
   // A teacher stays in their institute, so it's chosen only when adding one.
-  const choosesInstitute = isSuperAdmin && !isEditing
+  const choosesInstitute = seesAllInstitutes && !isEditing
 
   const saveTeacher = useSaveTeacher()
 
@@ -184,7 +184,7 @@ function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogPro
       }
     >
       <form id="teacher-form" onSubmit={onSubmit} noValidate className="space-y-4">
-        {isEditing && isSuperAdmin && teacher?.instituteName && (
+        {isEditing && seesAllInstitutes && teacher?.instituteName && (
           <p className="text-sm text-gray-600">
             Institute: <span className="font-medium text-gray-900">{teacher.instituteName}</span>
           </p>

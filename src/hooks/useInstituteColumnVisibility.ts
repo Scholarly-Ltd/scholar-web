@@ -6,9 +6,9 @@ const SHOW_INSTITUTE: ColumnVisibilityState = {}
 const HIDE_INSTITUTE: ColumnVisibilityState = { instituteName: false }
 
 /**
- * Column visibility for a list with an `instituteName` column: only super admins, who see
- * every institute's records, need to know whose each row is.
+ * Column visibility for a list with an `instituteName` column: only a super admin seeing every
+ * institute's records needs to know whose each row is.
  */
 export function useInstituteColumnVisibility(): ColumnVisibilityState {
-  return usePermissions().isSuperAdmin ? SHOW_INSTITUTE : HIDE_INSTITUTE
+  return usePermissions().seesAllInstitutes ? SHOW_INSTITUTE : HIDE_INSTITUTE
 }

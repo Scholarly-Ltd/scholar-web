@@ -19,9 +19,8 @@ import {
   NO_MATCH_MESSAGES,
   SEARCH_PLACEHOLDERS,
 } from '@/constants/labels'
-import { isSuperAdmin } from '@/features/auth'
 import { InstituteCombobox, toOptions, useClassOptions, useSectionOptions, useSubjectOptions } from '@/features/lookups'
-import { useAuth } from '@/hooks/useAuth'
+import { usePermissions } from '@/hooks/usePermissions'
 import { applyFieldErrors } from '@/services/api-error'
 import { instituteIdField, optionalText, requiredText } from '@/utils/validation'
 import { useSaveSubjectGroup, useSubjectGroup } from '../hooks/useSubjectGroupMutations'
@@ -77,8 +76,8 @@ export function SubjectGroupFormDialog({ groupId, onClose }: SubjectGroupFormDia
 }
 
 function SubjectGroupFormFields({ groupId, defaults, onClose }: { groupId?: number; defaults: SubjectGroupForm; onClose: () => void }) {
-  const { user } = useAuth()
-  const choosesInstitute = isSuperAdmin(user)
+  const { seesAllInstitutes } = usePermissions()
+  const choosesInstitute = seesAllInstitutes
   const isEditing = groupId !== undefined
   const labels = formDialogLabels(ENTITIES.subjectGroup, isEditing)
 

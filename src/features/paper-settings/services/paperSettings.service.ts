@@ -51,8 +51,8 @@ const toOptions = (options: components['schemas']['PaperSettingsOptions']): Pape
 })
 
 export const paperSettingsService = {
-  // An institute's settings; without an id, the caller's own institute's.
-  get: (instituteId?: number) => unwrap(api.GET('/api/v1/institutes/paper-settings', { params: { query: { instituteId } } })),
+  // The caller's institute's settings (a super admin's: the one picked in the top bar).
+  get: () => unwrap(api.GET('/api/v1/institutes/paper-settings')),
 
   // The choices for the header layout and font dropdowns.
   options: () => unwrap(api.GET('/api/v1/institutes/paper-settings/options')).then(toOptions),

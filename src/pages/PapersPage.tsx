@@ -11,7 +11,7 @@ import { usePermissions } from '@/hooks/usePermissions'
 import { PageHeader } from '@/layouts/components/PageHeader'
 
 export function PapersPage() {
-  const { isSuperAdmin } = usePermissions()
+  const { seesAllInstitutes } = usePermissions()
 
   // Only the search is used: it stays in the URL. Papers load as the list is scrolled, not by page.
   const { search, onSearchChange, isFiltered } = useDataTableState()
@@ -47,7 +47,7 @@ export function PapersPage() {
         // Once some papers are showing, a failed batch is reported below them instead.
         error={papers.data ? null : papers.error}
         getKey={(paper) => paper.id!}
-        renderItem={(paper) => <PaperCard paper={paper} onDelete={() => confirmDelete(paper)} showInstitute={isSuperAdmin} />}
+        renderItem={(paper) => <PaperCard paper={paper} onDelete={() => confirmDelete(paper)} showInstitute={seesAllInstitutes} />}
         skeleton={<PaperCardSkeleton />}
         skeletonCount={6}
         // A paper card holds more than a board's, so it gets fewer, wider columns.

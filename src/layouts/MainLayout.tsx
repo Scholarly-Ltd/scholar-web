@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { A11Y_LABELS, APP_NAME } from '@/constants/labels'
 import { useAuth } from '@/hooks/useAuth'
+import { useInstituteScope } from '@/hooks/useInstituteScope'
+import { usePermissions } from '@/hooks/usePermissions'
+import { InstituteSwitcher } from './components/InstituteSwitcher'
 import { Sidebar } from './components/Sidebar'
 import { SidebarUserCard } from './components/SidebarUserCard'
 import { UserMenu } from './components/UserMenu'
@@ -16,6 +19,8 @@ import { ROUTES } from '@/routes/paths'
  */
 export function MainLayout() {
   const { user } = useAuth()
+  const { instituteId } = useInstituteScope()
+  const { isSuperAdmin } = usePermissions()
   const { pathname } = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -83,7 +88,8 @@ export function MainLayout() {
                 <span className="rounded-xl border border-violet-400/20 bg-violet-500/15 p-2 text-violet-300">
                   <GraduationCap aria-hidden className="size-5" />
                 </span>
-                {APP_NAME}
+                {/* A super admin's institute picker needs the room on a phone; the logo still links home. */}
+                <span className={clsx(isSuperAdmin && 'max-sm:sr-only')}>{APP_NAME}</span>
               </Link>
               {user?.institute && (
                 <span className="hidden truncate border-l border-white/10 pl-3 text-sm text-slate-400 sm:inline">
@@ -91,7 +97,10 @@ export function MainLayout() {
                 </span>
               )}
             </div>
-            <UserMenu />
+            <div className="flex items-center gap-3">
+              <InstituteSwitcher />
+              <UserMenu />
+            </div>
           </div>
         </header>
 
@@ -141,7 +150,8 @@ export function MainLayout() {
             tabIndex={-1}
             className="app-surface scrollbar-hidden relative flex min-w-0 flex-1 flex-col overflow-y-auto px-(--scroll-px) py-(--scroll-py) outline-none [--scroll-px:1rem] [--scroll-py:1.5rem] sm:[--scroll-px:1.5rem] print:block print:overflow-visible print:p-0"
           >
-            <Outlet />
+            {/* A new institute in the top bar starts the page afresh: its filters and choices were the old one's. */}
+            <Outlet key={instituteId ?? 'all'} />
           </main>
         </div>
       </div>

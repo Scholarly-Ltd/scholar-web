@@ -118,6 +118,7 @@ export const STATUS_LABELS = {
 } as const
 
 export const FILTER_LABELS = {
+  allInstitutes: 'All institutes',
   allSections: 'All sections',
   allStatuses: 'All statuses',
   byStatus: 'Filter by status',
@@ -146,6 +147,7 @@ export const FIELD_HINTS = {
   classHasNoSections: 'This class has no sections.',
   selectClassFirst: 'Select a class first',
   selectInstituteFirst: 'Select an institute first',
+  selectInstituteInTopBar: 'Select an institute in the top bar',
 } as const
 
 export const EMPTY_STATE_TEXT = {
@@ -159,6 +161,7 @@ export const EMPTY_STATE_TEXT = {
 export const A11Y_LABELS = {
   clearSelection: 'Clear selection',
   firstPage: 'First page',
+  instituteScope: 'Institute to work in',
   lastPage: 'Last page',
   mainNavigation: 'Main',
   nextPage: 'Next page',

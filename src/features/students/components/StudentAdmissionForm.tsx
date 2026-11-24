@@ -12,9 +12,8 @@ import { StickyActionBar } from '@/components/ui/StickyActionBar'
 import { toast } from '@/components/ui/toast'
 import { FORM_SECTION_APPEARANCES } from '@/components/ui/variants'
 import { ACTION_LABELS, FIELD_HINTS, FIELD_LABELS, NO_MATCH_MESSAGES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
-import { isSuperAdmin } from '@/features/auth'
 import { InstituteCombobox, toOptions, useClassOptions, useSectionOptions } from '@/features/lookups'
-import { useAuth } from '@/hooks/useAuth'
+import { usePermissions } from '@/hooks/usePermissions'
 import { applyFieldErrors } from '@/services/api-error'
 import { toApiDateTime, todayInputValue } from '@/utils/dates'
 import { checkFile, FILE_RULES } from '@/utils/files'
@@ -175,8 +174,8 @@ interface StudentAdmissionFormProps {
  * The full admission form (PUT /api/v1/students, multipart with up to four photos).
  */
 export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionFormProps) {
-  const { user } = useAuth()
-  const choosesInstitute = isSuperAdmin(user)
+  const { seesAllInstitutes } = usePermissions()
+  const choosesInstitute = seesAllInstitutes
 
   const saveStudent = useSaveStudent()
   const admissionDefaults = useAdmissionDefaults()

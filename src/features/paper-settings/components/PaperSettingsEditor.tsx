@@ -1,9 +1,5 @@
-import { clsx } from 'clsx'
-import { useId, useState } from 'react'
-import { FormField } from '@/components/ui/FormField'
 import { PageSpinner } from '@/components/ui/Spinner'
-import { FIELD_LABELS } from '@/constants/labels'
-import { InstituteCombobox } from '@/features/lookups'
+import { FIELD_HINTS } from '@/constants/labels'
 import { usePermissions } from '@/hooks/usePermissions'
 import { usePaperSettings, usePaperSettingsOptions } from '../hooks/usePaperSettings'
 import { PAPER_SETTINGS_VARIANTS, type PaperSettingsVariant } from '../constants'
@@ -11,23 +7,18 @@ import { PaperSettingsForm } from './PaperSettingsForm'
 
 /**
  * An institute's paper settings, loaded and editable: the caller's own institute, or for a super
- * admin the one they pick above the form. Fits a page or a sidebar (see FormSection); `variant`
+ * admin the one picked in the top bar. Fits a page or a sidebar (see FormSection); `variant`
  * decides what the form offers.
  */
 export function PaperSettingsEditor({ variant = PAPER_SETTINGS_VARIANTS.page }: { variant?: PaperSettingsVariant }) {
-  const { isSuperAdmin } = usePermissions()
-  const instituteFieldId = useId()
-  const [instituteValue, setInstituteValue] = useState('')
-  const instituteId = Number(instituteValue) || undefined
-  const instituteChosen = !isSuperAdmin || instituteId !== undefined
+  const { seesAllInstitutes } = usePermissions()
+  // Settings belong to one institute, so a super admin seeing all of them has none to edit yet.
+  const instituteChosen = !seesAllInstitutes
 
-  const settings = usePaperSettings(isSuperAdmin ? instituteId : undefined, instituteChosen)
+  const settings = usePaperSettings(instituteChosen)
   const options = usePaperSettingsOptions()
 
   const failed = [settings, options].find((query) => query.error)
-
-  // The form is always shown: with the defaults, greyed out, until an institute's settings arrive.
-  const isLoadingSettings = instituteChosen && (settings.isPending || settings.isPlaceholderData)
 
   let content
 
@@ -52,22 +43,18 @@ export function PaperSettingsEditor({ variant = PAPER_SETTINGS_VARIANTS.page }: 
 
   return (
     <>
-      {isSuperAdmin && (
-        <div
-          className={clsx(
-            'mb-6 flex flex-wrap items-end gap-x-4 gap-y-2',
-            variant === PAPER_SETTINGS_VARIANTS.page && 'glass-panel rounded-2xl p-5',
-          )}
+      {/* The form is always shown: with the defaults, greyed out, until an institute's settings arrive. */}
+      {!instituteChosen && (
+        <p
+          role="status"
+          className={
+            variant === PAPER_SETTINGS_VARIANTS.page
+              ? 'glass-panel mb-6 rounded-2xl p-5 text-sm text-gray-500'
+              : 'mb-4 text-sm text-gray-500'
+          }
         >
-          <div className="w-full max-w-md">
-            <FormField label={FIELD_LABELS.institute} htmlFor={instituteFieldId}>
-              <InstituteCombobox id={instituteFieldId} value={instituteValue} onValueChange={setInstituteValue} />
-            </FormField>
-          </div>
-          <p role="status" className="pb-2.5 text-sm text-gray-500">
-            {isLoadingSettings && 'Loading its settings…'}
-          </p>
-        </div>
+          {FIELD_HINTS.selectInstituteInTopBar} to edit its paper settings.
+        </p>
       )}
 
       {content}

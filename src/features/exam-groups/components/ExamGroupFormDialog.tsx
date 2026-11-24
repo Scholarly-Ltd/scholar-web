@@ -10,9 +10,8 @@ import { LoadingDialog } from '@/components/ui/LoadingDialog'
 import { toast } from '@/components/ui/toast'
 import { BUTTON_VARIANTS, DIALOG_SIZES } from '@/components/ui/variants'
 import { ACTION_LABELS, ENTITIES, FIELD_LABELS, formDialogLabels } from '@/constants/labels'
-import { isSuperAdmin } from '@/features/auth'
 import { InstituteCombobox } from '@/features/lookups'
-import { useAuth } from '@/hooks/useAuth'
+import { usePermissions } from '@/hooks/usePermissions'
 import { applyFieldErrors } from '@/services/api-error'
 import { toApiDateTime, toDateInputValue } from '@/utils/dates'
 import { instituteIdField, optionalText, requiredText } from '@/utils/validation'
@@ -73,8 +72,8 @@ interface ExamGroupFormFieldsProps {
 }
 
 function ExamGroupFormFields({ groupId, termType, defaults, onClose }: ExamGroupFormFieldsProps) {
-  const { user } = useAuth()
-  const choosesInstitute = isSuperAdmin(user)
+  const { seesAllInstitutes } = usePermissions()
+  const choosesInstitute = seesAllInstitutes
   const isEditing = groupId !== undefined
   const labels = formDialogLabels(ENTITIES.examGroup, isEditing)
 
