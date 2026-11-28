@@ -61,7 +61,7 @@ export function CardGrid<TItem>({
   }
 
   if (!items?.length) {
-    return <div className="glass-panel rounded-2xl">{emptyState}</div>
+    return <div className="rounded-xl border-2 border-dashed border-gray-200 bg-white">{emptyState}</div>
   }
 
   return (

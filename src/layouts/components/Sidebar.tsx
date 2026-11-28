@@ -27,8 +27,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   className={({ isActive }) =>
                     clsx(
-                      'flex items-center gap-3 rounded-full border border-transparent px-3 py-2.5 text-sm font-medium transition-colors',
-                      isActive ? 'glass-control' : 'text-slate-400 hover:bg-white/5 hover:text-slate-100',
+                      'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                      isActive ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900',
                     )
                   }
                 >

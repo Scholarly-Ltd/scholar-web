@@ -69,8 +69,8 @@ export function MainLayout() {
   return (
     // Printing shows only the page: no header or sidebar, and the scrolling area grows to fit.
     <SidebarSlotContext value={sidebarSlot}>
-      <div className="flex h-full flex-col bg-(--surface-base) text-slate-100 print:h-auto">
-        <header className="glass-panel sticky top-0 z-40 rounded-none border-x-0 border-t-0 print:hidden">
+      <div className="flex h-full flex-col print:h-auto">
+        <header className="sticky top-0 z-40 border-b border-gray-200 bg-white print:hidden">
           <div className="flex h-14 items-center justify-between px-4 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
               <button
@@ -79,22 +79,18 @@ export function MainLayout() {
                 onClick={() => setSidebarOpen((open) => !open)}
                 aria-expanded={sidebarOpen}
                 aria-controls="app-sidebar"
-                className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-white/8 hover:text-white lg:hidden"
+                className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 lg:hidden"
               >
                 {sidebarOpen ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
                 <span className="sr-only">{A11Y_LABELS.toggleSidebar}</span>
               </button>
-              <Link to={ROUTES.home} className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-white">
-                <span className="rounded-xl border border-violet-400/20 bg-violet-500/15 p-2 text-violet-300">
-                  <GraduationCap aria-hidden className="size-5" />
-                </span>
+              <Link to={ROUTES.home} className="flex items-center gap-2 text-lg font-semibold text-brand-700">
+                <GraduationCap aria-hidden className="size-6 shrink-0" />
                 {/* A super admin's institute picker needs the room on a phone; the logo still links home. */}
                 <span className={clsx(isSuperAdmin && 'max-sm:sr-only')}>{APP_NAME}</span>
               </Link>
               {user?.institute && (
-                <span className="hidden truncate border-l border-white/10 pl-3 text-sm text-slate-400 sm:inline">
-                  {user.institute.name}
-                </span>
+                <span className="hidden truncate border-l border-gray-200 pl-3 text-sm text-gray-500 sm:inline">{user.institute.name}</span>
               )}
             </div>
             <div className="flex items-center gap-3">
@@ -106,11 +102,7 @@ export function MainLayout() {
 
         <div className="flex min-h-0 flex-1 print:block">
           {sidebarOpen && (
-            <div
-              aria-hidden
-              className="fixed inset-0 top-14 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
-              onClick={() => setSidebarOpen(false)}
-            />
+            <div aria-hidden className="fixed inset-0 top-14 z-30 bg-gray-900/30 lg:hidden" onClick={() => setSidebarOpen(false)} />
           )}
           <aside
             id="app-sidebar"
@@ -118,7 +110,7 @@ export function MainLayout() {
               // One width for the navigation and a page's own sidebar, so the page doesn't shift between them.
               // `visibility` transitions too, so the closed sidebar slides out first and then leaves the
               // tab order: off-screen links would otherwise still take keyboard focus.
-              'glass-panel fixed top-14 bottom-0 z-30 flex w-72 shrink-0 flex-col rounded-none border-x-0 border-y-0 border-r border-white/8 shadow-none transition-[translate,visibility]',
+              'fixed top-14 bottom-0 z-30 flex w-72 shrink-0 flex-col border-r border-gray-200 bg-white transition-[translate,visibility]',
               'lg:visible lg:static lg:translate-x-0 print:hidden',
               sidebarOpen ? 'translate-x-0' : 'invisible -translate-x-full',
             )}
@@ -138,7 +130,7 @@ export function MainLayout() {
             <div
               ref={setSlotTarget}
               className={clsx(
-                'scrollbar-hidden relative min-h-0 flex-1 overflow-y-auto px-(--scroll-px) py-(--scroll-py) text-gray-900 [--scroll-px:1rem] [--scroll-py:1rem]',
+                'scrollbar-hidden relative min-h-0 flex-1 overflow-y-auto bg-gray-50 px-(--scroll-px) py-(--scroll-py) [--scroll-px:1rem] [--scroll-py:1rem]',
                 !pageOwnsSidebar && 'hidden',
               )}
             />
@@ -148,7 +140,7 @@ export function MainLayout() {
           <main
             ref={mainRef}
             tabIndex={-1}
-            className="app-surface scrollbar-hidden relative flex min-w-0 flex-1 flex-col overflow-y-auto px-(--scroll-px) py-(--scroll-py) outline-none [--scroll-px:1rem] [--scroll-py:0.75rem] sm:[--scroll-px:1.5rem] print:block print:overflow-visible print:p-0"
+            className="scrollbar-hidden relative flex min-w-0 flex-1 flex-col overflow-y-auto px-(--scroll-px) py-(--scroll-py) outline-none [--scroll-px:1rem] [--scroll-py:0.75rem] sm:[--scroll-px:1.5rem] print:block print:overflow-visible print:p-0"
           >
             {/* Each page (and each institute picked in the top bar) starts afresh and settles into place:
                 a new institute's page shouldn't keep the old one's filters and choices. Keyed by the path

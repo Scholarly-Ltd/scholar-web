@@ -21,7 +21,7 @@ export function Accordion({ children, className, ...props }: AccordionProps) {
     // shrink-0: in a flex column (the page's <main>), overflow-hidden would otherwise let the list
     // shrink to the screen's height and clip its items instead of making the page scroll.
     <Base.Root
-      className={clsx('@container glass-panel shrink-0 divide-y divide-gray-100 overflow-hidden rounded-2xl', className)}
+      className={clsx('@container shrink-0 divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white', className)}
       {...props}
     >
       {children}

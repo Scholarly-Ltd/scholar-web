@@ -1,8 +1,9 @@
+import { clsx } from 'clsx'
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
 import { useId } from 'react'
 import { A11Y_LABELS, PAGINATION_TEXT } from '@/constants/labels'
 import { Button } from './Button'
-import { BUTTON_SIZES } from './variants'
+import { BUTTON_SIZES, BUTTON_VARIANTS } from './variants'
 
 interface PaginationProps {
   page: number
@@ -58,7 +59,7 @@ export function Pagination({
               value={pageSize}
               disabled={disabled}
               onChange={(event) => onPageSizeChange(Number(event.target.value))}
-              className="glass-field rounded-full py-1 pr-7 pl-3 text-sm"
+              className="rounded-lg border border-gray-300 bg-white py-1 pr-7 pl-2 text-sm text-gray-900 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none"
             >
               {pageSizeOptions.map((option) => (
                 <option key={option} value={option}>
@@ -71,10 +72,17 @@ export function Pagination({
       </div>
 
       <div className="flex items-center gap-2">
-        <Button size={BUTTON_SIZES.iconLg} aria-label={A11Y_LABELS.firstPage} disabled={!canGoBack} onClick={() => onPageChange(1)}>
+        <Button
+          variant={BUTTON_VARIANTS.ghost}
+          size={BUTTON_SIZES.iconLg}
+          aria-label={A11Y_LABELS.firstPage}
+          disabled={!canGoBack}
+          onClick={() => onPageChange(1)}
+        >
           <ChevronsLeft aria-hidden className="size-4" />
         </Button>
         <Button
+          variant={BUTTON_VARIANTS.ghost}
           size={BUTTON_SIZES.iconLg}
           aria-label={A11Y_LABELS.previousPage}
           disabled={!canGoBack}
@@ -92,11 +100,13 @@ export function Pagination({
             ) : (
               <li key={item}>
                 <Button
+                  variant={BUTTON_VARIANTS.ghost}
                   size={BUTTON_SIZES.iconLg}
                   disabled={disabled}
                   aria-label={`Page ${item}`}
                   aria-current={item === page ? 'page' : undefined}
                   onClick={() => onPageChange(item)}
+                  className={clsx(item === page && 'bg-brand-600 text-white hover:bg-brand-700')}
                 >
                   {item}
                 </Button>
@@ -109,6 +119,7 @@ export function Pagination({
         </span>
 
         <Button
+          variant={BUTTON_VARIANTS.ghost}
           size={BUTTON_SIZES.iconLg}
           aria-label={A11Y_LABELS.nextPage}
           disabled={!canGoForward}
@@ -117,6 +128,7 @@ export function Pagination({
           <ChevronRight aria-hidden className="size-4" />
         </Button>
         <Button
+          variant={BUTTON_VARIANTS.ghost}
           size={BUTTON_SIZES.iconLg}
           aria-label={A11Y_LABELS.lastPage}
           disabled={!canGoForward}

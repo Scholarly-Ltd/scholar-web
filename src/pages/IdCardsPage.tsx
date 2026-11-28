@@ -70,7 +70,7 @@ export function IdCardsPage() {
       results = null
     } else if (cards.data.length === 0) {
       results = (
-        <div className="glass-panel rounded-2xl">
+        <div className="rounded-xl border-2 border-dashed border-gray-200 bg-white">
           <EmptyState icon={IdCardIcon} title="No students found" description="No active students match these filters." />
         </div>
       )
@@ -78,7 +78,7 @@ export function IdCardsPage() {
       results = (
         <section aria-label="Generated ID cards">
           <div className="mb-4 flex items-center justify-between gap-3 print:hidden">
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-gray-600">
               {cards.data.length} {cards.data.length === 1 ? 'card' : 'cards'}
             </p>
             <Button variant={BUTTON_VARIANTS.secondary} onClick={() => window.print()}>
@@ -86,7 +86,7 @@ export function IdCardsPage() {
               Print
             </Button>
           </div>
-          <div className="glass-panel flex flex-wrap justify-center gap-6 rounded-2xl p-6 print:block print:space-y-4 print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none print:[background-image:none]">
+          <div className="flex flex-wrap justify-center gap-6 rounded-xl bg-gray-100 p-6 print:block print:space-y-4 print:bg-white print:p-0">
             {cards.data.map((card) => (
               <IdCardView key={card.studentId} card={card} />
             ))}
@@ -101,7 +101,7 @@ export function IdCardsPage() {
       <div className="print:hidden">
         <PageHeader title={PAGE_TITLES.idCards} description="Generate and print student ID cards." />
 
-        <div className="glass-panel mb-6 rounded-2xl p-5">
+        <div className="mb-6 rounded-xl border border-gray-200 bg-white p-5">
           {/* The dropdowns and Generate share one row. */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <FormField label={FIELD_LABELS.class} htmlFor="id-card-class" required>

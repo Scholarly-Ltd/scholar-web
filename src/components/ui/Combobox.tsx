@@ -164,7 +164,7 @@ export function MultiCombobox({
                 placeholder={selected.length > 0 ? undefined : loading ? PROGRESS_MESSAGES.loading : placeholder}
                 onBlur={onBlur}
                 aria-invalid={invalid || undefined}
-                className="min-w-16 flex-1 border-0 bg-transparent p-0 py-1 text-sm text-slate-100 outline-none placeholder:text-slate-400 disabled:cursor-not-allowed any-pointer-coarse:text-base"
+                className="min-w-16 flex-1 border-0 bg-transparent p-0 py-1 text-sm text-gray-900 outline-none placeholder:text-gray-400 disabled:cursor-not-allowed any-pointer-coarse:text-base"
               />
             </Base.Chips>
           )}
@@ -213,7 +213,7 @@ function ComboboxPopup({
         <Base.Popup
           className={clsx(
             'w-[max(var(--anchor-width),12rem)] max-w-[var(--available-width)] origin-[var(--transform-origin)]',
-            'glass-panel glass-elevated rounded-2xl text-sm',
+            'rounded-lg border border-gray-200 bg-white text-sm shadow-lg',
             'transition-[scale,opacity] duration-200 ease-snappy data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-exit',
             'data-starting-style:scale-95 data-starting-style:opacity-0',
           )}

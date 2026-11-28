@@ -3,7 +3,7 @@ import { X } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { ACTION_LABELS } from '@/constants/labels'
 import { Button } from './Button'
-import { BUTTON_SIZES, DIALOG_SIZES, type DialogSize } from './variants'
+import { BUTTON_SIZES, BUTTON_VARIANTS, DIALOG_SIZES, type DialogSize } from './variants'
 
 interface DialogProps {
   open: boolean
@@ -69,7 +69,7 @@ export function Dialog({ open, title, onClose, children, footer, size = DIALOG_S
       }}
       aria-labelledby={titleId}
       className={clsx(
-        'glass-panel glass-elevated dialog-motion m-auto w-[calc(100%-2rem)] rounded-3xl p-0 backdrop:bg-black/55 backdrop:backdrop-blur-sm',
+        'dialog-motion m-auto w-[calc(100%-2rem)] rounded-xl border border-gray-200 bg-white p-0 shadow-xl backdrop:bg-gray-900/40',
         sizes[size].dialog,
       )}
     >
@@ -77,7 +77,7 @@ export function Dialog({ open, title, onClose, children, footer, size = DIALOG_S
         <h2 id={titleId} className="text-base font-semibold text-gray-900">
           {title}
         </h2>
-        <Button type="button" size={BUTTON_SIZES.icon} aria-label={ACTION_LABELS.close} onClick={onClose}>
+        <Button type="button" variant={BUTTON_VARIANTS.ghost} size={BUTTON_SIZES.icon} aria-label={ACTION_LABELS.close} onClick={onClose}>
           <X aria-hidden className="size-5" />
         </Button>
       </div>

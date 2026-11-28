@@ -57,7 +57,7 @@ export function DashboardPage() {
       ]
 
   return (
-    <div className="dashboard-scene relative mx-auto w-full max-w-[1600px]">
+    <div className="mx-auto w-full max-w-[1600px]">
       <div className="enter-content" style={enterBeat(ENTRANCE_BEATS.heading)}>
         <PageHeader title={greeting} documentTitle={PAGE_TITLES.dashboard} description="Your academic activity." />
       </div>
@@ -92,9 +92,13 @@ function enterBeat(beat: number): CSSProperties {
 
 function ChartPlaceholder({ title }: { title: string }) {
   return (
-    <section role="status" className="glass-panel enter-content rounded-2xl p-5 sm:p-6" style={enterBeat(ENTRANCE_BEATS.chart)}>
-      <h2 className="text-base font-semibold text-white">{title}</h2>
-      <div className="mt-6 h-64 skeleton rounded-2xl bg-white/[0.035]" />
+    <section
+      role="status"
+      className="enter-content rounded-xl border border-gray-200 bg-white p-5 sm:p-6"
+      style={enterBeat(ENTRANCE_BEATS.chart)}
+    >
+      <h2 className="text-base font-semibold text-gray-900">{title}</h2>
+      <div className="mt-6 h-64 skeleton rounded-lg bg-gray-100" />
       <span className="sr-only">Loading chart…</span>
     </section>
   )

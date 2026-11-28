@@ -10,7 +10,7 @@ import { FormField } from '@/components/ui/FormField'
 import { Input, Select, Textarea } from '@/components/ui/Input'
 import { StickyActionBar } from '@/components/ui/StickyActionBar'
 import { toast } from '@/components/ui/toast'
-import { FORM_SECTION_APPEARANCES } from '@/components/ui/variants'
+import { BUTTON_VARIANTS } from '@/components/ui/variants'
 import { ACTION_LABELS, FIELD_HINTS, FIELD_LABELS, NO_MATCH_MESSAGES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
 import { InstituteCombobox, toOptions, useClassOptions, useSectionOptions } from '@/features/lookups'
 import { usePermissions } from '@/hooks/usePermissions'
@@ -160,7 +160,6 @@ const EMPTY: AdmissionForm = {
 }
 
 const FIELD_NAMES = Object.keys(EMPTY) as (keyof AdmissionForm)[]
-const SECTION_APPEARANCE = FORM_SECTION_APPEARANCES.glass
 
 // Empty text becomes "not sent", so the API keeps its defaults.
 const optional = (value: string) => value.trim() || undefined
@@ -335,7 +334,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6">
-      <FormSection title="Admission" appearance={SECTION_APPEARANCE}>
+      <FormSection title="Admission">
         {choosesInstitute && (
           <FormField label={FIELD_LABELS.institute} htmlFor="student-instituteId" error={errors.instituteId?.message} required>
             <Controller
@@ -414,7 +413,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
         {photoField('studentPhoto', 'Student photo')}
       </FormSection>
 
-      <FormSection title="Personal" appearance={SECTION_APPEARANCE}>
+      <FormSection title="Personal">
         {input('firstName', 'First name', { req: true })}
         {input('lastName', 'Last name')}
         {select('gender', 'Gender', GENDERS, 'Select', true)}
@@ -429,13 +428,13 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
         {input('cardId', 'Card ID')}
       </FormSection>
 
-      <FormSection title="Contact" appearance={SECTION_APPEARANCE}>
+      <FormSection title="Contact">
         {input('mobileNumber', 'Mobile no.', { req: true, type: 'tel' })}
         {input('whatsappNumber', 'WhatsApp no.', { type: 'tel' })}
         {input('email', 'Email', { type: 'email' })}
       </FormSection>
 
-      <FormSection title="Family & previous school" appearance={SECTION_APPEARANCE}>
+      <FormSection title="Family & previous school">
         {input('familyNo', 'Family no.')}
         <FormField label="Family head" htmlFor="student-isFamilyHead">
           <Select id="student-isFamilyHead" {...register('isFamilyHead')}>
@@ -459,7 +458,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
         </div>
       </FormSection>
 
-      <FormSection title="Parents" appearance={SECTION_APPEARANCE}>
+      <FormSection title="Parents">
         {input('fatherName', "Father's name")}
         {input('fatherCnic', "Father's CNIC")}
         {input('fatherPhone', "Father's phone", { type: 'tel' })}
@@ -473,7 +472,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
         {photoField('motherPhoto', "Mother's photo")}
       </FormSection>
 
-      <FormSection title={STUDENT_LABELS.guardian} appearance={SECTION_APPEARANCE}>
+      <FormSection title={STUDENT_LABELS.guardian}>
         <FormField label="Guardian is" htmlFor="student-guardianType" error={errors.guardianType?.message}>
           <Select
             id="student-guardianType"
@@ -499,7 +498,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
         {photoField('guardianPhoto', "Guardian's photo")}
       </FormSection>
 
-      <FormSection title={FIELD_LABELS.fees} appearance={SECTION_APPEARANCE}>
+      <FormSection title={FIELD_LABELS.fees}>
         {select('concessionType', 'Concession type', CONCESSION_TYPES)}
         {input('concessionValidTill', 'Concession valid till', { type: 'date' })}
         {input('admissionDiscount', 'Admission discount (Rs.)', { type: 'number' })}
@@ -513,7 +512,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
       </FormSection>
 
       <StickyActionBar>
-        <Button onClick={onCancel} disabled={isSubmitting}>
+        <Button variant={BUTTON_VARIANTS.secondary} onClick={onCancel} disabled={isSubmitting}>
           {ACTION_LABELS.cancel}
         </Button>
         <Button type="submit" loading={isSubmitting}>

@@ -147,7 +147,7 @@ export function DataTable<TData extends RowData>({
   }
 
   return (
-    <div className="glass-panel -mx-2 flex min-h-80 flex-1 flex-col overflow-hidden rounded-2xl">
+    <div className="-mx-2 flex min-h-80 flex-1 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white">
       {/* From sm up, as tall as a table row (CELL_CLASSES); it only grows if the filters wrap. */}
       <div className="flex shrink-0 flex-col gap-3 border-b border-gray-200 bg-gray-50 p-4 sm:min-h-[58.5px] sm:flex-row sm:items-center sm:justify-between sm:py-2">
         {/* On phones the page header already names the table, so only the filters stay. */}
@@ -161,10 +161,7 @@ export function DataTable<TData extends RowData>({
       <div className="relative flex min-h-0 flex-1 flex-col">
         {/* A new page, search or sort: the previous rows stay, faded under the pencil, until it arrives. */}
         {isFetching && !isPending && (
-          <div
-            role="status"
-            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-[#090a0f]/55 backdrop-blur-sm"
-          >
+          <div role="status" className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-white/60">
             <PencilLoader className="size-14" />
             <span className="sr-only">{PROGRESS_MESSAGES.loading}</span>
           </div>
@@ -172,7 +169,7 @@ export function DataTable<TData extends RowData>({
 
         <div className="flex min-h-0 flex-1 flex-col overflow-auto">
           <table aria-label={label} aria-busy={isFetching} className="w-full text-sm text-gray-700">
-            <thead className="sticky top-0 z-10 bg-(--surface-sticky) text-xs font-medium tracking-wide text-gray-500 uppercase shadow-[inset_0_-1px_0] shadow-gray-200">
+            <thead className="sticky top-0 z-10 bg-white text-xs font-medium tracking-wide text-gray-500 uppercase shadow-[inset_0_-1px_0] shadow-gray-200">
               {headerGroups.map((group) => (
                 <tr key={group.id}>
                   {group.headers.map((header) => (
