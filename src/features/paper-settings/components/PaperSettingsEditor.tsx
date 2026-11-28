@@ -49,7 +49,7 @@ export function PaperSettingsEditor({ variant = PAPER_SETTINGS_VARIANTS.page }: 
           role="status"
           className={
             variant === PAPER_SETTINGS_VARIANTS.page
-              ? 'glass-panel mb-6 rounded-2xl p-5 text-sm text-gray-500'
+              ? 'mb-6 rounded-xl border border-gray-200 bg-white p-5 text-sm text-gray-500'
               : 'mb-4 text-sm text-gray-500'
           }
         >

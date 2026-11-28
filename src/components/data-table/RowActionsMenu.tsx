@@ -8,7 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu'
-import { BUTTON_SIZES, MENU_ALIGNS, type MenuAlign } from '@/components/ui/variants'
+import { BUTTON_SIZES, BUTTON_VARIANTS, MENU_ALIGNS, type MenuAlign } from '@/components/ui/variants'
 import { A11Y_LABELS } from '@/constants/labels'
 import { ROW_ACTION_MESSAGES } from '@/constants/messages'
 import type { RowAction } from './table-hook'
@@ -24,7 +24,7 @@ export function RowActionsMenu({ actions, label = A11Y_LABELS.rowActions, align 
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button size={BUTTON_SIZES.iconLg} aria-label={label} className="data-[state=open]:border-white/25 data-[state=open]:text-white">
+        <Button variant={BUTTON_VARIANTS.ghost} size={BUTTON_SIZES.iconLg} aria-label={label} className="data-[state=open]:bg-gray-100">
           <EllipsisVertical aria-hidden className="size-5" />
         </Button>
       </DropdownMenuTrigger>

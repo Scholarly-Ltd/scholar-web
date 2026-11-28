@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/Button'
-import { BUTTON_SIZES } from '@/components/ui/variants'
+import { BUTTON_SIZES, BUTTON_VARIANTS } from '@/components/ui/variants'
 import { ACTION_LABELS, documentTitle as toDocumentTitle } from '@/constants/labels'
 
 interface PageHeaderProps {
@@ -29,8 +29,8 @@ export function PageHeader({ title, description, actions, backTo, documentTitle 
       <div className="flex items-start gap-3">
         {backTo && <BackButton fallback={backTo} />}
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-slate-50">{title}</h1>
-          {description && <p className="mt-1.5 text-sm text-slate-400">{description}</p>}
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900">{title}</h1>
+          {description && <p className="mt-1.5 text-sm text-gray-500">{description}</p>}
         </div>
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
@@ -45,6 +45,7 @@ function BackButton({ fallback }: { fallback: string }) {
 
   return (
     <Button
+      variant={BUTTON_VARIANTS.ghost}
       size={BUTTON_SIZES.icon}
       aria-label={ACTION_LABELS.back}
       className="-ml-2"

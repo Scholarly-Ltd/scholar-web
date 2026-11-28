@@ -20,7 +20,7 @@ export function QuestionCard({ question, selected, onSelectedChange }: QuestionC
   const options = question.options ?? []
 
   return (
-    <label className="glass-pill flex cursor-pointer items-start gap-3 rounded-xl p-3.5 transition-colors hover:bg-gray-100 has-checked:border-brand-500 has-checked:bg-brand-50/60 has-checked:ring-1 has-checked:ring-brand-500">
+    <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-white p-3.5 transition-colors hover:bg-gray-50/80 has-checked:border-brand-500 has-checked:bg-brand-50/60 has-checked:ring-1 has-checked:ring-brand-500">
       <Checkbox className="mt-0.5" checked={selected} onChange={(event) => onSelectedChange(event.target.checked)} />
 
       <span className="min-w-0 flex-1">
@@ -33,7 +33,7 @@ export function QuestionCard({ question, selected, onSelectedChange }: QuestionC
                 key={option.id}
                 className={
                   option.isCorrect
-                    ? 'glass-pill flex items-start gap-2 rounded-lg px-2 py-1 text-xs text-emerald-300'
+                    ? 'flex items-start gap-2 rounded-lg bg-emerald-50 px-2 py-1 text-xs text-emerald-800'
                     : 'flex items-start gap-2 rounded-lg px-2 py-1 text-xs text-gray-600'
                 }
               >
@@ -50,7 +50,7 @@ export function QuestionCard({ question, selected, onSelectedChange }: QuestionC
                 <span className="min-w-0">{option.text}</span>
                 {option.isCorrect && (
                   <>
-                    <Check aria-hidden className="mt-0.5 ml-auto size-3.5 shrink-0 text-emerald-300" strokeWidth={2.5} />
+                    <Check aria-hidden className="mt-0.5 ml-auto size-3.5 shrink-0 text-emerald-600" strokeWidth={2.5} />
                     <span className="sr-only">(correct answer)</span>
                   </>
                 )}

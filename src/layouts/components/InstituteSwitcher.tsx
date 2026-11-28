@@ -53,7 +53,7 @@ export function InstituteSwitcher() {
 
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <Building2 aria-hidden className="hidden size-4 shrink-0 text-slate-400 sm:block" />
+      <Building2 aria-hidden className="hidden size-4 shrink-0 text-gray-400 sm:block" />
       <div className="w-40 sm:w-64">
         <Combobox
           aria-label={A11Y_LABELS.instituteScope}

@@ -131,7 +131,7 @@ function ErrorDetails({ error }: { error: unknown }) {
   return (
     <details className="mt-4 w-full max-w-2xl text-left">
       <summary className="cursor-pointer text-xs font-medium text-gray-500">{ERROR_MESSAGES.detailsSummary}</summary>
-      <pre className="mt-2 overflow-auto rounded-lg bg-black/40 p-3 text-xs whitespace-pre-wrap text-slate-200">{text}</pre>
+      <pre className="mt-2 overflow-auto rounded-lg bg-gray-900 p-3 text-xs whitespace-pre-wrap text-gray-100">{text}</pre>
     </details>
   )
 }

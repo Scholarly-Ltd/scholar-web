@@ -42,21 +42,20 @@ export function QuestionTypesChart({ mcqs, shortQuestions, longQuestions, classN
   const percent = (value: number) => (total > 0 ? Math.round((value / total) * 100) : 0)
 
   return (
-    <section className={clsx('glass-panel @container relative overflow-hidden rounded-2xl p-5 sm:p-6', className)} style={style}>
-      <div aria-hidden className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <div className="relative">
+    <section className={clsx('@container rounded-xl border border-gray-200 bg-white p-5 sm:p-6', className)} style={style}>
+      <div>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-base font-semibold text-white">Question bank</h1>
-            <p className="mt-1 text-xs text-slate-500">Distribution by question type</p>
+            <h1 className="text-base font-semibold text-gray-900">Question bank</h1>
+            <p className="mt-1 text-xs text-gray-500">Distribution by question type</p>
           </div>
-          <span className="rounded-full border border-white/8 bg-white/[0.04] px-3 py-1 text-[11px] text-slate-400 tabular-nums">
+          <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-[11px] text-gray-500 tabular-nums">
             <CountUp value={total} /> total
           </span>
         </div>
 
         {total === 0 ? (
-          <p className="py-20 text-center text-sm text-slate-500">No questions yet.</p>
+          <p className="py-20 text-center text-sm text-gray-500">No questions yet.</p>
         ) : (
           <div className="mt-7 flex flex-col items-center gap-8 @[32rem]:flex-row @[32rem]:gap-10">
             <div
@@ -77,7 +76,8 @@ export function QuestionTypesChart({ mcqs, shortQuestions, longQuestions, classN
                   startAngle={90}
                   endAngle={-270}
                   cornerRadius={6}
-                  stroke="#12131a"
+                  // A white gap between segments.
+                  stroke="#fff"
                   strokeWidth={4}
                   rootTabIndex={-1}
                   isAnimationActive={!reducedMotion}
@@ -95,13 +95,13 @@ export function QuestionTypesChart({ mcqs, shortQuestions, longQuestions, classN
                     }
 
                     return (
-                      <div className="glass-panel glass-elevated rounded-xl px-3 py-2 text-sm">
-                        <p className="flex items-center gap-2 text-slate-300">
+                      <div className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm shadow-lg">
+                        <p className="flex items-center gap-2 text-gray-600">
                           <span aria-hidden className="size-2.5 rounded-full" style={{ background: segment.fill }} />
                           {segment.label}
                         </p>
-                        <p className="mt-0.5 font-medium text-white tabular-nums">
-                          {segment.value.toLocaleString()} <span className="font-normal text-slate-500">({percent(segment.value)}%)</span>
+                        <p className="mt-0.5 font-medium text-gray-900 tabular-nums">
+                          {segment.value.toLocaleString()} <span className="font-normal text-gray-500">({percent(segment.value)}%)</span>
                         </p>
                       </div>
                     )
@@ -110,29 +110,27 @@ export function QuestionTypesChart({ mcqs, shortQuestions, longQuestions, classN
               </PieChart>
 
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-3xl font-semibold tracking-tight text-white tabular-nums">
+                <span className="text-3xl font-semibold tracking-tight text-gray-900 tabular-nums">
                   <CountUp value={total} />
                 </span>
-                <span className="mt-1 text-[11px] tracking-wide text-slate-500 uppercase">questions</span>
+                <span className="mt-1 text-[11px] tracking-wide text-gray-500 uppercase">questions</span>
               </div>
             </div>
 
             <ul className="w-full flex-1 space-y-3">
               {segments.map((segment) => (
-                <li key={segment.label} className="rounded-2xl border border-white/6 bg-black/10 p-3.5">
+                <li key={segment.label} className="rounded-xl border border-gray-100 bg-gray-50 p-3.5">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="flex items-center gap-2.5 text-xs font-medium text-slate-300">
+                    <span className="flex items-center gap-2.5 text-xs font-medium text-gray-600">
                       <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: segment.fill }} />
                       {segment.label}
                     </span>
-                    <span className="text-sm font-semibold text-white tabular-nums">
+                    <span className="text-sm font-semibold text-gray-900 tabular-nums">
                       <CountUp value={segment.value} />
-                      <span className="ml-2 inline-block w-10 text-right text-xs font-normal text-slate-500">
-                        {percent(segment.value)}%
-                      </span>
+                      <span className="ml-2 inline-block w-10 text-right text-xs font-normal text-gray-500">{percent(segment.value)}%</span>
                     </span>
                   </div>
-                  <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/6">
+                  <div className="mt-3 h-1 overflow-hidden rounded-full bg-gray-200">
                     <div
                       aria-hidden
                       className="grow-x h-full rounded-full"

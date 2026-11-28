@@ -24,7 +24,7 @@ export function IdCardView({ card }: { card: IdCard }) {
   return (
     <article
       aria-label={`ID card: ${card.studentName}`}
-      className="surface-paper w-[340px] overflow-hidden rounded-xl border border-gray-300 bg-white text-gray-900 shadow-md break-inside-avoid print:shadow-none"
+      className="w-[340px] overflow-hidden rounded-xl border border-gray-300 bg-white text-gray-900 shadow-md break-inside-avoid print:shadow-none"
     >
       <header className="flex items-center gap-3 bg-brand-600 px-4 py-3 text-white print:[print-color-adjust:exact]">
         {card.instituteLogoUrl ? (

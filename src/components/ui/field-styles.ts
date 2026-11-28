@@ -1,21 +1,22 @@
-// Shared by Input, Select and Combobox so every form control looks the same: a recessed glass field
-// (.glass-field in index.css), which also draws the focus and invalid states.
+// Shared by Input, Select and Combobox so every form control looks the same.
 
-const fieldBaseClasses = 'glass-field block w-full px-3 py-2.5 text-sm placeholder:text-slate-500 disabled:cursor-not-allowed'
-
-export const fieldClasses = `${fieldBaseClasses} rounded-full`
-
-export const textareaClasses = `${fieldBaseClasses} rounded-2xl`
+export const fieldClasses =
+  'block w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 ' +
+  'focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:bg-gray-100'
 
 export function fieldStateClasses(invalid: boolean) {
-  return invalid ? 'glass-invalid' : ''
+  return invalid ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-gray-300 focus:border-brand-500 focus:ring-brand-100'
 }
 
 /**
  * The same look for a wrapper whose input sits inside it (e.g. a multi-select with chips).
  */
 export function fieldGroupClasses(invalid: boolean, disabled: boolean) {
-  return ['glass-field rounded-2xl text-sm', disabled ? 'cursor-not-allowed opacity-60' : 'cursor-text', invalid && 'glass-invalid'].join(
-    ' ',
-  )
+  return [
+    'rounded-lg border bg-white text-sm text-gray-900 focus-within:ring-4',
+    disabled ? 'cursor-not-allowed bg-gray-100' : 'cursor-text',
+    invalid
+      ? 'border-red-400 focus-within:border-red-500 focus-within:ring-red-100'
+      : 'border-gray-300 focus-within:border-brand-500 focus-within:ring-brand-100',
+  ].join(' ')
 }
