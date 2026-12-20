@@ -16,6 +16,13 @@ export const FILE_RULES = {
     typeError: 'Attachment must be a PDF or an image (PNG, JPG, WEBP).',
     sizeError: 'Attachment is too large. Maximum size is 10 MB.',
   },
+  pdf: {
+    accept: 'application/pdf',
+    types: ['application/pdf'],
+    maxBytes: 10 * 1024 * 1024,
+    typeError: 'Choose a PDF file.',
+    sizeError: 'PDF is too large. Maximum size is 10 MB.',
+  },
   photo: {
     accept: 'image/png,image/jpeg,image/webp',
     types: ['image/png', 'image/jpeg', 'image/webp'],
