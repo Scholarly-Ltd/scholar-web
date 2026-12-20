@@ -3,8 +3,9 @@ import { Building2, CircleCheck, FileQuestion, FileStack, FileText, GraduationCa
 import { type CSSProperties, lazy, Suspense } from 'react'
 import { PageSpinner } from '@/components/ui/Spinner'
 import { FIELD_LABELS, PAGE_TITLES } from '@/constants/labels'
-import { ENTRANCE_BEATS, type Stat, StatCard, useDashboard } from '@/features/dashboard'
+import { ENTRANCE_BEATS, PastPaperCoverageHeatmap, type Stat, StatCard, useDashboard } from '@/features/dashboard'
 import { useAuth } from '@/hooks/useAuth'
+import { usePermissions } from '@/hooks/usePermissions'
 import { PageHeader } from '@/layouts/components/PageHeader'
 
 // The chart library is most of this page's code, so it loads separately: the stat cards don't wait
@@ -15,6 +16,8 @@ const QuestionTypesChart = lazy(() => chartModule.then((module) => ({ default: m
 export function DashboardPage() {
   const { user } = useAuth()
   const { data, isPending, error } = useDashboard()
+  // Past papers are for admins; teachers can't open them.
+  const { isAdmin } = usePermissions()
 
   const greeting = user?.fullName ? `Welcome back, ${user.fullName}` : 'Welcome back'
 
@@ -68,7 +71,7 @@ export function DashboardPage() {
         ))}
       </div>
 
-      <div className="mt-4 w-full lg:w-1/2">
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Suspense fallback={<ChartPlaceholder title={FIELD_LABELS.questions} />}>
           <QuestionTypesChart
             mcqs={data.totalMcqs ?? 0}
@@ -78,6 +81,13 @@ export function DashboardPage() {
             style={enterBeat(ENTRANCE_BEATS.chart)}
           />
         </Suspense>
+        {isAdmin && (
+          <PastPaperCoverageHeatmap
+            coverage={data.pastPaperCoverage ?? []}
+            className="enter-content"
+            style={enterBeat(ENTRANCE_BEATS.chart)}
+          />
+        )}
       </div>
     </div>
   )

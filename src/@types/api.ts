@@ -4445,10 +4445,6 @@ export interface components {
             name?: string | null;
             topics?: components["schemas"]["TopicDto"][] | null;
         };
-        ChartSeries: {
-            labels?: string[] | null;
-            data?: number[] | null;
-        };
         ClassAttendanceQuery: {
             /** Format: int32 */
             page?: number;
@@ -4546,7 +4542,7 @@ export interface components {
             totalTeachers?: number;
             /** Format: int32 */
             totalPastPapers?: number;
-            pastPapersByBoard: components["schemas"]["ChartSeries"];
+            pastPaperCoverage: components["schemas"]["PastPaperCoverage"][] | null;
             /** Format: int32 */
             totalInstitutes?: number;
             /** Format: int32 */
@@ -5104,6 +5100,15 @@ export interface components {
             questionHeadingBottomBorder?: boolean;
             showChapterName?: boolean;
             showGrammaticalTerms?: boolean;
+        };
+        PastPaperCoverage: {
+            board?: string | null;
+            grade?: string | null;
+            subject?: string | null;
+            /** Format: int32 */
+            year?: number;
+            /** Format: int32 */
+            papers?: number;
         };
         PastPaperDto: {
             /** Format: int32 */
