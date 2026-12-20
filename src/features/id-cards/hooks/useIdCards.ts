@@ -20,10 +20,10 @@ export function useIdCardSections(classId: number | undefined, instituteId?: num
 /**
  * The chosen class's students, or one section's; waits until a class is chosen.
  */
-export function useIdCardStudents(classId: number | undefined, section?: string, instituteId?: number) {
+export function useIdCardStudents(classId: number | undefined, sectionId?: number, instituteId?: number) {
   return useQuery({
-    queryKey: idCardKeys.students(classId, section, instituteId),
-    queryFn: () => idCardsService.students(classId!, section, instituteId),
+    queryKey: idCardKeys.students(classId, sectionId, instituteId),
+    queryFn: () => idCardsService.students(classId!, sectionId, instituteId),
     enabled: classId !== undefined,
     staleTime: OPTIONS_STALE_TIME,
   })

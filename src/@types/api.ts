@@ -45,8 +45,8 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description No Content */
-                204: {
+                /** @description OK */
+                200: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -72,7 +72,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/attendance/roster": {
+    "/api/v1/attendance/sheet": {
         parameters: {
             query?: never;
             header?: never;
@@ -90,9 +90,9 @@ export interface paths {
             };
             requestBody?: {
                 content: {
-                    "application/json": components["schemas"]["RosterQuery"];
-                    "text/json": components["schemas"]["RosterQuery"];
-                    "application/*+json": components["schemas"]["RosterQuery"];
+                    "application/json": components["schemas"]["ClassAttendanceQuery"];
+                    "text/json": components["schemas"]["ClassAttendanceQuery"];
+                    "application/*+json": components["schemas"]["ClassAttendanceQuery"];
                 };
             };
             responses: {
@@ -102,9 +102,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "text/plain": components["schemas"]["RosterRowPagedResult"];
-                        "application/json": components["schemas"]["RosterRowPagedResult"];
-                        "text/json": components["schemas"]["RosterRowPagedResult"];
+                        "text/plain": components["schemas"]["StudentAttendanceRowPagedResult"];
+                        "application/json": components["schemas"]["StudentAttendanceRowPagedResult"];
+                        "text/json": components["schemas"]["StudentAttendanceRowPagedResult"];
                     };
                 };
             };
@@ -397,8 +397,8 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description No Content */
-                204: {
+                /** @description OK */
+                200: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -1172,7 +1172,7 @@ export interface paths {
             parameters: {
                 query?: {
                     classId?: number;
-                    section?: string;
+                    sectionId?: number;
                 };
                 header?: never;
                 path: {
@@ -3033,6 +3033,122 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/past-papers/boards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["LookupItem"][];
+                        "application/json": components["schemas"]["LookupItem"][];
+                        "text/json": components["schemas"]["LookupItem"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/past-papers/boards/{examBoardId}/grades": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    examBoardId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["LookupItem"][];
+                        "application/json": components["schemas"]["LookupItem"][];
+                        "text/json": components["schemas"]["LookupItem"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/past-papers/boards/{examBoardId}/grades/{gradeId}/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    examBoardId: number;
+                    gradeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CurriculumSubjectDto"][];
+                        "application/json": components["schemas"]["CurriculumSubjectDto"][];
+                        "text/json": components["schemas"]["CurriculumSubjectDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/past-papers": {
         parameters: {
             query?: never;
@@ -3043,6 +3159,7 @@ export interface paths {
         get: {
             parameters: {
                 query?: {
+                    examBoardId?: number;
                     curriculumId?: number;
                 };
                 header?: never;
@@ -3075,6 +3192,8 @@ export interface paths {
             requestBody?: {
                 content: {
                     "multipart/form-data": {
+                        /** Format: int32 */
+                        ExamBoardId?: number;
                         /** Format: int32 */
                         CurriculumId?: number;
                         Title?: string;
@@ -3188,9 +3307,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "text/plain": string[];
-                        "application/json": string[];
-                        "text/json": string[];
+                        "text/plain": components["schemas"]["LookupItem"][];
+                        "application/json": components["schemas"]["LookupItem"][];
+                        "text/json": components["schemas"]["LookupItem"][];
                     };
                 };
             };
@@ -3214,7 +3333,7 @@ export interface paths {
             parameters: {
                 query?: {
                     classId?: number;
-                    section?: string;
+                    sectionId?: number;
                     instituteId?: number;
                 };
                 header?: never;
@@ -3256,7 +3375,7 @@ export interface paths {
                 query?: {
                     InstituteId?: number;
                     ClassId?: number;
-                    Section?: string;
+                    SectionId?: number;
                     StudentId?: number;
                 };
                 header?: never;
@@ -3439,7 +3558,8 @@ export interface paths {
                         AdmissionSession?: string;
                         /** Format: int32 */
                         ClassId?: number;
-                        Section?: string;
+                        /** Format: int32 */
+                        SectionId?: number;
                         FirstName?: string;
                         LastName?: string;
                         Gender?: components["schemas"]["Gender"];
@@ -4298,7 +4418,8 @@ export interface components {
         AssignExamStudentsRequest: {
             /** Format: int32 */
             classId: number;
-            section?: string | null;
+            /** Format: int32 */
+            sectionId?: number | null;
             studentIds?: number[] | null;
         };
         AttendanceMark: {
@@ -4327,6 +4448,23 @@ export interface components {
         ChartSeries: {
             labels?: string[] | null;
             data?: number[] | null;
+        };
+        ClassAttendanceQuery: {
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            search?: string | null;
+            sortBy?: string | null;
+            sortDesc?: boolean;
+            /** Format: date-time */
+            date?: string | null;
+            /** Format: int32 */
+            classId: number;
+            /** Format: int32 */
+            sectionId?: number | null;
+            /** Format: int32 */
+            instituteId?: number | null;
         };
         ClassDto: {
             /** Format: int32 */
@@ -4650,7 +4788,8 @@ export interface components {
             instituteId?: number | null;
             /** Format: int32 */
             classId: number;
-            section?: string | null;
+            /** Format: int32 */
+            sectionId?: number | null;
             period: string;
             /** Format: date */
             dueDate: string;
@@ -4880,7 +5019,8 @@ export interface components {
             date: string;
             /** Format: int32 */
             classId: number;
-            section?: string | null;
+            /** Format: int32 */
+            sectionId?: number | null;
             status?: components["schemas"]["AttendanceStatus"];
             /** Format: int32 */
             instituteId?: number | null;
@@ -4969,6 +5109,9 @@ export interface components {
             /** Format: int32 */
             id?: number;
             /** Format: int32 */
+            examBoardId?: number;
+            examBoardName?: string | null;
+            /** Format: int32 */
             curriculumId?: number;
             title?: string | null;
             /** Format: int32 */
@@ -5027,7 +5170,8 @@ export interface components {
             rollNumber?: string | null;
             /** Format: int32 */
             classId: number;
-            section?: string | null;
+            /** Format: int32 */
+            sectionId?: number | null;
             gender?: components["schemas"]["Gender"];
             /** Format: date-time */
             dateOfBirth?: string | null;
@@ -5044,42 +5188,6 @@ export interface components {
             paidOn?: string | null;
             method?: components["schemas"]["PaymentMethod"];
             note?: string | null;
-        };
-        RosterQuery: {
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            pageSize?: number;
-            search?: string | null;
-            sortBy?: string | null;
-            sortDesc?: boolean;
-            /** Format: date-time */
-            date?: string | null;
-            /** Format: int32 */
-            classId: number;
-            section?: string | null;
-            /** Format: int32 */
-            instituteId?: number | null;
-        };
-        RosterRow: {
-            /** Format: int32 */
-            studentId?: number;
-            name?: string | null;
-            rollNumber?: string | null;
-            section?: string | null;
-            status?: components["schemas"]["AttendanceStatus"];
-            isMarked?: boolean;
-        };
-        RosterRowPagedResult: {
-            items: components["schemas"]["RosterRow"][] | null;
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            pageSize?: number;
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: int32 */
-            readonly totalPages?: number;
         };
         SaveClassRequest: {
             /** Format: int32 */
@@ -5147,7 +5255,8 @@ export interface components {
             admissionSession?: string | null;
             /** Format: int32 */
             classId: number;
-            section?: string | null;
+            /** Format: int32 */
+            sectionId?: number | null;
             firstName: string;
             lastName?: string | null;
             gender: components["schemas"]["Gender"];
@@ -5274,6 +5383,26 @@ export interface components {
             password: string;
             confirmPassword: string;
         };
+        StudentAttendanceRow: {
+            /** Format: int32 */
+            studentId?: number;
+            name?: string | null;
+            rollNumber?: string | null;
+            section?: string | null;
+            status?: components["schemas"]["AttendanceStatus"];
+            isMarked?: boolean;
+        };
+        StudentAttendanceRowPagedResult: {
+            items: components["schemas"]["StudentAttendanceRow"][] | null;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+        };
         StudentDetailsDto: {
             /** Format: int32 */
             id?: number;
@@ -5330,7 +5459,8 @@ export interface components {
             instituteId?: number | null;
             /** Format: int32 */
             classId?: number | null;
-            section?: string | null;
+            /** Format: int32 */
+            sectionId?: number | null;
             isActive?: boolean | null;
         };
         StudentListItem: {
@@ -5342,6 +5472,8 @@ export interface components {
             /** Format: int32 */
             classId?: number | null;
             className?: string | null;
+            /** Format: int32 */
+            sectionId?: number | null;
             section?: string | null;
             guardianName?: string | null;
             phoneNumber?: string | null;

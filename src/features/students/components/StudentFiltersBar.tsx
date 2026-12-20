@@ -19,11 +19,7 @@ export function StudentFiltersBar({ values, onChange }: StudentFiltersBarProps) 
   const sections = !classId ? allSections.data : classSections.data?.length === 0 ? allSections.data : classSections.data
 
   const classOptions = useMemo(() => toOptions(classes.data), [classes.data])
-  // The API filters students by section name, and several classes can share one.
-  const sectionOptions = useMemo(
-    () => (sections ? [...new Set(sections.map((section) => section.name))].map((name) => ({ value: name, label: name })) : undefined),
-    [sections],
-  )
+  const sectionOptions = useMemo(() => toOptions(sections), [sections])
 
   return (
     <>
@@ -33,7 +29,7 @@ export function StudentFiltersBar({ values, onChange }: StudentFiltersBarProps) 
           options={classOptions}
           value={values.classId}
           // A section belongs to a class, so a new class clears the section.
-          onValueChange={(value) => onChange({ classId: value || null, section: null })}
+          onValueChange={(value) => onChange({ classId: value || null, sectionId: null })}
           loading={classes.isPending}
           placeholder="All classes"
           emptyMessage={NO_MATCH_MESSAGES.classes}
@@ -44,8 +40,8 @@ export function StudentFiltersBar({ values, onChange }: StudentFiltersBarProps) 
         <Combobox
           aria-label="Filter by section"
           options={sectionOptions}
-          value={values.section}
-          onValueChange={(value) => onChange({ section: value || null })}
+          value={values.sectionId}
+          onValueChange={(value) => onChange({ sectionId: value || null })}
           loading={sectionOptions === undefined}
           placeholder={FILTER_LABELS.allSections}
           emptyMessage={NO_MATCH_MESSAGES.sections}
