@@ -74,7 +74,7 @@ export const navigation: NavGroup[] = [
       { label: PAGE_TITLES.examGroups, to: ROUTES.examGroups, icon: ClipboardList },
       { label: PAGE_TITLES.generatePaper, to: ROUTES.generatePaper, icon: FilePlus2 },
       { label: PAGE_TITLES.savedPapers, to: ROUTES.papers, icon: FileText },
-      { label: PAGE_TITLES.pastPapers, to: ROUTES.pastPapers, icon: FileStack },
+      { label: PAGE_TITLES.pastPapers, to: ROUTES.pastPapers, icon: FileStack, roles: ADMIN_ROLES },
       { label: PAGE_TITLES.paperSettings, to: ROUTES.paperSettings, icon: Settings2, roles: ADMIN_ROLES },
     ],
   },

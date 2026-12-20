@@ -33,6 +33,9 @@ export const ROUTES = {
   papers: '/papers',
   paperPreview: '/papers/:paperId',
   pastPapers: '/past-papers',
+  pastPaperGrades: '/past-papers/:board',
+  pastPaperSubjects: '/past-papers/:board/:grade',
+  pastPaperList: '/past-papers/:board/:grade/:subject',
   paperSettings: '/paper-settings',
 
   testGroups: '/test-groups',
@@ -62,6 +65,15 @@ export const paths = {
 
   generatePaperChapters: (board: string, grade: string, subject: string) =>
     generatePath(ROUTES.generatePaperChapters, { board: toSlug(board), grade: toSlug(grade), subject: toSlug(subject) }),
+
+  // The Past Papers steps take names or slugs, like Generate Paper's: "Lahore Board" -> /lahore-board.
+  pastPaperGrades: (board: string) => generatePath(ROUTES.pastPaperGrades, { board: toSlug(board) }),
+
+  pastPaperSubjects: (board: string, grade: string) =>
+    generatePath(ROUTES.pastPaperSubjects, { board: toSlug(board), grade: toSlug(grade) }),
+
+  pastPaperList: (board: string, grade: string, subject: string) =>
+    generatePath(ROUTES.pastPaperList, { board: toSlug(board), grade: toSlug(grade), subject: toSlug(subject) }),
 
   generatePaperQuestions: (board: string, grade: string, subject: string) =>
     generatePath(ROUTES.generatePaperQuestions, { board: toSlug(board), grade: toSlug(grade), subject: toSlug(subject) }),

@@ -13,13 +13,13 @@ import { usePermissions } from '@/hooks/usePermissions'
 import { PageHeader } from '@/layouts/components/PageHeader'
 
 // Each choice narrows the next, so changing one clears the ones after it.
-const FILTER_ORDER = ['classId', 'section', 'studentId'] as const
+const FILTER_ORDER = ['classId', 'sectionId', 'studentId'] as const
 
 type Filter = (typeof FILTER_ORDER)[number]
 
 type FilterValues = Record<Filter, string>
 
-const NO_FILTERS: FilterValues = { classId: '', section: '', studentId: '' }
+const NO_FILTERS: FilterValues = { classId: '', sectionId: '', studentId: '' }
 
 export function IdCardsPage() {
   const { seesAllInstitutes } = usePermissions()
@@ -29,18 +29,18 @@ export function IdCardsPage() {
   const [request, setRequest] = useState<IdCardRequest | null>(null)
 
   const classId = Number(values.classId) || undefined
-  const section = values.section || undefined
+  const sectionId = Number(values.sectionId) || undefined
   const studentId = Number(values.studentId) || undefined
   // Everything here belongs to one institute: the caller's own, or the one a super admin picked in the top bar.
   const instituteChosen = !seesAllInstitutes
 
   const classes = useClassOptions(undefined, instituteChosen)
   const sections = useIdCardSections(classId)
-  const students = useIdCardStudents(classId, section)
+  const students = useIdCardStudents(classId, sectionId)
   const cards = useIdCards(request)
 
   const classOptions = useMemo(() => toOptions(classes.data), [classes.data])
-  const sectionOptions = useMemo(() => sections.data?.map((name) => ({ value: name, label: name })), [sections.data])
+  const sectionOptions = useMemo(() => toOptions(sections.data), [sections.data])
   const studentOptions = useMemo(() => toOptions(students.data), [students.data])
 
   const choose = (filter: Filter, value: string) =>
@@ -56,7 +56,7 @@ export function IdCardsPage() {
 
   const generate = () => {
     if (classId !== undefined) {
-      setRequest({ classId, section, studentId })
+      setRequest({ classId, sectionId, studentId })
     }
   }
 
@@ -121,8 +121,8 @@ export function IdCardsPage() {
               <Combobox
                 id="id-card-section"
                 options={sectionOptions}
-                value={values.section}
-                onValueChange={(value) => choose('section', value)}
+                value={values.sectionId}
+                onValueChange={(value) => choose('sectionId', value)}
                 disabled={classId === undefined}
                 loading={classId !== undefined && sections.isPending}
                 placeholder={classId === undefined ? FIELD_HINTS.selectClassFirst : FILTER_LABELS.allSections}

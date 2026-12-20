@@ -42,7 +42,7 @@ function admissionSchema(choosesInstitute: boolean) {
     rollNumber: optionalText(50),
     admissionSession: optionalText(50),
     classId: z.string().min(1, 'Please select a class.'),
-    section: optionalText(50),
+    sectionId: z.string(),
     admissionDate: z.string().min(1, 'Admission date is required.'),
     studentPhoto: photo,
 
@@ -109,7 +109,7 @@ const EMPTY: AdmissionForm = {
   rollNumber: '',
   admissionSession: academicSessions()[1],
   classId: '',
-  section: '',
+  sectionId: '',
   admissionDate: todayInputValue(),
   studentPhoto: null,
   firstName: '',
@@ -197,8 +197,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
   const sections = useSectionOptions(classId, classId !== undefined)
 
   const classOptions = useMemo(() => toOptions(classes.data), [classes.data])
-  // The API stores a student's section by name.
-  const sectionOptions = useMemo(() => sections.data?.map(({ name }) => ({ value: name, label: name })), [sections.data])
+  const sectionOptions = useMemo(() => toOptions(sections.data), [sections.data])
 
   const lastAdmissionNumber = admissionDefaults.data?.lastAdmissionNumber
   const lastRollNumber = admissionDefaults.data?.lastRollNumber
@@ -226,7 +225,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
           RollNumber: optional(values.rollNumber),
           AdmissionSession: optional(values.admissionSession),
           ClassId: Number(values.classId),
-          Section: optional(values.section),
+          SectionId: values.sectionId ? Number(values.sectionId) : undefined,
           AdmissionDate: toApiDateTime(values.admissionDate) ?? undefined,
           FirstName: values.firstName.trim(),
           LastName: optional(values.lastName),
@@ -349,7 +348,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
                     field.onChange(value)
                     // Classes belong to the institute.
                     setValue('classId', '')
-                    setValue('section', '')
+                    setValue('sectionId', '')
                   }}
                   onBlur={field.onBlur}
                   invalid={!!errors.instituteId}
@@ -376,7 +375,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
                 value={field.value}
                 onValueChange={(value) => {
                   field.onChange(value)
-                  setValue('section', '')
+                  setValue('sectionId', '')
                 }}
                 onBlur={field.onBlur}
                 disabled={!instituteReady}
@@ -388,10 +387,10 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
             )}
           />
         </FormField>
-        <FormField label={FIELD_LABELS.section} htmlFor="student-section" error={errors.section?.message}>
+        <FormField label={FIELD_LABELS.section} htmlFor="student-section" error={errors.sectionId?.message}>
           <Controller
             control={control}
-            name="section"
+            name="sectionId"
             render={({ field }) => (
               <Combobox
                 id="student-section"
@@ -404,7 +403,7 @@ export function StudentAdmissionForm({ onSaved, onCancel }: StudentAdmissionForm
                 loading={classId !== undefined && sections.isPending}
                 placeholder={classId === undefined ? FIELD_HINTS.selectClassFirst : SEARCH_PLACEHOLDERS.section}
                 emptyMessage={sectionOptions?.length === 0 ? FIELD_HINTS.classHasNoSections : NO_MATCH_MESSAGES.sections}
-                invalid={!!errors.section}
+                invalid={!!errors.sectionId}
               />
             )}
           />

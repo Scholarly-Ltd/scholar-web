@@ -19,7 +19,7 @@ export const studentsService = {
   list: (query: PageQuery, filters: StudentFilters) =>
     unwrap(
       api.POST('/api/v1/students', {
-        body: { ...toPageRequest(query), classId: filters.classId, section: filters.section, isActive: filters.isActive },
+        body: { ...toPageRequest(query), classId: filters.classId, sectionId: filters.sectionId, isActive: filters.isActive },
       }),
     ),
 

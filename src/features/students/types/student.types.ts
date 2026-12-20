@@ -18,12 +18,12 @@ export const RELIGIONS: readonly [string, ...string[]] = ['Islam', 'Christianity
 export const STUDENT_CATEGORIES = ['New', 'Old', 'Orphan', 'Staff Child', 'Scholarship']
 export const CONCESSION_TYPES = ['None', 'Sibling', 'Merit', 'Staff', 'Financial']
 
-export const STUDENT_FILTER_KEYS = ['classId', 'section', 'status'] as const
+export const STUDENT_FILTER_KEYS = ['classId', 'sectionId', 'status'] as const
 
 export type StudentFilterKey = (typeof STUDENT_FILTER_KEYS)[number]
 
 export interface StudentFilters {
   classId?: number
-  section?: string
+  sectionId?: number
   isActive?: boolean
 }

@@ -13,6 +13,7 @@ export const ENTITIES = {
   expense: 'expense',
   institute: 'institute',
   paper: 'paper',
+  pastPaper: 'past paper',
   section: 'section',
   student: 'student',
   subject: 'subject',
