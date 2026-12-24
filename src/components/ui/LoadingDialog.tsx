@@ -1,24 +1,41 @@
-import { useEffect, useEffectEvent } from 'react'
-import { Dialog } from './Dialog'
+import { type ReactNode, useEffect, useEffectEvent } from 'react'
+import { Dialog, DialogFrame } from './Dialog'
 import { PageSpinner } from './Spinner'
 import { DIALOG_SIZES } from './variants'
 
+interface LoadingDialogProps {
+  loading: boolean
+  /** The title while loading; the Dialog inside sets its own. */
+  title: string
+  error: unknown
+  onClose: () => void
+  /** The Dialog to show once loaded. It mounts only then, so a form starts with the loaded values. */
+  children: ReactNode
+}
+
 /**
- * Stands in for an edit dialog while the record it edits loads. If it fails to load, the dialog
- * closes: the query client's toast says why and offers Try again.
+ * Wraps a dialog whose record has to load first: one window that shows a spinner, then the dialog.
+ * If loading fails, it closes: the query client's toast says why and offers Try again.
  */
-export function LoadingDialog({ title, error, onClose }: { title: string; error: unknown; onClose: () => void }) {
+export function LoadingDialog({ loading, title, error, onClose, children }: LoadingDialogProps) {
   const close = useEffectEvent(onClose)
+  const failed = loading && Boolean(error)
 
   useEffect(() => {
-    if (error) {
+    if (failed) {
       close()
     }
-  }, [error])
+  }, [failed])
 
   return (
-    <Dialog open size={DIALOG_SIZES.lg} title={title} onClose={onClose}>
-      <PageSpinner />
-    </Dialog>
+    <DialogFrame open size={DIALOG_SIZES.lg} onClose={onClose}>
+      {loading ? (
+        <Dialog open title={title} onClose={onClose}>
+          <PageSpinner />
+        </Dialog>
+      ) : (
+        children
+      )}
+    </DialogFrame>
   )
 }

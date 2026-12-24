@@ -53,25 +53,28 @@ interface SubjectGroupFormDialogProps {
 export function SubjectGroupFormDialog({ groupId, onClose }: SubjectGroupFormDialogProps) {
   const existing = useSubjectGroup(groupId)
 
-  if (groupId !== undefined && !existing.data) {
-    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.subjectGroup)} error={existing.error} onClose={onClose} />
-  }
-
   const group = existing.data
 
   return (
-    <SubjectGroupFormFields
-      groupId={groupId}
-      defaults={{
-        name: group?.name ?? '',
-        description: group?.description ?? '',
-        instituteId: group ? String(group.instituteId) : '',
-        classId: group ? String(group.classId) : '',
-        sectionIds: group?.sectionIds?.map(String) ?? [],
-        subjectIds: group?.subjectIds?.map(String) ?? [],
-      }}
+    <LoadingDialog
+      loading={groupId !== undefined && !existing.data}
+      title={ACTION_LABELS.editEntity(ENTITIES.subjectGroup)}
+      error={existing.error}
       onClose={onClose}
-    />
+    >
+      <SubjectGroupFormFields
+        groupId={groupId}
+        defaults={{
+          name: group?.name ?? '',
+          description: group?.description ?? '',
+          instituteId: group ? String(group.instituteId) : '',
+          classId: group ? String(group.classId) : '',
+          sectionIds: group?.sectionIds?.map(String) ?? [],
+          subjectIds: group?.subjectIds?.map(String) ?? [],
+        }}
+        onClose={onClose}
+      />
+    </LoadingDialog>
   )
 }
 

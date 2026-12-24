@@ -4,7 +4,7 @@ type ApiCurrentUser = components['schemas']['CurrentUserResponse']
 
 /**
  * The signed-in user as the app uses it. The API always sends id, email and roles, but its
- * OpenAPI document marks them nullable, so toCurrentUser converts the response once, on sign-in.
+ * OpenAPI document marks them nullable, so toCurrentUser converts the response once, when it is loaded.
  */
 export interface CurrentUser {
   id: string

@@ -41,26 +41,29 @@ interface ExamGroupFormDialogProps {
 export function ExamGroupFormDialog({ groupId, onClose }: ExamGroupFormDialogProps) {
   const existing = useExamGroup(groupId)
 
-  if (groupId !== undefined && !existing.data) {
-    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.examGroup)} error={existing.error} onClose={onClose} />
-  }
-
   const group = existing.data
 
   return (
-    <ExamGroupFormFields
-      groupId={groupId}
-      // The API has a single term type ("Term") today; keep whatever the group has.
-      termType={group?.termType ?? 'Term'}
-      defaults={{
-        name: group?.name ?? '',
-        examType: group?.examType ?? EXAM_TYPES[0],
-        date: toDateInputValue(group?.date),
-        description: group?.description ?? '',
-        instituteId: group ? String(group.instituteId) : '',
-      }}
+    <LoadingDialog
+      loading={groupId !== undefined && !existing.data}
+      title={ACTION_LABELS.editEntity(ENTITIES.examGroup)}
+      error={existing.error}
       onClose={onClose}
-    />
+    >
+      <ExamGroupFormFields
+        groupId={groupId}
+        // The API has a single term type ("Term") today; keep whatever the group has.
+        termType={group?.termType ?? 'Term'}
+        defaults={{
+          name: group?.name ?? '',
+          examType: group?.examType ?? EXAM_TYPES[0],
+          date: toDateInputValue(group?.date),
+          description: group?.description ?? '',
+          instituteId: group ? String(group.instituteId) : '',
+        }}
+        onClose={onClose}
+      />
+    </LoadingDialog>
   )
 }
 

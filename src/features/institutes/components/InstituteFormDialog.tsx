@@ -54,27 +54,30 @@ interface InstituteFormDialogProps {
 export function InstituteFormDialog({ instituteId, onClose }: InstituteFormDialogProps) {
   const existing = useInstitute(instituteId)
 
-  if (instituteId !== undefined && !existing.data) {
-    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.institute)} error={existing.error} onClose={onClose} />
-  }
-
   const institute = existing.data
 
   return (
-    <InstituteFormFields
-      instituteId={instituteId}
-      currentLogo={institute?.logoUrl ?? null}
-      defaults={{
-        instituteName: institute?.name ?? '',
-        instituteAddress: institute?.address ?? '',
-        fullName: institute?.adminFullName ?? '',
-        email: institute?.adminEmail ?? '',
-        password: '',
-        role: institute?.adminRole ?? Roles.InstituteAdmin,
-        logo: null,
-      }}
+    <LoadingDialog
+      loading={instituteId !== undefined && !existing.data}
+      title={ACTION_LABELS.editEntity(ENTITIES.institute)}
+      error={existing.error}
       onClose={onClose}
-    />
+    >
+      <InstituteFormFields
+        instituteId={instituteId}
+        currentLogo={institute?.logoUrl ?? null}
+        defaults={{
+          instituteName: institute?.name ?? '',
+          instituteAddress: institute?.address ?? '',
+          fullName: institute?.adminFullName ?? '',
+          email: institute?.adminEmail ?? '',
+          password: '',
+          role: institute?.adminRole ?? Roles.InstituteAdmin,
+          logo: null,
+        }}
+        onClose={onClose}
+      />
+    </LoadingDialog>
   )
 }
 

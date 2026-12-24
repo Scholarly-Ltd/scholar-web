@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
-import { authService, type CurrentUser, toCurrentUser } from '@/features/auth'
+import { authService, type CurrentUser } from '@/features/auth'
 import { refreshSession } from '@/services/api-client'
 import { clearTokens, hasSession, onSessionEnded, storeTokens } from '@/services/auth-tokens'
 import { setReportedUser } from '@/services/error-reporting'
@@ -8,7 +8,8 @@ import { AuthContext, type AuthContextValue, type AuthStatus } from './AuthConte
 
 /**
  * Holds the signed-in user. On startup it trades the refresh token cookie for a new session,
- * so a page reload keeps the user signed in.
+ * so a page reload keeps the user signed in. Sign-in and refresh return only tokens; the user's
+ * details are then loaded with the access token.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
@@ -31,14 +32,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // can't spend the same refresh cookie twice.
     let cancelled = false
 
-    refreshSession().then((auth) => {
+    const restoreSession = async () => {
+      const auth = await refreshSession()
+
       if (cancelled) {
         return
       }
 
-      setUser(auth ? toCurrentUser(auth.user) : null)
-      setStatus(auth ? 'signedIn' : 'signedOut')
-    })
+      // Like a failed refresh, a failed load keeps the session flag, so the next reload tries again.
+      const restored = auth ? await authService.me().catch(() => null) : null
+
+      if (cancelled) {
+        return
+      }
+
+      setUser(restored)
+      setStatus(restored ? 'signedIn' : 'signedOut')
+    }
+
+    void restoreSession()
 
     return () => {
       cancelled = true
@@ -55,7 +67,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const auth = await authService.login(email, password)
 
     storeTokens(auth)
-    setUser(toCurrentUser(auth.user))
+
+    try {
+      setUser(await authService.me())
+    } catch (error) {
+      // Without the user there is no usable session; the form shows the error and they can retry.
+      clearTokens()
+      throw error
+    }
+
     setStatus('signedIn')
   }, [])
 
