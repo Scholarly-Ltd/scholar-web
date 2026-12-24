@@ -38,3 +38,22 @@ export function toDateInputValue(value: string | null | undefined): string {
 export function toApiDateTime(value: string): string | null {
   return value ? `${value}T00:00:00` : null
 }
+
+export type DayPart = 'morning' | 'afternoon' | 'evening' | 'night'
+
+/**
+ * Which part of the day a time falls in, by the user's clock: night runs from 9 PM to 5 AM.
+ */
+export function dayPart(time: Date): DayPart {
+  const hour = time.getHours()
+
+  if (hour < 5 || hour >= 21) {
+    return 'night'
+  }
+
+  if (hour < 12) {
+    return 'morning'
+  }
+
+  return hour < 17 ? 'afternoon' : 'evening'
+}

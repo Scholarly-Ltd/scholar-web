@@ -1,0 +1,213 @@
+/*
+ * The signed-in user's ID card (SidebarUserCard): a sky for the time of day that leans towards the
+ * cursor. The component sets --lean-x and --lean-y, the cursor's place on the card from -1 to 1;
+ * everything here moves by them. While hovered it follows closely, then eases back flat.
+ */
+
+/* Registered as colours, so the sky fades from one part of the day to the next. */
+@property --sky-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4f63a8;
+}
+
+@property --sky-bottom {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a5627f;
+}
+
+@property --hill-far {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5b4a86;
+}
+
+@property --hill-near {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3a2f59;
+}
+
+.id-card {
+  --lean-x: 0;
+  --lean-y: 0;
+  --orb: #ffd98a;
+  --orb-top: 52%;
+  transform: rotateX(calc(var(--lean-y) * -7deg)) rotateY(calc(var(--lean-x) * 9deg));
+  box-shadow: 0 4px 12px rgb(48 39 74 / 0.2);
+  transition:
+    transform 350ms var(--motion-ease),
+    box-shadow 300ms var(--motion-ease),
+    --sky-top 800ms,
+    --sky-bottom 800ms,
+    --hill-far 800ms,
+    --hill-near 800ms;
+}
+
+.id-card[data-sky="afternoon"] {
+  --sky-top: #2f66a3;
+  --sky-bottom: #4a74b5;
+  --hill-far: #4c4f8f;
+  --hill-near: #352f5c;
+  --orb: #ffe39a;
+  --orb-top: 27%;
+}
+
+.id-card[data-sky="evening"] {
+  --sky-top: #4a3a74;
+  --sky-bottom: #b2553c;
+  --hill-far: #5c3a63;
+  --hill-near: #33244a;
+  --orb: #ffb27a;
+  --orb-top: 60%;
+}
+
+.id-card[data-sky="night"] {
+  --sky-top: #171329;
+  --sky-bottom: #3d3266;
+  --hill-far: #2c2449;
+  --hill-near: #1b1630;
+  --orb: #f0ecff;
+  --orb-top: 27%;
+}
+
+.id-card[data-tilting] {
+  box-shadow: 0 10px 22px rgb(48 39 74 / 0.3);
+  transition-duration: 60ms, 300ms, 800ms, 800ms, 800ms, 800ms;
+}
+
+/* The band of light. */
+.id-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.2) 50%, transparent 65%);
+  translate: calc(var(--lean-x) * 70%);
+  opacity: 0;
+  transition: opacity 250ms var(--motion-ease);
+  pointer-events: none;
+}
+
+.id-card[data-tilting]::after {
+  opacity: 1;
+}
+
+.sky {
+  --drift: 350ms;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--sky-top), var(--sky-bottom));
+}
+
+.id-card[data-tilting] .sky {
+  --drift: 60ms;
+}
+
+.sky > * {
+  position: absolute;
+}
+
+/* The sun; at night, a crescent moon drawn with an inner shadow. */
+.sky-orb {
+  top: var(--orb-top);
+  right: 26px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--orb);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--orb) 65%, transparent);
+  translate: calc(var(--lean-x) * -7px) calc(var(--lean-y) * -5px);
+  transition:
+    top 900ms var(--motion-ease),
+    background 600ms,
+    translate var(--drift) var(--motion-ease);
+}
+
+[data-sky="night"] .sky-orb {
+  background: transparent;
+  box-shadow: inset -9px -3px 0 0 var(--orb);
+}
+
+.sky-stars {
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(1px 1px at 12% 34%, white, transparent), radial-gradient(1.5px 1.5px at 30% 12%, white, transparent),
+    radial-gradient(1px 1px at 46% 40%, white, transparent), radial-gradient(1.5px 1.5px at 62% 20%, white, transparent),
+    radial-gradient(1px 1px at 72% 48%, white, transparent), radial-gradient(1px 1px at 93% 30%, white, transparent),
+    radial-gradient(1.5px 1.5px at 55% 62%, white, transparent);
+  transition: opacity 800ms;
+}
+
+[data-sky="night"] .sky-stars {
+  opacity: 0.9;
+}
+
+.sky-cloud {
+  top: 42%;
+  right: 44px;
+  width: 46px;
+  height: 11px;
+  border-radius: 9px;
+  background: white;
+  opacity: 0.32;
+  translate: calc(var(--lean-x) * -13px);
+  transition:
+    opacity 800ms,
+    translate var(--drift) var(--motion-ease);
+}
+
+.sky-cloud::before {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 11px;
+  width: 20px;
+  height: 14px;
+  border-radius: 10px 10px 0 0;
+  background: inherit;
+}
+
+[data-sky="night"] .sky-cloud {
+  opacity: 0;
+}
+
+.sky-hill {
+  width: 120%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transition: translate var(--drift) var(--motion-ease);
+}
+
+.sky-hill-far {
+  bottom: -6%;
+  left: -30%;
+  height: 52%;
+  background: var(--hill-far);
+  translate: calc(var(--lean-x) * 5px);
+}
+
+.sky-hill-near {
+  bottom: -8%;
+  left: 8%;
+  height: 46%;
+  background: var(--hill-near);
+  translate: calc(var(--lean-x) * 10px);
+}
+
+/* With reduced motion the card stays flat and still; the sky still follows the time of day. */
+@media (prefers-reduced-motion: reduce) {
+  .id-card {
+    transform: none;
+  }
+
+  .id-card::after {
+    display: none;
+  }
+
+  .sky > * {
+    translate: none;
+    transition: none;
+  }
+}

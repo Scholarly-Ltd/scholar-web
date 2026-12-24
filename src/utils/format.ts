@@ -1,6 +1,7 @@
 // Same formats as the MVC app: "05 Oct 2026" and "Rs. 12,500".
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
 const calendarDateFormat = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const clockFormat = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' })
 const amountFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
@@ -27,6 +28,13 @@ export function formatTimestampDate(value: string | null | undefined): string {
   }
 
   return dateFormat.format(new Date(HAS_OFFSET.test(value) ? value : `${value}Z`))
+}
+
+/**
+ * A clock face: "Fri 3:12 AM", in the user's time zone.
+ */
+export function formatClock(time: Date): string {
+  return clockFormat.format(time)
 }
 
 export function formatMoney(value: number | null | undefined): string {
