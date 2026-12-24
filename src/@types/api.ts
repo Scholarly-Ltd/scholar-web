@@ -776,7 +776,10 @@ export interface paths {
         };
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    From?: string;
+                    To?: string;
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -4538,6 +4541,7 @@ export interface components {
             totalStudents?: number;
             /** Format: int32 */
             studentsThisMonth?: number;
+            studentTrend?: components["schemas"]["PeriodTrend"];
             /** Format: int32 */
             totalTeachers?: number;
             /** Format: int32 */
@@ -4549,6 +4553,7 @@ export interface components {
             activeInstitutes?: number;
             /** Format: int32 */
             institutesThisMonth?: number;
+            instituteTrend?: components["schemas"]["PeriodTrend"];
             layoutJson?: string | null;
         };
         /** @enum {string} */
@@ -5138,6 +5143,12 @@ export interface components {
         };
         /** @enum {string} */
         PaymentMethod: "Cash" | "BankTransfer" | "Card" | "Cheque" | "Online" | "Other";
+        PeriodTrend: {
+            /** Format: int32 */
+            current?: number;
+            /** Format: int32 */
+            previous?: number;
+        };
         ProblemDetails: {
             type?: string | null;
             title?: string | null;

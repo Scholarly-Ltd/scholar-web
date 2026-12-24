@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { useCountUp } from '@/hooks/useCountUp'
 import { STATS_COUNT_DELAY } from '../constants'
 import type { Stat } from '../types/dashboard.types'
+import { TrendBadge } from './TrendBadge'
 
 const accents: Record<NonNullable<Stat['accent']>, string> = {
   violet: 'bg-brand-50 text-brand-600',
@@ -15,7 +16,7 @@ interface StatCardProps extends Stat {
   style?: CSSProperties
 }
 
-export function StatCard({ label, value, hint, icon: Icon, accent = 'violet', className, style }: StatCardProps) {
+export function StatCard({ label, value, hint, trend, icon: Icon, accent = 'violet', className, style }: StatCardProps) {
   const shown = useCountUp(value, STATS_COUNT_DELAY)
 
   return (
@@ -27,6 +28,7 @@ export function StatCard({ label, value, hint, icon: Icon, accent = 'violet', cl
         <div className="min-w-0">
           <p className="text-xs font-medium tracking-wide text-gray-500">{label}</p>
           <p className="mt-1.5 text-3xl leading-none font-medium tracking-tight text-gray-900 tabular-nums">{shown.toLocaleString()}</p>
+          {trend && <TrendBadge {...trend} />}
           {hint && <p className="mt-2 text-[11px] leading-4 text-gray-500">{hint}</p>}
         </div>
       </div>

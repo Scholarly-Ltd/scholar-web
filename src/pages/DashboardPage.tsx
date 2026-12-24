@@ -1,6 +1,7 @@
 import { clsx } from 'clsx'
 import { Building2, CircleCheck, FileQuestion, FileStack, FileText, GraduationCap, Users } from 'lucide-react'
-import { type CSSProperties, lazy, Suspense } from 'react'
+import { type CSSProperties, lazy, Suspense, useState } from 'react'
+import { type DateRange, DateRangePicker } from '@/components/ui/DateRangePicker'
 import { PageSpinner } from '@/components/ui/Spinner'
 import { FIELD_LABELS, PAGE_TITLES } from '@/constants/labels'
 import { ENTRANCE_BEATS, PastPaperCoverageHeatmap, type Stat, StatCard, useDashboard } from '@/features/dashboard'
@@ -15,11 +16,14 @@ const QuestionTypesChart = lazy(() => chartModule.then((module) => ({ default: m
 
 export function DashboardPage() {
   const { user } = useAuth()
-  const { data, isPending, error } = useDashboard()
+  const [range, setRange] = useState<DateRange | null>(null)
+  const { data, isPending, isPlaceholderData, error } = useDashboard(range)
   // Past papers are for admins; teachers can't open them.
   const { isAdmin } = usePermissions()
 
   const greeting = user?.fullName ? `Welcome back, ${user.fullName}` : 'Welcome back'
+
+  const dateFilter = <DateRangePicker value={range} onChange={setRange} />
 
   if (isPending) {
     return <PageSpinner />
@@ -27,45 +31,63 @@ export function DashboardPage() {
 
   if (error) {
     // Reported by the query client's toast, with Try again; the page keeps its heading.
-    return <PageHeader title={greeting} documentTitle={PAGE_TITLES.dashboard} />
+    return <PageHeader title={greeting} documentTitle={PAGE_TITLES.dashboard} actions={dateFilter} />
   }
 
   const totalInstitutes = data.totalInstitutes ?? 0
   const activeInstitutes = data.activeInstitutes ?? 0
   const totalStudents = data.totalStudents ?? 0
   const totalPapers = data.totalTests ?? 0
-  const studentsThisMonth = data.studentsThisMonth ?? 0
-  const papersThisMonth = data.testsThisMonth ?? 0
+  // With a period chosen, its count is the value itself.
+  const papersHint = range ? undefined : `${data.testsThisMonth ?? 0} this month`
 
   const stats: Stat[] = data.isSuperAdmin
     ? [
-        { label: FIELD_LABELS.institutes, value: totalInstitutes, icon: Building2, accent: 'violet' },
+        {
+          label: FIELD_LABELS.institutes,
+          value: totalInstitutes,
+          trend: data.instituteTrend,
+          icon: Building2,
+          accent: 'violet',
+        },
         { label: 'Active institutes', value: activeInstitutes, icon: CircleCheck, accent: 'emerald' },
-        { label: FIELD_LABELS.students, value: totalStudents, icon: GraduationCap, accent: 'violet' },
+        { label: FIELD_LABELS.students, value: totalStudents, trend: data.studentTrend, icon: GraduationCap, accent: 'violet' },
         { label: FIELD_LABELS.questions, value: data.totalQuestions ?? 0, icon: FileQuestion, accent: 'orange' },
-        { label: 'Papers', value: totalPapers, hint: `${papersThisMonth} this month`, icon: FileText, accent: 'orange' },
+        { label: 'Papers', value: totalPapers, hint: papersHint, icon: FileText, accent: 'orange' },
         { label: 'Past papers', value: data.totalPastPapers ?? 0, icon: FileStack, accent: 'violet' },
       ]
     : [
         {
           label: FIELD_LABELS.students,
           value: totalStudents,
-          hint: `${studentsThisMonth} joined this month`,
+          trend: data.studentTrend,
           icon: GraduationCap,
           accent: 'violet',
         },
         { label: FIELD_LABELS.teachers, value: data.totalTeachers ?? 0, icon: Users, accent: 'orange' },
-        { label: 'Papers', value: totalPapers, hint: `${papersThisMonth} this month`, icon: FileText, accent: 'orange' },
+        { label: 'Papers', value: totalPapers, hint: papersHint, icon: FileText, accent: 'orange' },
         { label: FIELD_LABELS.questions, value: data.totalQuestions ?? 0, icon: FileQuestion, accent: 'emerald' },
       ]
 
   return (
     <div className="mx-auto w-full max-w-[1600px]">
       <div className="enter-content" style={enterBeat(ENTRANCE_BEATS.heading)}>
-        <PageHeader title={greeting} documentTitle={PAGE_TITLES.dashboard} description="Your academic activity." />
+        <PageHeader
+          title={greeting}
+          documentTitle={PAGE_TITLES.dashboard}
+          description={range ? 'Added in the selected period.' : 'Your academic activity.'}
+          actions={dateFilter}
+        />
       </div>
 
-      <div className={clsx('grid gap-2.5 sm:grid-cols-2 sm:gap-3', stats.length > 4 ? 'lg:grid-cols-3 2xl:grid-cols-6' : 'xl:grid-cols-4')}>
+      <div
+        aria-busy={isPlaceholderData}
+        className={clsx(
+          'grid gap-2.5 sm:grid-cols-2 sm:gap-3',
+          isPlaceholderData && 'opacity-60',
+          stats.length > 4 ? 'lg:grid-cols-3 2xl:grid-cols-6' : 'xl:grid-cols-4',
+        )}
+      >
         {stats.map((stat) => (
           <StatCard key={stat.label} {...stat} className="enter-content" style={enterBeat(ENTRANCE_BEATS.stats)} />
         ))}
