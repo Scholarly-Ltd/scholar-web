@@ -7,8 +7,8 @@ import { FormField } from '@/components/ui/FormField'
 import { PageSpinner } from '@/components/ui/Spinner'
 import { BUTTON_VARIANTS } from '@/components/ui/variants'
 import { FIELD_HINTS, FIELD_LABELS, FILTER_LABELS, NO_MATCH_MESSAGES, PAGE_TITLES, SEARCH_PLACEHOLDERS } from '@/constants/labels'
-import { type IdCardRequest, IdCardView, useIdCards, useIdCardSections, useIdCardStudents } from '@/features/id-cards'
-import { toOptions, useClassOptions } from '@/features/lookups'
+import { type IdCardRequest, IdCardView, useIdCards, useIdCardStudents } from '@/features/id-cards'
+import { toOptions, useClassOptions, useSectionOptions } from '@/features/lookups'
 import { usePermissions } from '@/hooks/usePermissions'
 import { PageHeader } from '@/layouts/components/PageHeader'
 
@@ -35,7 +35,7 @@ export function IdCardsPage() {
   const instituteChosen = !seesAllInstitutes
 
   const classes = useClassOptions(undefined, instituteChosen)
-  const sections = useIdCardSections(classId)
+  const sections = useSectionOptions(classId, classId !== undefined)
   const students = useIdCardStudents(classId, sectionId)
   const cards = useIdCards(request)
 

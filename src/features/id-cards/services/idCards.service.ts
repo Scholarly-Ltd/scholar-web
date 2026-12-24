@@ -17,10 +17,6 @@ export interface IdCardRequest {
 }
 
 export const idCardsService = {
-  // The class's sections that have students.
-  sections: (classId: number, instituteId?: number) =>
-    unwrap(api.GET('/api/v1/reports/id-cards/sections', { params: { query: { classId, instituteId } } })).then(toLookups),
-
   students: (classId: number, sectionId?: number, instituteId?: number) =>
     unwrap(api.GET('/api/v1/reports/id-cards/students', { params: { query: { classId, sectionId, instituteId } } })).then(toLookups),
 

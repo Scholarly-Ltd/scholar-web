@@ -6,18 +6,6 @@ import { idCardKeys } from './idCardKeys'
 const OPTIONS_STALE_TIME = 5 * 60_000
 
 /**
- * The chosen class's sections; waits until a class is chosen.
- */
-export function useIdCardSections(classId: number | undefined, instituteId?: number) {
-  return useQuery({
-    queryKey: idCardKeys.sections(classId, instituteId),
-    queryFn: () => idCardsService.sections(classId!, instituteId),
-    enabled: classId !== undefined,
-    staleTime: OPTIONS_STALE_TIME,
-  })
-}
-
-/**
  * The chosen class's students, or one section's; waits until a class is chosen.
  */
 export function useIdCardStudents(classId: number | undefined, sectionId?: number, instituteId?: number) {
