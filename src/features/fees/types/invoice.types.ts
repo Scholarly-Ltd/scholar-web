@@ -4,6 +4,8 @@ import { INVOICE_LABELS } from '../constants'
 
 export type InvoiceListItem = components['schemas']['InvoiceListItem']
 
+export type InvoiceDetailsDto = components['schemas']['InvoiceDetailsDto']
+
 export type InvoiceFilter = components['schemas']['InvoiceFilter']
 
 export type InvoiceStatus = components['schemas']['InvoiceStatus']

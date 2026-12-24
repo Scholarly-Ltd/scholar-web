@@ -42,20 +42,23 @@ interface ClassFormDialogProps {
 export function ClassFormDialog({ classId, onClose }: ClassFormDialogProps) {
   const existing = useClass(classId)
 
-  if (classId !== undefined && !existing.data) {
-    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.class)} error={existing.error} onClose={onClose} />
-  }
-
   return (
-    <ClassFormFields
-      classId={classId}
-      defaults={{
-        name: existing.data?.name ?? '',
-        instituteId: existing.data ? String(existing.data.instituteId) : '',
-        sectionIds: existing.data?.sectionIds?.map(String) ?? [],
-      }}
+    <LoadingDialog
+      loading={classId !== undefined && !existing.data}
+      title={ACTION_LABELS.editEntity(ENTITIES.class)}
+      error={existing.error}
       onClose={onClose}
-    />
+    >
+      <ClassFormFields
+        classId={classId}
+        defaults={{
+          name: existing.data?.name ?? '',
+          instituteId: existing.data ? String(existing.data.instituteId) : '',
+          sectionIds: existing.data?.sectionIds?.map(String) ?? [],
+        }}
+        onClose={onClose}
+      />
+    </LoadingDialog>
   )
 }
 

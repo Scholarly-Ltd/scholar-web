@@ -87,11 +87,16 @@ interface TeacherFormDialogProps {
 export function TeacherFormDialog({ teacherId, onClose }: TeacherFormDialogProps) {
   const existing = useTeacher(teacherId)
 
-  if (teacherId !== undefined && !existing.data) {
-    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.teacher)} error={existing.error} onClose={onClose} />
-  }
-
-  return <TeacherFormFields teacherId={teacherId} teacher={existing.data} onClose={onClose} />
+  return (
+    <LoadingDialog
+      loading={teacherId !== undefined && !existing.data}
+      title={ACTION_LABELS.editEntity(ENTITIES.teacher)}
+      error={existing.error}
+      onClose={onClose}
+    >
+      <TeacherFormFields teacherId={teacherId} teacher={existing.data} onClose={onClose} />
+    </LoadingDialog>
+  )
 }
 
 function TeacherFormFields({ teacherId, teacher, onClose }: TeacherFormDialogProps & { teacher: TeacherDto | undefined }) {
