@@ -7,7 +7,8 @@ import { useCurrentMinute } from '@/hooks/useCurrentMinute'
 import { useInstituteScope } from '@/hooks/useInstituteScope'
 import { usePermissions } from '@/hooks/usePermissions'
 import { dayPart } from '@/utils/dates'
-import { formatClock, initials } from '@/utils/format'
+import { formatClock } from '@/utils/format'
+import { UserAvatar } from './UserAvatar'
 
 /**
  * Who is signed in, as a school ID card pinned to the top of the sidebar: institute, role, name and
@@ -87,9 +88,9 @@ export function SidebarUserCard() {
         <div className="relative mt-auto flex items-center gap-3">
           <span
             aria-hidden
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-semibold text-brand-700"
+            className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-semibold text-brand-700"
           >
-            {initials(displayName)}
+            <UserAvatar user={user} />
           </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium" title={displayName}>

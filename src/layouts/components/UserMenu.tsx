@@ -6,8 +6,11 @@ import { BUTTON_SIZES } from '@/components/ui/variants'
 import { A11Y_LABELS, ACTION_LABELS } from '@/constants/labels'
 import { PROGRESS_MESSAGES } from '@/constants/messages'
 import { useAuth } from '@/hooks/useAuth'
-import { initials } from '@/utils/format'
+import { UserAvatar } from './UserAvatar'
 
+/**
+ * The avatar in the top bar and the menu it opens.
+ */
 export function UserMenu() {
   const { user, logout } = useAuth()
   const [signingOut, setSigningOut] = useState(false)
@@ -22,7 +25,7 @@ export function UserMenu() {
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button size={BUTTON_SIZES.iconLg} aria-label={A11Y_LABELS.openUserMenu} className="group relative rounded-full">
-          {initials(displayName)}
+          <UserAvatar user={user} className="border border-gray-200" />
           {/* A small chevron on the avatar's edge says it opens a menu; it flips while the menu is open. */}
           <span
             aria-hidden
