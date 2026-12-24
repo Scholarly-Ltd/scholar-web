@@ -37,22 +37,25 @@ interface TestGroupFormDialogProps {
 export function TestGroupFormDialog({ groupId, onClose }: TestGroupFormDialogProps) {
   const existing = useTestGroup(groupId)
 
-  if (groupId !== undefined && !existing.data) {
-    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.testGroup)} error={existing.error} onClose={onClose} />
-  }
-
   const group = existing.data
 
   return (
-    <TestGroupFormFields
-      groupId={groupId}
-      defaults={{
-        name: group?.name ?? '',
-        date: toDateInputValue(group?.date),
-        instituteId: group ? String(group.instituteId) : '',
-      }}
+    <LoadingDialog
+      loading={groupId !== undefined && !existing.data}
+      title={ACTION_LABELS.editEntity(ENTITIES.testGroup)}
+      error={existing.error}
       onClose={onClose}
-    />
+    >
+      <TestGroupFormFields
+        groupId={groupId}
+        defaults={{
+          name: group?.name ?? '',
+          date: toDateInputValue(group?.date),
+          instituteId: group ? String(group.instituteId) : '',
+        }}
+        onClose={onClose}
+      />
+    </LoadingDialog>
   )
 }
 

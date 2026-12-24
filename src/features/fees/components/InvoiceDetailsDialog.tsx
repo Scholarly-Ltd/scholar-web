@@ -6,17 +6,21 @@ import { ACTION_LABELS, FIELD_LABELS } from '@/constants/labels'
 import { formatDate, formatMoney } from '@/utils/format'
 import { INVOICE_LABELS } from '../constants'
 import { useInvoice } from '../hooks/useInvoiceActions'
+import type { InvoiceDetailsDto } from '../types/invoice.types'
 import { InvoiceStatusBadge } from './InvoiceStatusBadge'
 
 export function InvoiceDetailsDialog({ invoiceId, onClose }: { invoiceId: number; onClose: () => void }) {
   const invoice = useInvoice(invoiceId)
 
-  if (!invoice.data) {
-    return <LoadingDialog title="Invoice" error={invoice.error} onClose={onClose} />
-  }
+  return (
+    <LoadingDialog loading={!invoice.data} title="Invoice" error={invoice.error} onClose={onClose}>
+      {invoice.data && <InvoiceDetails invoice={invoice.data} onClose={onClose} />}
+    </LoadingDialog>
+  )
+}
 
-  const { studentName, rollNumber, className, section, period, dueDate, status, isOverdue, items, payments, total, paid, balance } =
-    invoice.data
+function InvoiceDetails({ invoice, onClose }: { invoice: InvoiceDetailsDto; onClose: () => void }) {
+  const { studentName, rollNumber, className, section, period, dueDate, status, isOverdue, items, payments, total, paid, balance } = invoice
   const classLabel = [className, section].filter(Boolean).join(' · ')
 
   return (

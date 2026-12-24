@@ -47,11 +47,16 @@ interface ExamFormDialogProps {
 export function ExamFormDialog({ examGroupId, instituteId, examId, onClose }: ExamFormDialogProps) {
   const existing = useExam(examId)
 
-  if (examId !== undefined && !existing.data) {
-    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.exam)} error={existing.error} onClose={onClose} />
-  }
-
-  return <ExamFormFields examGroupId={examGroupId} instituteId={instituteId} exam={existing.data} onClose={onClose} />
+  return (
+    <LoadingDialog
+      loading={examId !== undefined && !existing.data}
+      title={ACTION_LABELS.editEntity(ENTITIES.exam)}
+      error={existing.error}
+      onClose={onClose}
+    >
+      <ExamFormFields examGroupId={examGroupId} instituteId={instituteId} exam={existing.data} onClose={onClose} />
+    </LoadingDialog>
+  )
 }
 
 interface ExamFormFieldsProps {

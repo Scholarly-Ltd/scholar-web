@@ -58,29 +58,32 @@ interface ExpenseFormDialogProps {
 export function ExpenseFormDialog({ expenseId, onClose }: ExpenseFormDialogProps) {
   const existing = useExpense(expenseId)
 
-  if (expenseId !== undefined && !existing.data) {
-    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.expense)} error={existing.error} onClose={onClose} />
-  }
-
   const expense = existing.data
 
   return (
-    <ExpenseFormFields
-      expenseId={expenseId}
-      currentAttachment={safeUrl(expense?.attachmentUrl) ?? null}
-      defaults={{
-        type: expense?.type ?? EXPENSE_TYPES[0],
-        name: expense?.name ?? '',
-        invoiceNumber: expense?.invoiceNumber ?? '',
-        amount: expense ? String(expense.amount ?? 0) : '',
-        paymentThrough: expense?.paymentThrough ?? PAYMENT_METHODS[0],
-        date: expense ? toDateInputValue(expense.date) : todayInputValue(),
-        detail: expense?.detail ?? '',
-        instituteId: expense?.instituteId ? String(expense.instituteId) : '',
-        attachment: null,
-      }}
+    <LoadingDialog
+      loading={expenseId !== undefined && !existing.data}
+      title={ACTION_LABELS.editEntity(ENTITIES.expense)}
+      error={existing.error}
       onClose={onClose}
-    />
+    >
+      <ExpenseFormFields
+        expenseId={expenseId}
+        currentAttachment={safeUrl(expense?.attachmentUrl) ?? null}
+        defaults={{
+          type: expense?.type ?? EXPENSE_TYPES[0],
+          name: expense?.name ?? '',
+          invoiceNumber: expense?.invoiceNumber ?? '',
+          amount: expense ? String(expense.amount ?? 0) : '',
+          paymentThrough: expense?.paymentThrough ?? PAYMENT_METHODS[0],
+          date: expense ? toDateInputValue(expense.date) : todayInputValue(),
+          detail: expense?.detail ?? '',
+          instituteId: expense?.instituteId ? String(expense.instituteId) : '',
+          attachment: null,
+        }}
+        onClose={onClose}
+      />
+    </LoadingDialog>
   )
 }
 

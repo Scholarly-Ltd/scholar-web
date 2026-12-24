@@ -38,23 +38,26 @@ interface SubjectFormDialogProps {
 export function SubjectFormDialog({ subjectId, onClose }: SubjectFormDialogProps) {
   const existing = useSubject(subjectId)
 
-  if (subjectId !== undefined && !existing.data) {
-    return <LoadingDialog title={ACTION_LABELS.editEntity(ENTITIES.subject)} error={existing.error} onClose={onClose} />
-  }
-
   const subject = existing.data
 
   return (
-    <SubjectFormFields
-      subjectId={subjectId}
-      defaults={{
-        name: subject?.name ?? '',
-        code: subject?.code ?? '',
-        type: subject?.type ?? SUBJECT_TYPES[0],
-        instituteId: subject ? String(subject.instituteId) : '',
-      }}
+    <LoadingDialog
+      loading={subjectId !== undefined && !existing.data}
+      title={ACTION_LABELS.editEntity(ENTITIES.subject)}
+      error={existing.error}
       onClose={onClose}
-    />
+    >
+      <SubjectFormFields
+        subjectId={subjectId}
+        defaults={{
+          name: subject?.name ?? '',
+          code: subject?.code ?? '',
+          type: subject?.type ?? SUBJECT_TYPES[0],
+          instituteId: subject ? String(subject.instituteId) : '',
+        }}
+        onClose={onClose}
+      />
+    </LoadingDialog>
   )
 }
 
