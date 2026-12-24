@@ -1,7 +1,7 @@
 import { clsx } from 'clsx'
-import { type CSSProperties, useState } from 'react'
+import { type CSSProperties, useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { Select } from '@/components/ui/Input'
+import { Combobox } from '@/components/ui/Combobox'
 import type { components } from '@/@types/api'
 import { paths } from '@/routes/paths'
 
@@ -26,6 +26,9 @@ const shadeFor = (papers: number) => SHADES[Math.min(papers, SHADES.length) - 1]
 
 const unique = (values: string[]) => [...new Set(values)]
 
+// Boards and grades are told apart by name here, so the name is the value too.
+const toNameOptions = (names: string[]) => names.map((name) => ({ value: name, label: name }))
+
 interface PastPaperCoverageHeatmapProps {
   coverage: Coverage[]
   className?: string
@@ -38,21 +41,28 @@ interface PastPaperCoverageHeatmapProps {
  */
 export function PastPaperCoverageHeatmap({ coverage, className, style }: PastPaperCoverageHeatmapProps) {
   // The API orders cells by board, then grade, then subject, so first-seen order is the order to show.
-  const cells: Cell[] = coverage.map((c) => ({
-    board: c.board ?? '',
-    grade: c.grade ?? '',
-    subject: c.subject ?? '',
-    year: c.year ?? 0,
-    papers: c.papers ?? 0,
-  }))
-  const boards = unique(cells.map((c) => c.board))
+  const cells = useMemo<Cell[]>(
+    () =>
+      coverage.map((c) => ({
+        board: c.board ?? '',
+        grade: c.grade ?? '',
+        subject: c.subject ?? '',
+        year: c.year ?? 0,
+        papers: c.papers ?? 0,
+      })),
+    [coverage],
+  )
+  const boards = useMemo(() => unique(cells.map((c) => c.board)), [cells])
 
   const [selectedBoard, setSelectedBoard] = useState('')
   const [selectedGrade, setSelectedGrade] = useState('')
   // Fall back to the first option when nothing is picked yet, or the pick has no papers any more.
   const board = boards.includes(selectedBoard) ? selectedBoard : (boards[0] ?? '')
-  const grades = unique(cells.filter((c) => c.board === board).map((c) => c.grade))
+  const grades = useMemo(() => unique(cells.filter((c) => c.board === board).map((c) => c.grade)), [cells, board])
   const grade = grades.includes(selectedGrade) ? selectedGrade : (grades[0] ?? '')
+
+  const boardOptions = useMemo(() => toNameOptions(boards), [boards])
+  const gradeOptions = useMemo(() => toNameOptions(grades), [grades])
 
   const shown = cells.filter((c) => c.board === board && c.grade === grade)
   const subjects = unique(shown.map((c) => c.subject)).sort((a, b) => a.localeCompare(b))
@@ -73,17 +83,13 @@ export function PastPaperCoverageHeatmap({ coverage, className, style }: PastPap
           <p className="mt-1 text-xs text-gray-500">Papers per subject and year</p>
         </div>
         {boards.length > 0 && (
-          <div className="flex gap-2">
-            <Select aria-label="Board" value={board} onChange={(e) => setSelectedBoard(e.target.value)} className="h-9 w-auto py-1 text-xs">
-              {boards.map((b) => (
-                <option key={b}>{b}</option>
-              ))}
-            </Select>
-            <Select aria-label="Class" value={grade} onChange={(e) => setSelectedGrade(e.target.value)} className="h-9 w-auto py-1 text-xs">
-              {grades.map((g) => (
-                <option key={g}>{g}</option>
-              ))}
-            </Select>
+          <div className="flex flex-wrap gap-2">
+            <div className="w-60">
+              <Combobox aria-label="Board" options={boardOptions} value={board} onValueChange={setSelectedBoard} clearable={false} />
+            </div>
+            <div className="w-32">
+              <Combobox aria-label="Class" options={gradeOptions} value={grade} onValueChange={setSelectedGrade} clearable={false} />
+            </div>
           </div>
         )}
       </div>
