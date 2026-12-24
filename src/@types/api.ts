@@ -4438,7 +4438,6 @@ export interface components {
             accessTokenExpiresAt: string;
             /** Format: date-time */
             refreshTokenExpiresAt: string;
-            user: components["schemas"]["CurrentUserResponse"];
         };
         ChapterDto: {
             /** Format: int32 */

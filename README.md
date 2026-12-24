@@ -79,6 +79,8 @@ your editor, or run `npm run format` before committing.
 - The access token is kept in memory. The refresh token is an `HttpOnly` cookie the API sets on
   `/api/v1/auth`, so no script can read it; a reload trades it for a new session. Sign-in, refresh and
   sign-out send `credentials: 'include'`.
+- Sign-in and refresh return only tokens. The signed-in user's details (avatar menu, roles, institute)
+  come from `GET /api/v1/auth/me`, which needs the access token.
 - `localStorage` holds only a `scholar.hasSession` flag (no secret), so a visitor who never signed in
   goes straight to the sign-in page instead of attempting a refresh.
 - On a 401 the client refreshes once and replays the request.
