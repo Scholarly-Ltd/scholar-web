@@ -1,3 +1,5 @@
+import type { DayPart } from '@/utils/dates'
+
 /**
  * Short UI text used in more than one place: buttons, field and column names, page titles,
  * placeholders. A page's one-off copy (its description, a field's hint) stays with the page.
@@ -187,6 +189,16 @@ export const PAGINATION_TEXT = {
   rowsPerPage: 'Rows per page',
   showing: 'Showing',
 } as const
+
+/**
+ * How the sidebar's ID card greets the user through the day.
+ */
+export const GREETINGS = {
+  morning: 'Good morning',
+  afternoon: 'Good afternoon',
+  evening: 'Good evening',
+  night: 'Working late',
+} as const satisfies Record<DayPart, string>
 
 export const APP_NAME = 'Scholar'
 
